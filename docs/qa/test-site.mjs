@@ -185,14 +185,17 @@ for (const path of ["/", "/informax-cloud", "/hospitality", "/restaurants", "/ho
 }
 // 8c. Explicit prices and plan continuity, superseding the old no-pricing/no-QR copy rule.
 await page.goto(BASE + "/pricing", { waitUntil: "networkidle" });
-// Owner-confirmed prices (21 Nov 2026): annual £1,188 upfront (£99/month equivalent); monthly £99 for 3 months, then £149; first year £1,638; saving £450.
+// Owner's final prices (2 Dec 2026, D3/D4): £149 a month; £1,188 annually upfront (£99/month equivalent), £600 less than paying monthly for a year. No introductory offer.
 ok(await page.getByText("£1,188 billed upfront per year", { exact: true }).isVisible(), "annual amount and upfront billing are explicit");
-ok(await page.getByText("First 3 months, then £149/month", { exact: true }).isVisible(), "monthly increase is explicit");
-ok(await page.getByText("Save £450 in your first year", { exact: false }).isVisible(), "annual saving uses the introductory first year comparator");
-ok(await page.getByText("£1,638 over the first 12 months", { exact: false }).isVisible(), "monthly first-year total is £1,638");
+ok(await page.getByText("That is £99 a month, £600 less than paying monthly for a year.", { exact: true }).isVisible(), "annual card states the £99 equivalent and £600 saving");
+ok(await page.getByRole("heading", { name: "Monthly" }).isVisible() && (await page.locator("article", { has: page.getByRole("heading", { name: "Monthly" }) }).innerText()).includes("£149"), "monthly plan is £149 a month");
+ok(await page.getByText("£1,788 over 12 months.", { exact: true }).isVisible(), "monthly year total is £1,788");
 ok(await page.getByText("Informax is not currently VAT registered", { exact: false }).first().isVisible(), "pricing says no VAT is added");
 const body = await page.locator("main").innerText();
-for (const old of ["£1,788", "£199", "£249", "£2,688", "£900", "six months"]) ok(!body.includes(old), `pricing no longer mentions ${old}`);
+for (const old of ["£199", "£249", "£2,688", "£900", "six months", "£1,638", "£450", "first 3 months", "a month to start"]) ok(!body.includes(old), `pricing no longer mentions ${old}`);
+ok(!/introduct/i.test(body), "pricing has no introductory offer");
+const description = await page.locator('meta[name="description"]').getAttribute("content");
+ok(description.includes("£149 a month") && description.includes("£1,188") && description.includes("£600") && !/introduct|then £149/i.test(description), "pricing metadata carries the final prices only");
 for (const plan of ["annual", "monthly"]) {
   const label = `Choose ${plan}`;
   const href = await page.getByRole("link", { name: label }).getAttribute("href");
@@ -205,6 +208,8 @@ if (await requestForm.count()) {
   ok(await page.getByText("it does not create an account or take a payment", { exact: false }).isVisible(), "unconfigured signup explains what actually happens");
   ok((await page.locator("textarea").inputValue()).includes("£1,188"), "setup request carries annual billing into the message");
 }
+await page.goto(BASE + "/signup?plan=monthly", { waitUntil: "networkidle" });
+ok(await page.getByText("Monthly: £149/month", { exact: true }).isVisible(), "signup retains the monthly plan at £149 with no introductory price");
 
 // 8d. Site-wide: no Coming Soon or call-to-action link to informax.cloud other than the customer log-in; the log-in is secondary.
 for (const p of PAGES) {
