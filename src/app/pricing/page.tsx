@@ -7,7 +7,7 @@ import { PRICE } from "@/lib/cloud-plans";
 
 export const metadata: Metadata = {
   title: "Informax Cloud pricing | Plans for your property",
-  description: `Informax Cloud per property: ${PRICE.annual} a year upfront, equivalent to ${PRICE.annualMonthlyEquivalent} a month, or ${PRICE.introductoryMonthly} a month for ${PRICE.introductoryMonths} months, then ${PRICE.standardMonthly}.`,
+  description: `Informax Cloud per property: ${PRICE.monthly} a month, or ${PRICE.annual} paid annually upfront, equivalent to ${PRICE.annualMonthlyEquivalent} a month and ${PRICE.annualSaving} less than paying monthly for a year. No VAT is added.`,
   alternates: { canonical: "/pricing" },
 };
 
@@ -22,8 +22,8 @@ const INCLUDED = [
 ];
 
 const QUESTIONS = [
-  { q: "Why choose annual?", a: `The annual payment is ${PRICE.annual}. The monthly plan totals ${PRICE.monthlyFirstYear} over its first 12 months, so paying annually saves ${PRICE.annualSaving} over that period.` },
-  { q: "What happens after the introductory months?", a: `The first ${PRICE.introductoryMonths} monthly payments are ${PRICE.introductoryMonthly} each. From month ${PRICE.introductoryMonths + 1}, the price is ${PRICE.standardMonthly} a month per property.` },
+  { q: "Why choose annual?", a: `The annual payment is ${PRICE.annual}, equivalent to ${PRICE.annualMonthlyEquivalent} a month. Paying monthly costs ${PRICE.monthly} a month, ${PRICE.monthlyYear} over a year, so paying annually saves ${PRICE.annualSaving}.` },
+  { q: "Can I pay monthly?", a: `Yes. The monthly plan is ${PRICE.monthly} a month per property, paid each month.` },
   { q: "Is VAT added?", a: "No. These are the total prices. Informax is not currently VAT registered." },
   { q: "Are design services included?", a: "You can upload your own PDFs or link your existing website. If you would like Informax to design your menus, directories or other materials, that is an optional service, quoted separately." },
   { q: "Can I see it before choosing?", a: "Yes. A demo uses our own sample menus and directories, so you can see the guest experience and how your team would work in Informax Cloud." },
@@ -85,7 +85,7 @@ export default function PricingPage() {
               One price per property. <span className="text-ink-quiet">Everything included.</span>
             </h1>
             <p className="ix-hero-rise mx-auto mt-7 max-w-[36rem] text-[19px] leading-relaxed text-ink-soft" style={{ ["--rise-delay" as string]: "0.18s" }}>
-              Every Space, Scan Point, update and team sign-in for your property. Pay yearly for the best value, or monthly with an introductory price.
+              Every Space, Scan Point, update and team sign-in for your property. Pay monthly, or pay yearly upfront and save {PRICE.annualSaving}.
             </p>
           </div>
         </Container>
@@ -97,34 +97,34 @@ export default function PricingPage() {
             <Plan
               id="annual-h"
               dark
-              badge="Best first-year value"
+              badge="Best value"
               name="Annual"
               price={PRICE.annualMonthlyEquivalent}
               per="a month, billed yearly"
               line={`${PRICE.annual} billed upfront per year`}
-              note={`Save ${PRICE.annualSaving} in your first year compared with monthly billing.`}
+              note={`That is ${PRICE.annualMonthlyEquivalent} a month, ${PRICE.annualSaving} less than paying monthly for a year.`}
               href="/signup?plan=annual"
               cta="Choose annual"
             />
             <Plan
               id="monthly-h"
               dark={false}
-              badge="Introductory monthly offer"
+              badge="Pay each month"
               name="Monthly"
-              price={PRICE.introductoryMonthly}
-              per="a month to start"
-              line={`First ${PRICE.introductoryMonths} months, then ${PRICE.standardMonthly}/month`}
-              note={`${PRICE.monthlyFirstYear} over the first 12 months. Paid monthly.`}
+              price={PRICE.monthly}
+              per="a month"
+              line="Billed monthly"
+              note={`${PRICE.monthlyYear} over 12 months.`}
               href="/signup?plan=monthly"
               cta="Choose monthly"
             />
           </div>
 
-          {/* The first year, side by side: the comparison people otherwise work out on paper. */}
+          {/* A year, side by side: the comparison people otherwise work out on paper. */}
           <Reveal className="mx-auto mt-14 max-w-[980px]">
-            <h2 className="text-[15px] font-semibold text-ink">Your first year, side by side</h2>
+            <h2 className="text-[15px] font-semibold text-ink">A year, side by side</h2>
             <table className="mt-5 w-full border-collapse text-left text-[16px]">
-              <caption className="sr-only">First-year cost per property for each plan</caption>
+              <caption className="sr-only">Cost per property for 12 months on each plan</caption>
               <thead>
                 <tr className="border-b border-line text-[13px] text-ink-mute">
                   <th scope="col" className="py-3 pr-4 font-semibold">Per property</th>
@@ -134,18 +134,19 @@ export default function PricingPage() {
               </thead>
               <tbody className="x-num text-ink">
                 <tr className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-medium text-ink-soft">Months 1 to {PRICE.introductoryMonths}</th>
-                  <td className="py-4 pr-4" rowSpan={2}>{PRICE.annual} once</td>
-                  <td className="py-4">{PRICE.introductoryMonthly} a month</td>
+                  <th scope="row" className="py-4 pr-4 font-medium text-ink-soft">You pay</th>
+                  <td className="py-4 pr-4">{PRICE.annual} once a year</td>
+                  <td className="py-4">{PRICE.monthly} a month</td>
                 </tr>
                 <tr className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-medium text-ink-soft">Months {PRICE.introductoryMonths + 1} to 12</th>
-                  <td className="py-4">{PRICE.standardMonthly} a month</td>
+                  <th scope="row" className="py-4 pr-4 font-medium text-ink-soft">Monthly equivalent</th>
+                  <td className="py-4 pr-4">{PRICE.annualMonthlyEquivalent}</td>
+                  <td className="py-4">{PRICE.monthly}</td>
                 </tr>
                 <tr className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-semibold">First-year total</th>
+                  <th scope="row" className="py-4 pr-4 font-semibold">Total for 12 months</th>
                   <td className="py-4 pr-4 font-semibold">{PRICE.annual}</td>
-                  <td className="py-4 font-semibold">{PRICE.monthlyFirstYear}</td>
+                  <td className="py-4 font-semibold">{PRICE.monthlyYear}</td>
                 </tr>
               </tbody>
             </table>

@@ -1,7 +1,6 @@
+/** Owner-approved final pricing, 2 December 2026. No introductory or promotional price. */
 export const CLOUD_PRICING = {
-  introductoryMonthly: 99,
-  introductoryMonths: 3,
-  standardMonthly: 149,
+  monthly: 149,
   annual: 1188,
 } as const;
 
@@ -10,20 +9,16 @@ const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 /** Every price shown on the site, derived from CLOUD_PRICING so no figure can drift from another. */
 export const PRICE = (() => {
   const p = CLOUD_PRICING;
-  const monthlyFirstYear = p.introductoryMonthly * p.introductoryMonths + p.standardMonthly * (12 - p.introductoryMonths);
+  const monthlyYear = p.monthly * 12;
   return {
     annual: gbp(p.annual),
     annualMonthlyEquivalent: gbp(Math.round(p.annual / 12)),
-    introductoryMonthly: gbp(p.introductoryMonthly),
-    introductoryMonths: p.introductoryMonths,
-    standardMonthly: gbp(p.standardMonthly),
-    monthlyFirstYear: gbp(monthlyFirstYear),
-    annualSaving: gbp(monthlyFirstYear - p.annual),
-    annualVsStandard: gbp(p.standardMonthly * 12 - p.annual),
-    introductoryDiscount: gbp(p.standardMonthly - p.introductoryMonthly),
+    monthly: gbp(p.monthly),
+    monthlyYear: gbp(monthlyYear),
+    annualSaving: gbp(monthlyYear - p.annual),
     /** One line per plan, used by signup and the setup request it sends. */
     annualLabel: `Annual: ${gbp(p.annual)} upfront per year (${gbp(Math.round(p.annual / 12))}/month equivalent)`,
-    monthlyLabel: `Monthly: ${gbp(p.introductoryMonthly)}/month for ${p.introductoryMonths} months, then ${gbp(p.standardMonthly)}/month`,
+    monthlyLabel: `Monthly: ${gbp(p.monthly)}/month`,
   };
 })();
 
