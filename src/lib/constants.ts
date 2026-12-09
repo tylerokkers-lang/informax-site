@@ -1,7 +1,7 @@
 export const SITE_URL = "https://informax.co.uk";
 export const CONTACT_EMAIL = "info@informax.co.uk";
 
-export const PRIMARY_CTA = "Request a Demo";
+export const PRIMARY_CTA = "Request a demo";
 
 export const CLOUD_LOGIN_URL = "https://informax.cloud/login";
 
@@ -25,7 +25,7 @@ export const SOCIAL_LINKS = {
 } as const;
 
 /** The demo request is the site's one primary action. */
-export const DEMO_CTA = { label: "Request a Demo", href: "/enquire" } as const;
+export const DEMO_CTA = { label: "Request a demo", href: "/enquire" } as const;
 
 /** Primary navigation. Solutions opens a small menu of its own pages. */
 export const NAV_LINKS = [
@@ -47,7 +47,7 @@ export const FOOTER_PRODUCT_LINKS = [
   { label: "Informax Cloud", href: "/informax-cloud" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Customer log in", href: CLOUD_LOGIN_URL },
+  { label: "Sign in", href: CLOUD_LOGIN_URL },
 ] as const;
 
 export const FOOTER_SOLUTION_LINKS = [
@@ -66,7 +66,7 @@ export const FOOTER_ALSO_LINKS = [
 
 export const FOOTER_COMPANY_LINKS = [
   { label: "About Informax", href: "/about" },
-  { label: "Request a Demo", href: "/enquire" },
+  { label: "Request a demo", href: "/enquire" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

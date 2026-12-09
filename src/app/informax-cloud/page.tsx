@@ -261,7 +261,7 @@ export default function CloudPage() {
               </p>
             </div>
             <a href={CLOUD_LOGIN_URL} className="ix-btn ix-btn-secondary shrink-0">
-              <Check size={17} aria-hidden /> Customer log in
+              <Check size={17} aria-hidden /> Sign in
             </a>
           </Reveal>
         </Container>

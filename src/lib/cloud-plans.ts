@@ -38,3 +38,18 @@ export function cloudSignupDestination(configured: string | undefined, plan: Clo
     return null;
   }
 }
+
+/**
+ * Whether people can subscribe online yet (CXO audit R1). The one switch on this site is the configured signup address: until it is
+ * set, every plan button asks for a demo instead of leading to a page where nothing can be bought.
+ */
+export function subscriptionsOpen(configured: string | undefined = process.env.CLOUD_SIGNUP_URL): boolean {
+  return cloudSignupDestination(configured, "monthly") !== null;
+}
+
+/** Where a plan button goes, and what it says. */
+export function planAction(plan: CloudPlan, open = subscriptionsOpen()): { href: string; label: string } {
+  return open
+    ? { href: `/signup?plan=${plan}`, label: plan === "annual" ? "Choose annual" : "Choose monthly" }
+    : { href: "/enquire?interest=informax-cloud", label: "Request a demo" };
+}

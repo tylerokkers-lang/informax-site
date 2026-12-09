@@ -51,7 +51,7 @@ export default function DigitalExperiencesPage() {
           </>
         }
         lede="Informax designs digital guest directories and guest information that feel like part of your hotel: beautifully presented, easy to find and always current."
-        primary={{ label: "Request a Demo", href: "/enquire" }}
+        primary={{ label: "Request a demo", href: "/enquire" }}
         secondary={{ label: "Explore Informax Cloud", href: "/informax-cloud" }}
         visual={<DirectoryShowcase tone="dark" />}
       />

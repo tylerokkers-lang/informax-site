@@ -17,7 +17,7 @@ const initialValues = {
   message: "",
 };
 
-export default function EnquireForm({ initialInterests = [], initialMessage = "" }: { initialInterests?: string[]; initialMessage?: string }) {
+export default function EnquireForm({ initialInterests = [], initialMessage = "", submitLabel = "Send enquiry" }: { initialInterests?: string[]; initialMessage?: string; /** "Request a demo" on /enquire (CXO audit R20). */ submitLabel?: string }) {
   const [values, setValues] = useState({ ...initialValues, message: initialMessage });
   const [interests, setInterests] = useState<string[]>(initialInterests);
   const [status, setStatus] = useState<Status>("idle");
@@ -198,7 +198,7 @@ export default function EnquireForm({ initialInterests = [], initialMessage = ""
           className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-ink px-8 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-brass-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-deep disabled:opacity-60"
         >
           {status === "submitting" && <Loader2 size={16} className="animate-spin" />}
-          {status === "submitting" ? "Sending…" : "Send enquiry"}
+          {status === "submitting" ? "Sending…" : submitLabel}
         </button>
       </div>
     </form>

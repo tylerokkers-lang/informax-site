@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Container, DemoBand, Faq, Heading, Section } from "@/components/x/ui";
 import { Reveal } from "@/components/Reveal";
-import { PRICE } from "@/lib/cloud-plans";
+import { PRICE, planAction } from "@/lib/cloud-plans";
 
 export const metadata: Metadata = {
   title: "Informax Cloud pricing | Plans for your property",
@@ -103,8 +103,8 @@ export default function PricingPage() {
               per="a month, billed yearly"
               line={`${PRICE.annual} billed upfront per year`}
               note={`That is ${PRICE.annualMonthlyEquivalent} a month, ${PRICE.annualSaving} less than paying monthly for a year.`}
-              href="/signup?plan=annual"
-              cta="Choose annual"
+              href={planAction("annual").href}
+              cta={planAction("annual").label}
             />
             <Plan
               id="monthly-h"
@@ -115,8 +115,8 @@ export default function PricingPage() {
               per="a month"
               line="Billed monthly"
               note={`${PRICE.monthlyYear} over 12 months.`}
-              href="/signup?plan=monthly"
-              cta="Choose monthly"
+              href={planAction("monthly").href}
+              cta={planAction("monthly").label}
             />
           </div>
 
