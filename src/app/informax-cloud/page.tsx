@@ -79,9 +79,8 @@ export default function CloudPage() {
         <Container>
           <Heading
             id="levels-h"
-            eyebrow="How Cloud is organised"
+            eyebrow="How Informax Cloud is organised"
             title="Property, Space, Scan Point, Content."
-            soft="Nothing else to learn."
             lead="Four levels that match how your property already runs. Your team always knows where to go, and guests always get the current version."
           />
           <div className="mt-14 md:mt-16">

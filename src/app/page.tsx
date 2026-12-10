@@ -40,7 +40,7 @@ export default function Home() {
               <br className="hidden sm:block" /> <span className="text-brass-deep">Done right.</span>
             </h1>
             <p className="ix-hero-rise mx-auto mt-5 max-w-[34rem] text-pretty text-[17.5px] leading-[1.5] text-ink-soft md:mt-7 md:text-[21px]" style={{ ["--rise-delay" as string]: "0.12s" }}>
-              Transform how guests access menus, directories and information. Update everything from one place, without reprinting a thing.
+              Menus, directories and guest information, updated from one place. Nothing to reprint.
             </p>
             <div className="ix-hero-rise mt-7 flex flex-wrap justify-center gap-2.5 md:mt-9 md:gap-3" style={{ ["--rise-delay" as string]: "0.22s" }}>
               <Link href="/informax-cloud" className="ix-btn ix-btn-primary max-sm:px-5!">
