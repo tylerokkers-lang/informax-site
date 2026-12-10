@@ -135,6 +135,7 @@ export default function RestaurantsPage() {
               </RevealStaggerItem>
             ))}
           </RevealStagger>
+          <p className="mt-8 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">Illustrations. You download each Scan Point as an image and add it to your own menus, cards or signs.</p>
         </Container>
       </Section>
 
