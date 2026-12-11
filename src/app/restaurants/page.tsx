@@ -79,7 +79,7 @@ export default function RestaurantsPage() {
             </Reveal>
           </div>
           <div className="mt-10 text-center">
-            <ScreenNote>Real guest screens from the Informax Cloud development build. The Copper Table is a fictional restaurant; times are an example.</ScreenNote>
+            <ScreenNote>Real Informax Cloud guest screens. The Copper Table is a fictional restaurant; times are an example.</ScreenNote>
           </div>
         </Container>
       </Section>

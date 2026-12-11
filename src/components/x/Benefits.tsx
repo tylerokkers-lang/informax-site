@@ -63,7 +63,7 @@ const BENEFITS = [
   },
   {
     visual: <Guest />,
-    title: "Nothing for guests to install.",
+    title: "No app for guests to install.",
     body: "The phone's camera opens your menu or directory in a moment. No app, no account, no waiting.",
   },
 ];

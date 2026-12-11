@@ -176,11 +176,13 @@ for (const t of ["Checking room or treatment availability", "Taking bookings or 
   ok(await page.getByText(t, { exact: true }).first().isVisible(), `hospitality says Informax leaves "${t}" to the team`);
 }
 await page.goto(BASE + "/informax-cloud", { waitUntil: "networkidle" });
-await page.getByText("Is Informax Cloud available today?").click();
-ok(await page.getByText("Self-service setup and billing are being prepared for launch", { exact: false }).isVisible(), "Cloud labels launch-only work");
+// Founder decisions D1, D2, D11 (11 Dec 2026): start with a demo; online sign-up later; the approved existing-customer line.
+await page.getByText("How do I start with Informax Cloud?").click();
+ok(await page.getByText("Online sign-up will follow later", { exact: false }).isVisible(), "Cloud says how to start today, and that online sign-up is later");
+ok((await page.getByText("Existing customers: sign in as usual. Nothing changes for you until we contact you about moving.", { exact: false }).count()) >= 1, "Cloud carries the approved existing-customer line");
 for (const path of ["/", "/informax-cloud", "/hospitality", "/restaurants", "/how-it-works"]) {
   await page.goto(BASE + path, { waitUntil: "networkidle" });
-  ok((await page.getByText(/development build/i).count()) >= 1, `${path} labels product screens as the development build`);
+  ok((await page.getByText(/Real Informax Cloud/i).count()) >= 1 && (await page.getByText(/development build/i).count()) === 0, `${path} labels product screens as real Informax Cloud screens, never a development build`);
   ok((await page.getByText(/fictional/i).count()) >= 1, `${path} says the businesses shown are fictional`);
 }
 // 8c. Explicit prices and plan continuity, superseding the old no-pricing/no-QR copy rule.
@@ -196,10 +198,17 @@ for (const old of ["£199", "£249", "£2,688", "£900", "six months", "£1,638"
 ok(!/introduct/i.test(body), "pricing has no introductory offer");
 const description = await page.locator('meta[name="description"]').getAttribute("content");
 ok(description.includes("£149 a month") && description.includes("£1,188") && description.includes("£600") && !/introduct|then £149/i.test(description), "pricing metadata carries the final prices only");
-for (const plan of ["annual", "monthly"]) {
-  const label = `Choose ${plan}`;
-  const href = await page.getByRole("link", { name: label }).getAttribute("href");
-  ok(href === `/signup?plan=${plan}`, `${label} carries its plan to signup`);
+// While online subscriptions are closed (founder decision D1, CXO R19), both plan buttons ask for a demo; once CLOUD_SIGNUP_URL is set
+// they become "Choose annual" / "Choose monthly" and carry the plan to signup.
+if (process.env.CLOUD_SIGNUP_URL) {
+  for (const plan of ["annual", "monthly"]) {
+    const label = `Choose ${plan}`;
+    const href = await page.getByRole("link", { name: label }).getAttribute("href");
+    ok(href === `/signup?plan=${plan}`, `${label} carries its plan to signup`);
+  }
+} else {
+  const demos = await page.locator("main").getByRole("link", { name: "Request a demo" }).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  ok(demos.filter((h) => h === "/enquire?interest=informax-cloud").length >= 2 && (await page.getByRole("link", { name: /Choose (annual|monthly)/ }).count()) === 0, "while subscriptions are closed, both plans ask for a demo and nothing offers to buy");
 }
 await page.goto(BASE + "/signup?plan=annual", { waitUntil: "networkidle" });
 ok(await page.getByText("Annual: £1,188 upfront per year (£99/month equivalent)", { exact: true }).isVisible(), "signup retains the annual plan");

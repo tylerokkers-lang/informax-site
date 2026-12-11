@@ -11,7 +11,7 @@ import { DEMO_CTA } from "@/lib/constants";
 export const metadata: Metadata = {
   title: { absolute: "Informax | Digital experiences. Done right." },
   description:
-    "Hotels, restaurants and venues deliver menus and guest information through Informax Scan Points. One Scan Point. Unlimited placements. Instant updates.",
+    "Informax Cloud keeps the menus and guest information of hotels, restaurants and venues up to date behind Scan Points, from one place.",
   alternates: { canonical: "/" },
 };
 
@@ -40,7 +40,7 @@ export default function Home() {
               <br className="hidden sm:block" /> <span className="text-brass-deep">Done right.</span>
             </h1>
             <p className="ix-hero-rise mx-auto mt-5 max-w-[34rem] text-pretty text-[17.5px] leading-[1.5] text-ink-soft md:mt-7 md:text-[21px]" style={{ ["--rise-delay" as string]: "0.12s" }}>
-              Menus, directories and guest information, updated from one place. Nothing to reprint.
+              Informax Cloud keeps menus, directories and guest information up to date from one place, without reprinting.
             </p>
             <div className="ix-hero-rise mt-7 flex flex-wrap justify-center gap-2.5 md:mt-9 md:gap-3" style={{ ["--rise-delay" as string]: "0.22s" }}>
               <Link href="/informax-cloud" className="ix-btn ix-btn-primary max-sm:px-5!">
@@ -64,12 +64,11 @@ export default function Home() {
                     <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
-                <p className="mt-0.5 text-[15px] leading-snug text-ink-mute">One Scan Point. Unlimited placements. Instant updates.</p>
               </div>
             </div>
             <Showcase />
             <div className="mx-auto mt-2 max-w-[880px] sm:mt-3">
-              <ScreenNote>Real Informax Cloud screens, development build. Marlowe Grand is a fictional hotel.</ScreenNote>
+              <ScreenNote>Real Informax Cloud screens. Marlowe Grand is a fictional hotel.</ScreenNote>
             </div>
           </div>
         </Container>
@@ -80,7 +79,7 @@ export default function Home() {
         <Container>
           <Reveal className="mb-9 flex flex-col gap-3 md:mb-12 md:flex-row md:items-end md:justify-between">
             <h2 id="benefits-h" className="x-title max-w-[22ch] text-balance text-[clamp(30px,4vw,52px)] text-ink">
-              Always accurate. <span className="text-ink-quiet">Nothing for guests to install.</span>
+              Always accurate. <span className="text-ink-quiet">Opens in any phone&apos;s browser.</span>
             </h2>
             <Link href="/how-it-works" className="ix-link group shrink-0 text-brass-deep hover:text-ink">
               How it works <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
@@ -123,7 +122,26 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 5. Final call to action */}
+      {/* 5. The studio, as its own section after the product (founder decision D10, 11 December 2026) */}
+      <section aria-labelledby="studio-h" className="bg-white py-16 md:py-20">
+        <Container>
+          <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-[14px] font-semibold text-brass-deep">Also from Informax</p>
+              <h2 id="studio-h" className="x-title mt-2 max-w-[24ch] text-balance text-[clamp(26px,3.2vw,40px)] text-ink">
+                Websites and design, <span className="text-ink-quiet">from the same studio.</span>
+              </h2>
+              <p className="mt-3 max-w-[40rem] text-[16.5px] leading-relaxed text-ink-mute">We design websites, menus and guest directories for businesses that want them, separately from Informax Cloud.</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2.5">
+              <Link href="/websites" className="ix-btn ix-btn-secondary">Websites</Link>
+              <Link href="/digital-experiences" className="ix-btn ix-btn-secondary">Digital experiences</Link>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* 6. Final call to action */}
       <section aria-labelledby="close-h" className="bg-paper px-3 pb-3 md:px-4 md:pb-4">
         <div className="relative overflow-hidden rounded-[28px] bg-charcoal-950 px-6 py-14 text-center md:rounded-[40px] md:py-20">
           <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brass/25 blur-[120px]" />

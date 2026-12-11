@@ -20,7 +20,7 @@ const BENEFITS = [
   { title: "Fewer repeat questions", body: "Reception spends less time answering what the directory already explains." },
   { title: "Always current", body: "Change it once in Informax Cloud and every room shows the new version." },
   { title: "Unmistakably yours", body: "Designed around your brand, your tone and your property. No templates." },
-  { title: "Nothing to download", body: "It opens straight away in the phone's own browser." },
+  { title: "No download", body: "It opens straight away in the phone's own browser." },
   { title: "Everything, once", body: "Dining, Spa, services and local knowledge, gathered in one place." },
 ];
 
@@ -35,7 +35,7 @@ const CREATE = [
 const STEPS = [
   { n: "01", title: "We design it", body: "Around your brand, your guests and the way your property runs." },
   { n: "02", title: "We connect it", body: "Each experience is published in Informax Cloud, behind Scan Points where guests need them." },
-  { n: "03", title: "It stays current", body: "Update it whenever something changes. Nothing is reprinted or replaced." },
+  { n: "03", title: "It stays current", body: "Update it whenever something changes, without reprinting or replacing it." },
 ];
 
 export default function DigitalExperiencesPage() {
