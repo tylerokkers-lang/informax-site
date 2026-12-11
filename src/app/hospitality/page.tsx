@@ -106,7 +106,7 @@ export default function HospitalityPage() {
             </Reveal>
           </div>
           <div className="mt-10 text-center">
-            <ScreenNote>Real guest screens from the Informax Cloud development build. Marlowe Grand is a fictional hotel.</ScreenNote>
+            <ScreenNote>Real Informax Cloud guest screens. Marlowe Grand is a fictional hotel.</ScreenNote>
           </div>
         </Container>
       </Section>

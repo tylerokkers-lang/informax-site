@@ -25,11 +25,11 @@ const FEATURES = [
   { icon: LayoutGrid, title: "Spaces", body: "Organised like your property, in your team's own words." },
   { icon: ImageIcon, title: "Your brand", body: "Your logo on the loading screen guests see first." },
   { icon: MonitorSmartphone, title: "Computer or phone", body: "Make a change from the office, or from the pass between services." },
-  { icon: Globe, title: "Nothing for guests to install", body: "The phone's camera opens your content in the browser." },
+  { icon: Globe, title: "No app for guests", body: "The phone's camera opens your content in the browser." },
 ];
 
 const QUESTIONS = [
-  { q: "Is Informax Cloud available today?", a: "The new Informax Cloud shown on this site is in development, and the screens are from its development build. Self-service setup and billing are being prepared for launch. Existing customers keep using their current account as they do today. Request a demo and we will show you the workflow and what it means for your property." },
+  { q: "How do I start with Informax Cloud?", a: "Request a demo. We show you the workflow and set up your property with you. Online sign-up will follow later. Existing customers: sign in as usual. Nothing changes for you until we contact you about moving." },
   { q: "What can a Scan Point open?", a: "A PDF, such as your menu or guest directory, or a page on your own website. You can switch between the two whenever you like." },
   { q: "How quickly do changes appear?", a: "As soon as Cloud confirms it is live, anyone who scans gets the new version. A guest who already has the page open sees it when they refresh." },
   { q: "Can I edit a single dish inside Cloud?", a: "Not today. You upload the updated PDF, made the way you already make it, or link your website. If you would like us to design your menus and directories, that is a separate service." },
@@ -183,7 +183,7 @@ export default function CloudPage() {
       {/* Everything included */}
       <Section tone="alt" labelledBy="features-h">
         <Container>
-          <Heading id="features-h" eyebrow="What is included" title="Everything a busy team needs." soft="Nothing it does not." />
+          <Heading id="features-h" eyebrow="What is included" title="Everything a busy team needs." soft="In one place." />
           <RevealStagger className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[28px] bg-line sm:grid-cols-2 lg:grid-cols-5 md:mt-16">
             {FEATURES.map(({ icon: Icon, title, body }) => (
               <RevealStaggerItem key={title} className="bg-white p-6 md:p-7">
@@ -196,59 +196,6 @@ export default function CloudPage() {
         </Container>
       </Section>
 
-      {/* What is available today, and what arrives with launch. */}
-      <Section tone="white" labelledBy="status-h">
-        <Container>
-          <Heading
-            id="status-h"
-            eyebrow="Where things stand"
-            title="Available today,"
-            soft="and arriving at launch."
-            lead="We would rather be precise than impressive. Here is what customers use now, and what the new Informax Cloud on this page adds."
-            size="md"
-          />
-          <div className="mt-12 grid grid-cols-1 gap-x-16 md:grid-cols-2">
-            {[
-              {
-                h: "Available today",
-                dot: "bg-moss",
-                items: [
-                  "Scan Points that open a PDF or a page of your website",
-                  "Temporary content with an end time",
-                  "Version history, with earlier versions to restore",
-                  "Personal sign-ins and a record of every change",
-                  "Optional design of menus, directories and brochures",
-                ],
-              },
-              {
-                h: "Arriving with the new Informax Cloud",
-                dot: "bg-brass",
-                items: [
-                  "The Property, Space and Scan Point workspace shown on this page",
-                  "The phone-first workflow for replacing a menu between services",
-                  "Online signup and subscription billing",
-                  "Self-service setup and inviting your own team",
-                ],
-              },
-            ].map((col) => (
-              <Reveal key={col.h}>
-                <h3 className="flex items-center gap-2.5 border-b border-line pb-4 text-[17px] font-semibold text-ink">
-                  <span aria-hidden className={`h-2 w-2 rounded-full ${col.dot}`} />
-                  {col.h}
-                </h3>
-                <ul>
-                  {col.items.map((t) => (
-                    <li key={t} className="border-b border-line py-4 text-[16.5px] text-ink-soft">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
       {/* Existing customers */}
       <Section tone="paper" labelledBy="existing-h" tight>
         <Container>
@@ -256,7 +203,7 @@ export default function CloudPage() {
             <div>
               <h2 id="existing-h" className="text-[20px] font-semibold tracking-[-0.015em] text-ink">Already an Informax customer?</h2>
               <p className="mt-2 max-w-[44rem] text-[16px] leading-relaxed text-ink-mute">
-                Your current account keeps working as it does today. Sign in as usual.
+                Existing customers: sign in as usual. Nothing changes for you until we contact you about moving.
               </p>
             </div>
             <a href={CLOUD_LOGIN_URL} className="ix-btn ix-btn-secondary shrink-0">
