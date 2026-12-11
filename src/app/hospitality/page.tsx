@@ -59,6 +59,8 @@ export default function HospitalityPage() {
           </div>
           <div className="ix-hero-rise mt-14 md:mt-20" style={{ ["--rise-delay" as string]: "0.3s", ["--rise-y" as string]: "40px" }}>
             <PlacementScene p={room} className="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[16/7.5]" />
+            {/* CXO audit R26: the drawn plate is artwork the customer downloads and prints; Informax does not supply a physical stand. */}
+            <p className="mt-5 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">Illustration. You download each Scan Point as an image and add it to your own cards, menus or signs.</p>
           </div>
         </Container>
       </section>

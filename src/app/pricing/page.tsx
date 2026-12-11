@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Container, DemoBand, Faq, Heading, Section } from "@/components/x/ui";
-import { Reveal } from "@/components/Reveal";
-import { PRICE } from "@/lib/cloud-plans";
+import { PRICE, planAction } from "@/lib/cloud-plans";
 
 export const metadata: Metadata = {
   title: "Informax Cloud pricing | Plans for your property",
@@ -87,6 +86,9 @@ export default function PricingPage() {
             <p className="ix-hero-rise mx-auto mt-7 max-w-[36rem] text-[19px] leading-relaxed text-ink-soft" style={{ ["--rise-delay" as string]: "0.18s" }}>
               Every Space, Scan Point, update and team sign-in for your property. Pay monthly, or pay yearly upfront and save {PRICE.annualSaving}.
             </p>
+            <p className="ix-hero-rise mx-auto mt-4 max-w-[36rem] text-[15px] leading-relaxed text-ink-mute" style={{ ["--rise-delay" as string]: "0.24s" }} data-testid="pricing-status">
+              Total prices, with no VAT added: Informax is not currently VAT registered. Online subscriptions are being prepared for launch, and no payment is taken on this website.
+            </p>
           </div>
         </Container>
       </section>
@@ -103,8 +105,8 @@ export default function PricingPage() {
               per="a month, billed yearly"
               line={`${PRICE.annual} billed upfront per year`}
               note={`That is ${PRICE.annualMonthlyEquivalent} a month, ${PRICE.annualSaving} less than paying monthly for a year.`}
-              href="/signup?plan=annual"
-              cta="Choose annual"
+              href={planAction("annual").href}
+              cta={planAction("annual").label}
             />
             <Plan
               id="monthly-h"
@@ -115,45 +117,12 @@ export default function PricingPage() {
               per="a month"
               line="Billed monthly"
               note={`${PRICE.monthlyYear} over 12 months.`}
-              href="/signup?plan=monthly"
-              cta="Choose monthly"
+              href={planAction("monthly").href}
+              cta={planAction("monthly").label}
             />
           </div>
 
-          {/* A year, side by side: the comparison people otherwise work out on paper. */}
-          <Reveal className="mx-auto mt-14 max-w-[980px]">
-            <h2 className="text-[15px] font-semibold text-ink">A year, side by side</h2>
-            <table className="mt-5 w-full border-collapse text-left text-[16px]">
-              <caption className="sr-only">Cost per property for 12 months on each plan</caption>
-              <thead>
-                <tr className="border-b border-line text-[13px] text-ink-mute">
-                  <th scope="col" className="py-3 pr-4 font-semibold">Per property</th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">Annual</th>
-                  <th scope="col" className="py-3 font-semibold">Monthly</th>
-                </tr>
-              </thead>
-              <tbody className="x-num text-ink">
-                <tr className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-medium text-ink-soft">You pay</th>
-                  <td className="py-4 pr-4">{PRICE.annual} once a year</td>
-                  <td className="py-4">{PRICE.monthly} a month</td>
-                </tr>
-                <tr className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-medium text-ink-soft">Monthly equivalent</th>
-                  <td className="py-4 pr-4">{PRICE.annualMonthlyEquivalent}</td>
-                  <td className="py-4">{PRICE.monthly}</td>
-                </tr>
-                <tr className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-semibold">Total for 12 months</th>
-                  <td className="py-4 pr-4 font-semibold">{PRICE.annual}</td>
-                  <td className="py-4 font-semibold">{PRICE.monthlyYear}</td>
-                </tr>
-              </tbody>
-            </table>
-            <p className="mt-5 text-[14px] leading-relaxed text-ink-mute">
-              Total prices, with no VAT added: Informax is not currently VAT registered. Online subscriptions are being prepared for launch, and no payment is taken on this website.
-            </p>
-          </Reveal>
+          {/* CXO audit R19: the "A year, side by side" table repeated the cards' figures and is removed; the cards carry every price. */}
         </Container>
       </section>
 

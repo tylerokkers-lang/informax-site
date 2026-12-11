@@ -40,7 +40,7 @@ await page.goto(BASE + "/", { waitUntil: "networkidle" });
 ok((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim() === "Digital experiences. Done right.", "home h1 is exactly \"Digital experiences. Done right.\" (owner, 21 Nov 2026)");
 const hero = page.locator("section").first();
 ok((await hero.getByRole("link", { name: "Explore Informax Cloud" }).first().getAttribute("href")) === "/informax-cloud", "hero primary action: Explore Informax Cloud");
-ok((await hero.getByRole("link", { name: "Request a Demo" }).getAttribute("href")) === "/enquire", "hero secondary action: Request a Demo");
+ok((await hero.getByRole("link", { name: "Request a demo" }).getAttribute("href")) === "/enquire", "hero secondary action: Request a demo");
 const primary = page.getByRole("navigation", { name: "Primary", exact: true });
 for (const [name, href] of [["Informax Cloud", "/informax-cloud"], ["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["About", "/about"]]) {
   ok((await primary.getByRole("link", { name, exact: true }).getAttribute("href")) === href, `primary navigation: ${name} -> ${href}`);
@@ -132,7 +132,7 @@ await mp.goto(BASE + "/", { waitUntil: "networkidle" });
 await mp.getByRole("button", { name: "Open menu" }).click();
 const mobileNav = mp.getByRole("navigation", { name: "Mobile" });
 ok(await mobileNav.getByRole("link", { name: "Hospitality" }).isVisible(), "mobile menu opens with the nav links");
-ok(await mobileNav.getByRole("link", { name: "Request a Demo" }).isVisible(), "mobile menu has Request a Demo");
+ok(await mobileNav.getByRole("link", { name: "Request a demo" }).isVisible(), "mobile menu has Request a demo");
 await mp.keyboard.press("Escape");
 await mp.waitForTimeout(600);
 ok(!(await mobileNav.isVisible().catch(() => false)), "Escape closes the mobile menu");
@@ -163,7 +163,7 @@ ok(statuses[5] === 429, `enquiry: sixth request in ten minutes from one client -
 
 // 7. The enquiry form shows field errors in the page.
 await page.goto(BASE + "/enquire", { waitUntil: "networkidle" });
-await page.getByRole("button", { name: "Send enquiry" }).click();
+await page.getByRole("button", { name: "Request a demo" }).click();
 await page.waitForTimeout(400);
 ok(await page.getByText("Please enter your restaurant, hotel or company name.").isVisible(), "enquiry form shows its own validation");
 
@@ -218,11 +218,11 @@ for (const p of PAGES) {
   ok(links.every((h) => h === "https://informax.cloud/login"), `${p}: every informax.cloud link is the customer log-in (${[...new Set(links)].join(", ")})`);
 }
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
-const login = page.locator("header a", { hasText: "Customer log in" }).first();
-const demo = page.locator("header a", { hasText: "Request a Demo" }).first();
+const login = page.locator("header a", { hasText: "Sign in" }).first();
+const demo = page.locator("header a", { hasText: "Request a demo" }).first();
 const [lf, df] = await Promise.all([login.evaluate((e) => parseFloat(getComputedStyle(e).fontSize)), demo.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))]);
 const lbg = await login.evaluate((e) => getComputedStyle(e).backgroundColor);
-ok(lf < df && (lbg === "rgba(0, 0, 0, 0)" || lbg === "transparent"), `header "Customer log in" is secondary (font ${lf}px vs ${df}px, no fill)`);
+ok(lf < df && (lbg === "rgba(0, 0, 0, 0)" || lbg === "transparent"), `header "Sign in" is secondary (font ${lf}px vs ${df}px, no fill)`);
 // 8e. Enquiry prefill from "Ask about Informax Cloud", and nothing for unknown values.
 await page.goto(BASE + "/enquire?interest=informax-cloud", { waitUntil: "networkidle" });
 ok(await page.getByRole("group", { name: "What would you like to explore?" }).getByLabel("Informax Cloud").isChecked(), "?interest=informax-cloud ticks Informax Cloud");
