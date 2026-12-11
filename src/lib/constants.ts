@@ -77,13 +77,11 @@ export const FOOTER_LEGAL_LINKS = [
 ] as const;
 
 export const ENQUIRY_INTERESTS = [
+  // CXO audit R20: five choices at most. These are exactly the ones a link can preselect (/enquire?interest=…); anything else
+  // goes in the message box.
+  "Informax Cloud",
   "A demonstration",
   "Restaurant menus",
   "Hotel guest directory",
-  "Spa & wellness",
-  "Scan Points",
   "Content design",
-  "Informax Cloud",
-  "Something else",
-  "Not sure yet",
 ] as const;
