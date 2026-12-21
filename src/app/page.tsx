@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Showcase from "@/components/x/Showcase";
+import HeroFilm from "@/components/x/HeroFilm";
 import Benefits from "@/components/x/Benefits";
 import ScanPoint from "@/components/x/ScanPoint";
 import { Container, ScreenNote } from "@/components/x/ui";
@@ -35,35 +36,24 @@ export default function Home() {
       <section
         aria-labelledby="hero-h"
         data-header-tone="dark"
-        className="relative flex min-h-[88svh] items-center overflow-hidden bg-charcoal-950 bg-[url(/video/network-hero-poster.jpg)] bg-cover bg-center pb-16 pt-[104px] md:pt-[124px]"
+        className="relative flex h-[100svh] min-h-[620px] items-end overflow-hidden bg-charcoal-950 bg-[url(/video/network-hero-poster.jpg)] bg-cover bg-center pb-12 md:bg-[url(/video/network-hero-desktop-poster.jpg)] md:pb-20"
       >
-        <video
-          aria-hidden="true"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/video/network-hero-poster.jpg"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-        >
-          <source src="/video/network-hero.mp4" type="video/mp4" />
-        </video>
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-charcoal-950/45" />
+        <HeroFilm />
         <Container wide>
-          <div className="relative mx-auto max-w-[1100px] text-center">
-            <h1 id="hero-h" className="ix-hero-rise x-display text-[clamp(46px,7.6vw,116px)] text-white" style={{ ["--rise-y" as string]: "22px" }}>
-              Digital <span className="whitespace-nowrap">experiences.</span>
-              <br className="hidden sm:block" /> <span className="text-brass-light">Done right.</span>
+          <div className="relative max-w-[880px]">
+            <h1 id="hero-h" className="ix-hero-rise text-[clamp(44px,6.4vw,88px)] font-extralight leading-[1.04] tracking-[-0.03em] text-white" style={{ ["--rise-y" as string]: "22px" }}>
+              Digital experiences.
+              <br /> Done right.
             </h1>
-            <p className="ix-hero-rise mx-auto mt-5 max-w-[34rem] text-pretty text-[17.5px] leading-[1.5] text-white/80 md:mt-7 md:text-[21px]" style={{ ["--rise-delay" as string]: "0.12s" }}>
+            <p className="ix-hero-rise mt-5 max-w-[36rem] text-pretty text-[17px] leading-[1.55] text-white/85 md:mt-7 md:text-[20px]" style={{ ["--rise-delay" as string]: "0.12s" }}>
               Transform how guests access menus, directories and information. Update everything from one place, without reprinting a thing.
             </p>
-            <div className="ix-hero-rise mt-7 flex flex-wrap justify-center gap-2.5 md:mt-9 md:gap-3" style={{ ["--rise-delay" as string]: "0.22s" }}>
-              <Link href="/informax-cloud" className="ix-btn ix-btn-primary max-sm:px-5!">
+            <div className="ix-hero-rise mt-7 flex flex-wrap gap-3 md:mt-9" style={{ ["--rise-delay" as string]: "0.22s" }}>
+              <Link href="/informax-cloud" className="ix-btn ix-btn-primary rounded-full! px-6!">
                 Explore Informax Cloud
-                <ArrowRight size={17} aria-hidden className="-mr-0.5 max-sm:hidden" />
+                <ArrowRight size={17} aria-hidden className="-mr-0.5" />
               </Link>
-              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark max-sm:px-5!">
+              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark rounded-full! px-6!">
                 {DEMO_CTA.label}
               </Link>
             </div>
