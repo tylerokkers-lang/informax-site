@@ -11,6 +11,10 @@ redesign is on branch `redesign/restaurant-first`, NOT live. Production still
 serves `main` (the 28 September Access Point site, §0b). Once §0c is merged,
 §0b, §0a and §0 are historical wherever they conflict with it.
 
+## 21 December 2026: homepage video hero (branch `hero/network-film`, NOT live until merged)
+
+The homepage hero is now a full-width film (`public/video/network-hero.mp4`, poster alongside) with white copy; the showcase sits in its own section below. Film: owner-supplied 640x1408 portrait clip, slowed 2.5x, end cross-faded into the start (21.9 s loop, muted). Portrait source is soft when cropped on desktop: a landscape version would be sharper. Needs the owner's review of the preview before merging.
+
 ## 2 December 2026: final pricing, no introductory offer (branch `pricing/final-2026-12-02`, NOT live until merged)
 
 The owner finalised pricing and VAT on 2 December 2026 (decisions D3/D4). **Current prices, per property:** **£149 a month**, or **£1,188 paid annually upfront**, equivalent to **£99 a month**, a saving of **£600** compared with paying monthly for a year (£1,788). **There is no introductory or promotional price of any kind**: the earlier "£99 a month for the first 3 months, then £149" offer, the £1,638 first-year total and the "save £450" figure are withdrawn. Informax Ltd is not VAT registered: prices are the total, no VAT is added. The website has never shown a setup fee and this change adds none.

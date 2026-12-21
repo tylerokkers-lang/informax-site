@@ -32,14 +32,30 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero, and 2. Informax Cloud working: one continuous opening, so the product is in view at once. */}
-      <section aria-labelledby="hero-h" className="bg-paper pb-14 pt-[92px] md:pb-20 md:pt-[124px]">
+      <section
+        aria-labelledby="hero-h"
+        data-header-tone="dark"
+        className="relative flex min-h-[88svh] items-center overflow-hidden bg-charcoal-950 bg-[url(/video/network-hero-poster.jpg)] bg-cover bg-center pb-16 pt-[104px] md:pt-[124px]"
+      >
+        <video
+          aria-hidden="true"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/video/network-hero-poster.jpg"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+        >
+          <source src="/video/network-hero.mp4" type="video/mp4" />
+        </video>
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-charcoal-950/45" />
         <Container wide>
-          <div className="mx-auto max-w-[1100px] text-center">
-            <h1 id="hero-h" className="ix-hero-rise x-display text-[clamp(46px,7.6vw,116px)] text-ink" style={{ ["--rise-y" as string]: "22px" }}>
+          <div className="relative mx-auto max-w-[1100px] text-center">
+            <h1 id="hero-h" className="ix-hero-rise x-display text-[clamp(46px,7.6vw,116px)] text-white" style={{ ["--rise-y" as string]: "22px" }}>
               Digital <span className="whitespace-nowrap">experiences.</span>
-              <br className="hidden sm:block" /> <span className="text-brass-deep">Done right.</span>
+              <br className="hidden sm:block" /> <span className="text-brass-light">Done right.</span>
             </h1>
-            <p className="ix-hero-rise mx-auto mt-5 max-w-[34rem] text-pretty text-[17.5px] leading-[1.5] text-ink-soft md:mt-7 md:text-[21px]" style={{ ["--rise-delay" as string]: "0.12s" }}>
+            <p className="ix-hero-rise mx-auto mt-5 max-w-[34rem] text-pretty text-[17.5px] leading-[1.5] text-white/80 md:mt-7 md:text-[21px]" style={{ ["--rise-delay" as string]: "0.12s" }}>
               Transform how guests access menus, directories and information. Update everything from one place, without reprinting a thing.
             </p>
             <div className="ix-hero-rise mt-7 flex flex-wrap justify-center gap-2.5 md:mt-9 md:gap-3" style={{ ["--rise-delay" as string]: "0.22s" }}>
@@ -47,13 +63,17 @@ export default function Home() {
                 Explore Informax Cloud
                 <ArrowRight size={17} aria-hidden className="-mr-0.5 max-sm:hidden" />
               </Link>
-              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary max-sm:px-5!">
+              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark max-sm:px-5!">
                 {DEMO_CTA.label}
               </Link>
             </div>
           </div>
+        </Container>
+      </section>
 
-          <div className="ix-hero-rise mt-9 md:mt-12" style={{ ["--rise-delay" as string]: "0.36s", ["--rise-y" as string]: "36px", ["--rise-dur" as string]: "1.2s" }}>
+      <section aria-label="Informax Cloud in action" className="bg-paper py-12 md:py-20">
+        <Container wide>
+          <div className="ix-hero-rise" style={{ ["--rise-delay" as string]: "0.36s", ["--rise-y" as string]: "36px", ["--rise-dur" as string]: "1.2s" }}>
             <div className="mx-auto max-w-[880px]">
               <div className="mb-3 md:mb-4">
                 <div className="flex items-baseline justify-between gap-4">
