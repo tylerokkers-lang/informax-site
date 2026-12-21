@@ -11,9 +11,9 @@ redesign is on branch `redesign/restaurant-first`, NOT live. Production still
 serves `main` (the 28 September Access Point site, §0b). Once §0c is merged,
 §0b, §0a and §0 are historical wherever they conflict with it.
 
-## 21 December 2026: homepage video hero (branch `hero/network-film`, NOT live until merged)
+## 21 December 2026: homepage video hero (branch `hero/network-film`, merged to `main`, owner approved release)
 
-The homepage hero is now a full-width film (`public/video/network-hero.mp4`, poster alongside) with white copy; the showcase sits in its own section below. Film: owner-supplied 640x1408 portrait clip, slowed 2.5x, end cross-faded into the start (21.9 s loop, muted). From 768px wide, `network-hero-desktop.mp4` (owner-supplied 1184x736 landscape clip, same treatment) plays instead; phones keep the portrait clip. Layout takes its cue from ifs.com at the owner's request: full-screen, darkened film, bottom-left light-weight headline, pill buttons, no pause button (removed at the owner's request) (`src/components/x/HeroFilm.tsx`). Needs the owner's review of the preview before merging.
+The homepage hero is now a full-width film (`public/video/network-hero.mp4`, poster alongside) with white copy; the showcase sits in its own section below. Film: owner-supplied 640x1408 portrait clip, slowed 2.5x, end cross-faded into the start (21.9 s loop, muted). From 768px wide, `network-hero-desktop.mp4` (owner-supplied 1184x736 landscape clip, same treatment) plays instead; phones keep the portrait clip. Layout takes its cue from ifs.com at the owner's request: full-screen, darkened film, bottom-left light-weight headline, pill buttons, no pause button (removed at the owner's request) (`src/components/x/HeroFilm.tsx`). Owner approved going live on 21 December.
 
 ## 2 December 2026: final pricing, no introductory offer (branch `pricing/final-2026-12-02`, NOT live until merged)
 
