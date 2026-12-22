@@ -47,7 +47,7 @@ const ringBox = (px: readonly [number, number], phone: boolean, x?: typeof ROW_X
   height: `${((px[1] - px[0]) / CROP_H) * 100}%`,
 });
 /** Where the dinner row sits on the captured guest directory (fractions of the screen height). */
-const DINNER = { top: 0.53, height: 0.034 }; // the directory's own dinner row (make-pdfs.mjs reports it)
+const DINNER = { top: 0.4657, height: 0.0385 }; // the directory's own dinner row (make-pdfs.mjs reports it)
 
 const noSubscribe = () => () => {};
 

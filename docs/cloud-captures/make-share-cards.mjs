@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { fonts } from "./collateral/common.mjs";
 const { chromium } = await import(process.env.PLAYWRIGHT_CORE ?? "playwright-core");
 const ROOT = resolve(import.meta.dirname, "../..");
-const REV = "r4"; // the capture suffix in src/lib/screens.ts
+const REV = "r5"; // the capture suffix in src/lib/screens.ts
 const CARDS = [
   ["src/app", "Informax Cloud for restaurants", "Your menu changes.", "Your Scan Points don’t.", `g-menu-after-${REV}`, "phone"],
   ["src/app/hospitality", "Informax Cloud for hotels", "A better guest experience.", "One simple update.", `g-directory-after-${REV}`, "phone"],

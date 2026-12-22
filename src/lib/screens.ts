@@ -6,7 +6,7 @@
  * own fictional demo businesses: The Copper Table (restaurant) and Marlowe Grand
  * Hotel. Every screen on the website was re-captured in that one pass; nothing is
  * redrawn. How they were made, and how to re-capture them, is in HANDOVER.md
- * ("Informax Cloud screenshots"). Files carry a revision suffix (-r4) so no
+ * ("Informax Cloud screenshots"). Files carry a revision suffix (-r5) so no
  * image cache can serve an older capture.
  *
  * The documents on screen (menus, directory, spa) are Informax sample designs for
@@ -17,8 +17,8 @@
  */
 export type Screen = { src: string; alt: string; width: number; height: number };
 
-const phone = (name: string, alt: string): Screen => ({ src: `/cloud/${name}-r4.webp`, alt, width: 780, height: 1688 });
-const desk = (name: string, alt: string): Screen => ({ src: `/cloud/${name}-r4.webp`, alt, width: 1800, height: 1125 });
+const phone = (name: string, alt: string): Screen => ({ src: `/cloud/${name}-r5.webp`, alt, width: 780, height: 1688 });
+const desk = (name: string, alt: string): Screen => ({ src: `/cloud/${name}-r5.webp`, alt, width: 1800, height: 1125 });
 
 const sample = (name: string, alt: string): Screen => ({ src: `/samples/${name}-r1.webp`, alt, width: 780, height: 1688 });
 

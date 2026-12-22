@@ -25,7 +25,7 @@ const USES = [
 ];
 
 /** Where the dinner row sits on the captured directory. */
-const DINNER = { top: 0.5306, height: 0.034 };
+const DINNER = { top: 0.4657, height: 0.0385 };
 
 const QUESTIONS = [
   { q: "Do we need to visit every room to make a change?", a: "No. Every room's Scan Point is a printed copy of the same Scan Point. You change what it opens in Informax Cloud and every copy shows the update on the next scan." },
