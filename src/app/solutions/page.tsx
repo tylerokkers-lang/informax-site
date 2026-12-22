@@ -82,6 +82,8 @@ export default function SolutionsPage() {
               </Reveal>
             ))}
           </div>
+          {/* CXO audit R26 */}
+          <p className="mt-8 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">The Scan Points shown are illustrations. You download each one as an image and add it to your own cards, menus or signs.</p>
         </Container>
       </Section>
 
@@ -102,7 +104,7 @@ export default function SolutionsPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-[13px] text-ink-mute">Guest pages shown are Informax sample designs for fictional venues.</p>
+                <p className="mt-6 text-[13px] text-ink-mute">Guest pages shown are Informax sample designs for fictional venues. The Scan Point is an illustration of the artwork you download.</p>
               </div>
             </div>
           </Container>

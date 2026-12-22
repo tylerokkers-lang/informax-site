@@ -63,16 +63,17 @@ const BENEFITS = [
   },
   {
     visual: <Guest />,
-    title: "Nothing for guests to install.",
+    title: "No app for guests to install.",
     body: "The phone's camera opens your menu or directory in a moment. No app, no account, no waiting.",
   },
 ];
 
 export default function Benefits() {
   return (
-    <ul tabIndex={0} aria-label="Informax Cloud benefits" className="scrollbar-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8ed1fc] -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+    // CXO audit R18: on a phone the cards stack, so none is clipped at the edge; three across from tablet width.
+    <ul aria-label="Informax Cloud benefits" className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-4">
       {BENEFITS.map((b) => (
-        <li key={b.title} className="w-[80vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none">
+        <li key={b.title}>
           <div aria-hidden className="h-[200px] overflow-hidden rounded-[24px] md:h-[230px]">
             {b.visual}
           </div>

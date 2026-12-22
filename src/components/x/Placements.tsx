@@ -90,7 +90,7 @@ export default function Placements() {
           </div>
         </div>
       </div>
-      <p className="mt-6 text-center text-[13px] text-ink-mute">Guest pages are Informax sample designs for fictional businesses.</p>
+      <p className="mt-6 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">Guest pages are Informax sample designs for fictional businesses. The Scan Point is an illustration: you download yours as an image and add it to your own menus, cards or signs.</p>
     </div>
   );
 }

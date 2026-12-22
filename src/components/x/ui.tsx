@@ -194,7 +194,7 @@ export function DemoBand({
 export function ScreenNote({ dark = false, children }: { dark?: boolean; children?: ReactNode }) {
   return (
     <p className={`text-[13px] leading-relaxed ${dark ? "text-cream-mute" : "text-ink-mute"}`}>
-      {children ?? "Real Informax Cloud screens from the development build. The businesses shown are fictional."}
+      {children ?? "Real Informax Cloud screens. The businesses shown are fictional."}
     </p>
   );
 }

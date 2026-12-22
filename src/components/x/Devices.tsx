@@ -91,7 +91,7 @@ export function BrowserFrame({
   className = "",
   sizes = "(min-width: 1180px) 960px, 94vw",
   priority = false,
-  address = "app.informax.cloud",
+  address = "informax.cloud",
   children,
   aspect,
   aspectClass,

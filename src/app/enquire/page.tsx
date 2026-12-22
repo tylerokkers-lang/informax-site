@@ -69,7 +69,7 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
         </div>
 
         <div className="order-2 rounded-[32px] bg-white p-6 text-ink shadow-[0_0_0_1px_rgba(11,21,36,0.06),0_40px_80px_-50px_rgba(11,21,36,0.35)] sm:p-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:p-12">
-          <EnquireForm initialInterests={preselected} />
+          <EnquireForm initialInterests={preselected} submitLabel="Request a demo" />
         </div>
       </div>
     </section>
