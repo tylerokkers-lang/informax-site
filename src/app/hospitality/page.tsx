@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const USES = [
   { icon: BedDouble, title: "In-room directory", body: "Everything about the stay, by the bed and on the desk." },
-  { icon: Flower2, title: "Spa and wellness", body: "Treatments, hours and this afternoon's offer." },
+  { icon: Flower2, title: "Spa and wellness", body: "Treatment lists, seasonal packages and booking details, always current for guests to call or visit the desk." },
   { icon: UtensilsCrossed, title: "Dining", body: "Restaurant hours, room service and tonight's menu." },
   { icon: Wifi, title: "Wi-Fi and reception", body: "Network details and the answers guests ask for first." },
   { icon: Sparkles, title: "Upgrades and offers", body: "Suites, experiences and seasonal packages, shown at the right moment." },

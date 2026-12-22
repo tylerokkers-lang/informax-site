@@ -26,7 +26,7 @@ const BENEFITS = [
 
 const CREATE = [
   { title: "Guest Directories", body: "The complete guide to your property, in every room." },
-  { title: "Spa & treatment menus", body: "Treatments, rituals and booking, at the Spa and in the room." },
+  { title: "Spa & treatment menus", body: "Treatments, rituals and booking details, at the Spa and in the room." },
   { title: "Restaurant & bar menus", body: "Current menus at the table, the bar and in-room dining." },
   { title: "In-room dining menus", body: "The room service menu, current at every bedside." },
   { title: "Welcome & local guides", body: "Arrival information and the best of the area." },
@@ -59,7 +59,7 @@ export default function DigitalExperiencesPage() {
       {/* Why ease of information matters */}
       <Section>
         <Head>
-          <Reveal blur>
+          <Reveal>
             <Kicker>Ease of information</Kicker>
             <Display>
               When information is easy, <Soft>the stay is easier.</Soft>
@@ -85,7 +85,7 @@ export default function DigitalExperiencesPage() {
       {/* The guest directory */}
       <Section tone="alt">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
-          <Reveal blur>
+          <Reveal>
             <Kicker>Guest Directories</Kicker>
             <Display>
               Your whole hotel, <Soft>in the guest&rsquo;s hand.</Soft>
@@ -112,7 +112,7 @@ export default function DigitalExperiencesPage() {
       {/* What we create */}
       <Section tone="dark">
         <Head>
-          <Reveal blur>
+          <Reveal>
             <Kicker dark>What we create</Kicker>
             <Display dark>
               Every piece of guest information, <Soft dark>designed.</Soft>
@@ -133,7 +133,7 @@ export default function DigitalExperiencesPage() {
       {/* How we work */}
       <Section>
         <Head>
-          <Reveal blur>
+          <Reveal>
             <Kicker>How we work</Kicker>
             <Display>
               Designed by us. <Soft>Kept current by you.</Soft>
@@ -154,7 +154,7 @@ export default function DigitalExperiencesPage() {
       {/* Update anywhere */}
       <Section tone="alt">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <Reveal blur>
+          <Reveal>
             <Kicker>Always current</Kicker>
             <Display>
               A new season. <Soft>A new directory in every room.</Soft>
@@ -176,7 +176,7 @@ export default function DigitalExperiencesPage() {
       {/* Built in hospitality */}
       <Section>
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-24">
-          <Reveal blur>
+          <Reveal>
             <Kicker>Built in hospitality</Kicker>
             <Display>
               Made by people who have <Soft>worked the front office.</Soft>
@@ -190,7 +190,7 @@ export default function DigitalExperiencesPage() {
             </p>
             <Link
               href="/about"
-              className="mt-8 inline-block border-b border-ink pb-1 text-[15px] font-medium text-ink transition-colors hover:border-brass-deep hover:text-brass-deep"
+              className="ix-btn ix-btn-secondary mt-8 rounded-full!"
             >
               Read our story
             </Link>

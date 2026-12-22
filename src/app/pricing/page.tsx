@@ -14,16 +14,14 @@ const INCLUDED = [
   "Your property, Spaces and Scan Points",
   "PDF and website content",
   "Scan Points you can print as often as you need",
-  "Temporary content with an end time, and scheduling",
+  "Temporary menus and offers, scheduled in advance if you like",
   "The current PDF and two earlier versions to restore",
   "Your logo on the screen guests see first",
   "A main administrator and personal team sign-ins",
 ];
 
 const QUESTIONS = [
-  { q: "Why choose annual?", a: `The annual payment is ${PRICE.annual}, equivalent to ${PRICE.annualMonthlyEquivalent} a month. Paying monthly costs ${PRICE.monthly} a month, ${PRICE.monthlyYear} over a year, so paying annually saves ${PRICE.annualSaving}.` },
-  { q: "Can I pay monthly?", a: `Yes. The monthly plan is ${PRICE.monthly} a month per property, paid each month.` },
-  { q: "Is VAT added?", a: "No. These are the total prices. Informax is not currently VAT registered." },
+  { q: "Should I pay monthly or yearly?", a: `Either. Monthly is ${PRICE.monthly} a month per property, ${PRICE.monthlyYear} over a year. The annual payment is ${PRICE.annual}, equivalent to ${PRICE.annualMonthlyEquivalent} a month, so it saves ${PRICE.annualSaving}.` },
   { q: "Are design services included?", a: "You can upload your own PDFs or link your existing website. If you would like Informax to design your menus, directories or other materials, that is an optional service, quoted separately." },
   { q: "Can I see it before choosing?", a: "Yes. A demo uses our own sample menus and directories, so you can see the guest experience and how your team would work in Informax Cloud." },
 ];
@@ -126,32 +124,28 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <Section tone="white" labelledBy="included-h">
+      {/* The checklist and the three questions people ask, side by side. */}
+      <Section tone="white" labelledBy="included-h" tight>
         <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <Heading
-              id="included-h"
-              eyebrow="Included in both plans"
-              title="The whole of Informax Cloud."
-              soft="No tiers to compare."
-              lead="Self-service setup and team invitations are part of the launch being prepared. Until then, we set your property up with you."
-              size="md"
-            />
-            <ul className="border-t border-line">
-              {INCLUDED.map((text) => (
-                <li key={text} className="flex items-start gap-4 border-b border-line py-4 text-[17px] text-ink">
-                  <Check size={19} aria-hidden className="mt-0.5 shrink-0 text-brass-deep" />
-                  {text}
-                </li>
-              ))}
-            </ul>
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <Heading
+                id="included-h"
+                title="What’s included in every property"
+                lead="The same on both plans. Until online setup opens, we set your property up with you."
+                size="md"
+              />
+              <ul className="mt-8 border-t border-line">
+                {INCLUDED.map((text) => (
+                  <li key={text} className="flex items-start gap-4 border-b border-line py-3.5 text-[16.5px] text-ink">
+                    <Check size={19} aria-hidden className="mt-0.5 shrink-0 text-brass-deep" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Faq id="pricing-faq-h" items={QUESTIONS} title="Before you choose" compact />
           </div>
-        </Container>
-      </Section>
-
-      <Section tone="paper" labelledBy="pricing-faq-h">
-        <Container>
-          <Faq id="pricing-faq-h" items={QUESTIONS} title="Before you choose." />
         </Container>
       </Section>
 

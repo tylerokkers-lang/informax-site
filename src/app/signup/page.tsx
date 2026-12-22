@@ -36,7 +36,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
             <p className="mt-1 text-[17px] font-semibold text-ink">{label}</p>
             <p className="mt-2 text-[14px] text-ink-mute">Total price per property. No VAT is added: Informax is not currently VAT registered.</p>
             <Link href="/pricing" className="ix-link group mt-3 text-[14.5px] text-brass-deep hover:text-ink">
-              Compare the plans <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+              Compare the plans <ArrowRight size={15} aria-hidden />
             </Link>
           </div>
           <ol className="mt-10 border-t border-line">

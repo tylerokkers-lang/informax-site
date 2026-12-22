@@ -11,7 +11,20 @@ redesign is on branch `redesign/restaurant-first`, NOT live. Production still
 serves `main` (the 28 September Access Point site, §0b). Once §0c is merged,
 §0b, §0a and §0 are historical wherever they conflict with it.
 
-## 22 December 2026: CXO redesign, refreshed screenshots and new sample collateral (branch `integration/cxo-publication`, NOT live until merged)
+## 22 December 2026 (later): website experience audit (branch `ux/dec22-audit`, PREVIEW ONLY, NOT live until the owner merges)
+
+Starts from `main` `48ab922` (PR #12 is merged). Owner's brief: never merge, promote or touch domains from here.
+
+- **Homepage hero:** new approved headline and supporting line, with real Cloud, a Scan Point and the guest phone (`HeroProduct.tsx`) over the unchanged film (same files, posters and sources; only the dark overlay is lighter and directional). **`/websites` hero:** navy, two-tone, with real screenshots of the new homepage (`public/images/websites-informax-home-{desk,phone}-20261222b.jpg`; re-shoot under a new name if the homepage changes). `/websites` had no film on `main`, so none was added.
+- **Menu:** the close X was hidden (drawer above the header). The drawer now sits below the header, keeps focus inside, and Escape returns focus. Sign-in mark is ink on light headers and white on dark.
+- **Motion:** `Reveal.tsx` is CSS plus one observer, no framer-motion. Content is visible without JavaScript, and released after 4s if the app does not start. `useTabs.ts` holds the sliding pill and the tab keys. `Untilt.tsx` flattens the Cloud laptop.
+- **Copy rules (owner):** no live availability, opening-hours feature or recurrence claims. Say "Schedule a temporary menu or offer in advance. When it ends, your usual content returns automatically."
+- **Company details:** Informax Ltd, England and Wales, 17337593 (owner, from the incorporation confirmation), `COMPANY` in `constants.ts`, shown in the footer.
+- **Redirects:** `/privacy`, `/terms`, `/cookies`, `/login` are 301. **CORS:** `Access-Control-Allow-Origin` names this site instead of Vercel's `*`.
+- **References:** no approved, named hospitality reference is documented, so none is shown.
+- **QA:** `docs/qa/audit-checks.mjs` (17 routes at 1440, 820, 390 and 320, plus behaviour).
+
+## 22 December 2026: CXO redesign, refreshed screenshots and new sample collateral (branch `integration/cxo-publication`, merged to `main` as PR #12)
 
 Merges `ux/cxo-decisions` (`b7c2f15`, i.e. PRs #10 and #11) into `main` at `ee65165`. Production rollback target: Vercel deployment `dpl_FRFyzrTHUVLvdZrrsJXF1ax8QAxK` (`main` at `ee65165`).
 

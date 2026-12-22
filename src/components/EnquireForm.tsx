@@ -130,13 +130,13 @@ export default function EnquireForm({ initialInterests = [], initialMessage = ""
       </div>
 
       <Group n="01" title="What would you like to explore?">
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="group" aria-label="What would you like to explore?">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="What would you like to explore?">
           {ENQUIRY_INTERESTS.map((option) => {
             const checked = interests.includes(option);
             return (
               <label
                 key={option}
-                className={`flex min-h-[52px] cursor-pointer items-center justify-center rounded-[12px] border px-3 py-2.5 text-center text-[13.5px] font-medium leading-snug transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep ${
+                className={`inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border px-4 text-[14px] font-medium transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep ${
                   checked ? "border-ink bg-ink text-white" : "border-line bg-panel text-ink-soft hover:border-ink-mute"
                 }`}
               >

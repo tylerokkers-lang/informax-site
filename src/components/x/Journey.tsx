@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Building2, LayoutGrid, ScanLine, FileText } from "lucide-react";
 import { BrowserFrame } from "@/components/x/Devices";
+import { useTabs } from "@/components/x/useTabs";
 import type { ScreenKey } from "@/lib/screens";
 
 /**
@@ -59,7 +60,6 @@ export default function Journey() {
   const [manual, setManual] = useState(false);
   const [visible, setVisible] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     if (!box.current) return;
@@ -75,42 +75,39 @@ export default function Journey() {
     return () => clearTimeout(t);
   }, [playing, i]);
 
-  const choose = (n: number, focus = false) => {
+  const choose = (n: number) => {
     setManual(true);
     setI(n);
-    if (focus) tabs.current[n]?.focus();
   };
+  const { list, onKeyDown, tabRef, pillStyle } = useTabs(LEVELS.length, i, choose);
 
   const level = LEVELS[i];
 
   return (
     <div ref={box}>
       <div
+        ref={list}
         role="tablist"
         aria-label="The levels of Informax Cloud"
-        className="scrollbar-none -mx-6 flex snap-x gap-2 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-4 md:gap-3 md:px-0"
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") choose((i + 1) % LEVELS.length, true);
-          if (e.key === "ArrowLeft") choose((i + LEVELS.length - 1) % LEVELS.length, true);
-        }}
+        className="scrollbar-none relative -mx-6 flex snap-x gap-2 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-4 md:gap-3 md:px-0"
+        onKeyDown={onKeyDown}
       >
+        {pillStyle ? <span role="presentation" className="x-pill rounded-2xl bg-white shadow-[0_0_0_1px_rgba(11,21,36,0.06),0_12px_30px_-16px_rgba(11,21,36,0.25)]" style={pillStyle} /> : null}
         {LEVELS.map((l, n) => {
           const on = n === i;
           const Icon = l.icon;
           return (
             <button
               key={l.key}
-              ref={(el) => {
-                tabs.current[n] = el;
-              }}
+              ref={tabRef(n)}
               role="tab"
               id={`journey-tab-${l.key}`}
               aria-selected={on}
               aria-controls="journey-panel"
               tabIndex={on ? 0 : -1}
               onClick={() => choose(n)}
-              className={`relative flex min-w-[150px] shrink-0 snap-start items-center gap-3 overflow-hidden rounded-2xl px-4 py-4 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass md:min-w-0 ${
-                on ? "bg-white text-ink shadow-[0_0_0_1px_rgba(11,21,36,0.06),0_12px_30px_-16px_rgba(11,21,36,0.25)]" : "text-ink-mute hover:bg-white/60 hover:text-ink"
+              className={`relative flex min-w-[150px] shrink-0 snap-start items-center gap-3 overflow-hidden rounded-2xl px-4 py-4 text-left transition-[color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass md:min-w-0 ${
+                on ? `text-ink ${pillStyle ? "" : "bg-white"}` : "text-ink-mute hover:bg-white/60 hover:text-ink"
               }`}
             >
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${on ? "bg-ink text-white" : "bg-ink/5"}`}>
@@ -129,7 +126,7 @@ export default function Journey() {
       </div>
 
       <div id="journey-panel" role="tabpanel" aria-labelledby={`journey-tab-${level.key}`} className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:gap-14">
-        <div key={level.key} className="ixp-enter lg:pt-6">
+        <div key={level.key} className="x-swap lg:pt-6">
           <h3 className="x-title text-[clamp(28px,3vw,40px)] text-ink">{level.title}</h3>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">{level.body}</p>
           <ul className="mt-7 space-y-3 border-t border-line pt-6">

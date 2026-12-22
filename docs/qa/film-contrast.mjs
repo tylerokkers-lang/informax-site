@@ -6,7 +6,7 @@
 import { chromium } from "playwright-core";
 
 const BASE = process.env.BASE ?? "http://localhost:3200";
-const PAGES = ["/restaurants", "/hospitality"];
+const PAGES = ["/", "/restaurants", "/hospitality"];
 // Film sections below the hero that carry text (measured after scrolling them to the middle of the screen).
 const BANDS = { "/restaurants": ["#kitchen-h"] };
 const VIEWS = { desktop: { width: 1440, height: 900 }, tablet: { width: 834, height: 1112 }, phone: { width: 390, height: 844 } };
@@ -19,7 +19,7 @@ for (const [view, viewport] of Object.entries(VIEWS)) {
   const ctx = await browser.newContext({ viewport, isMobile: view !== "desktop", deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   for (const [path, band] of PAGES.flatMap((p) => [[p, null], ...(BANDS[p] ?? []).map((b) => [p, b])])) {
-    await page.goto(BASE + path, { waitUntil: "networkidle" });
+    await page.goto(BASE + path, { waitUntil: "load" });
     if (band) {
       await page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: "center" }), band);
       await page.waitForTimeout(600);
@@ -37,7 +37,7 @@ for (const [view, viewport] of Object.entries(VIEWS)) {
     // each element's own text (so a badge or chip inside a paragraph is judged on its own background). Text inside the
     // hero's cards (the phones and the story stage) is not over the film and is left out.
     const items = await page.evaluate((band) => {
-      const hero = band ? document.querySelector(band)?.closest("section") : document.querySelector("[data-film]")?.closest("header,section");
+      const hero = band ? document.querySelector(band)?.closest("section") : (document.querySelector("[data-film]") ?? document.querySelector("section > video"))?.closest("header,section");
       if (!hero || (!band && hero.getBoundingClientRect().top > innerHeight)) return null;
       hero.setAttribute("data-contrast", "");
       const out = [];

@@ -182,7 +182,7 @@ export default function VideoHero({
           >
             <Link href={primaryHref} className="ix-btn ix-btn-primary group">
               {primaryLabel}
-              <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight size={17} />
             </Link>
             <Link href={secondaryHref} className="ix-link text-white/70 hover:text-white">
               {secondaryLabel}

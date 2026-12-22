@@ -56,8 +56,15 @@ export default function RootLayout({
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <head>
+        {/* Entrances are only held back when JavaScript runs, and are released if the app has not started within 4s (see Reveal.tsx). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(d){d.dataset.motion="";setTimeout(function(){if(!("motionReady" in d.dataset))delete d.dataset.motion},4000)})(document.documentElement)`,
+          }}
+        />
         {/* Cheap head start for the Informax Cloud sign-in; the full
             connection is warmed only when someone points at the link. */}
         <link rel="dns-prefetch" href="https://informax.cloud" />

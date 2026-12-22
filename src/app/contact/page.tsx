@@ -43,7 +43,7 @@ export default function ContactPage() {
                 </>
               );
               const cls =
-                "flex items-center gap-4 rounded-[20px] bg-white p-4 shadow-[0_0_0_1px_rgba(11,21,36,0.06)] transition-shadow hover:shadow-[0_0_0_1px_rgba(11,21,36,0.12),0_16px_30px_-20px_rgba(11,21,36,0.3)] focus-visible:outline-2 focus-visible:outline-brass";
+                "flex items-center gap-4 rounded-[20px] x-card bg-white p-4 shadow-[0_0_0_1px_rgba(11,21,36,0.06)] focus-visible:outline-2 focus-visible:outline-brass";
               return (
                 <li key={title}>
                   {external || href.startsWith("mailto:") ? (

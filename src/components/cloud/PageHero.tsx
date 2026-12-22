@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -70,16 +70,16 @@ export default function PageHero({
           <motion.p {...enter(0.38)} className="mt-7 max-w-[46ch] text-[17px] leading-relaxed text-white/72 md:text-[18px]">
             {lede}
           </motion.p>
-          <motion.div {...enter(0.5)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <motion.div {...enter(0.5)} className="mt-10 flex flex-wrap items-center gap-3">
             <Link
               href={primary.href}
-              className="group inline-flex items-center gap-2.5 border-b border-white/40 pb-1 text-[15px] font-medium text-white transition-colors duration-300 hover:border-white"
+              className="ix-btn ix-btn-primary rounded-full!"
             >
               {primary.label}
-              <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowRight size={17} aria-hidden />
             </Link>
             {secondary && (
-              <Link href={secondary.href} className="text-[15px] font-medium text-white/60 transition-colors duration-300 hover:text-white">
+              <Link href={secondary.href} className="ix-btn ix-btn-secondary-dark rounded-full!">
                 {secondary.label}
               </Link>
             )}

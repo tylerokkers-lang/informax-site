@@ -98,10 +98,10 @@ export default function CloudEntrance({
           onClick={onClick}
           aria-label="Sign in to Informax Cloud"
           // Deliberately quiet: for existing V1 customers, secondary to the nav and to Request a demo.
-          className={`group hidden lg:inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-1 py-2 text-[13px] font-medium transition-colors duration-300 ${light ? "text-ink-mute hover:text-ink" : "text-cream-mute hover:text-white"} ${focusRing}`}
+          className={`group hidden lg:inline-flex items-center gap-1.5 whitespace-nowrap min-h-11 rounded-md px-1 py-2 text-[13px] font-medium transition-colors duration-300 ${light ? "text-ink-mute hover:text-ink" : "text-cream-mute hover:text-white"} ${focusRing}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MARK} alt="" width={20} height={18} className="h-[13px] w-auto shrink-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
+          <img src={MARK} alt="" width={20} height={18} className={`h-[13px] w-auto shrink-0 ${light ? "brightness-0" : "brightness-0 invert"}`} />
           Sign in
         </a>
       ) : (
@@ -114,7 +114,7 @@ export default function CloudEntrance({
           className={`group mt-8 flex w-full items-center gap-2.5 border-t pt-6 text-[15px] font-medium transition-colors duration-300 ${light ? "border-line text-ink-mute hover:text-ink" : "border-white/10 text-cream-mute hover:text-white"} ${focusRing}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MARK} alt="" width={20} height={18} className="h-[15px] w-auto shrink-0 opacity-70" />
+          <img src={MARK} alt="" width={20} height={18} className={`h-[15px] w-auto shrink-0 ${light ? "brightness-0" : "brightness-0 invert"}`} />
           Sign in
         </a>
       )}

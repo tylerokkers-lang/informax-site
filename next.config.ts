@@ -49,6 +49,8 @@ const SECURITY_HEADERS = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // Vercel adds "*" to static pages. Nothing here is read cross-origin, so name this site instead.
+  { key: "Access-Control-Allow-Origin", value: "https://informax.co.uk" },
 ];
 
 const nextConfig: NextConfig = {
@@ -62,6 +64,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Short addresses people type. 301 by request (Next's "permanent" sends 308).
+      { source: "/privacy", destination: "/privacy-policy", statusCode: 301 },
+      { source: "/terms", destination: "/terms-and-conditions", statusCode: 301 },
+      { source: "/cookies", destination: "/cookie-policy", statusCode: 301 },
+      { source: "/login", destination: "https://informax.cloud/login", statusCode: 301 },
       { source: "/services", destination: "/informax-cloud", permanent: true },
       { source: "/hotels", destination: "/hospitality", permanent: true },
       { source: "/touch-points", destination: "/how-it-works", permanent: true },
