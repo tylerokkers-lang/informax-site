@@ -576,3 +576,84 @@ svg {
   .x-lit { background-color: rgba(142, 209, 252, 0.14); box-shadow: inset 0 0 0 1px rgba(142, 209, 252, 0.45); }
   .x-lit-dot { background-color: #34d399; }
 }
+
+/* -------------------------------------------------------------------------
+   December 2026 audit: entrances, the hero pulse, switchers and hover
+   ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion] :is([data-reveal], [data-reveal-group] > [data-reveal-item]) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  html[data-motion] :is([data-reveal][data-shown], [data-reveal-group][data-shown] > [data-reveal-item], [data-reveal]:focus-within, [data-reveal-item]:focus-within) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 420ms var(--ease-premium) var(--reveal-delay, 0s), transform 420ms var(--ease-premium) var(--reveal-delay, 0s);
+  }
+  [data-reveal-item]:nth-child(2) { --reveal-delay: 60ms; }
+  [data-reveal-item]:nth-child(3) { --reveal-delay: 120ms; }
+  [data-reveal-item]:nth-child(4) { --reveal-delay: 180ms; }
+  [data-reveal-item]:nth-child(5) { --reveal-delay: 240ms; }
+  [data-reveal-item]:nth-child(6) { --reveal-delay: 300ms; }
+  [data-reveal-item]:nth-child(7) { --reveal-delay: 360ms; }
+  [data-reveal-item]:nth-child(n + 8) { --reveal-delay: 420ms; }
+
+  /* Cloud, then the Scan Point, then the phone: 550ms each (10% of 5.5s). */
+  .x-pulse { position: relative; }
+  .x-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    border: 2px solid rgba(142, 209, 252, 0.9);
+    box-shadow: 0 0 28px rgba(142, 209, 252, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    animation: x-pulse 5.5s ease-in-out calc(1.4s + var(--pulse-delay, 0s)) infinite;
+  }
+  .x-untilt { perspective: 1200px; }
+  .x-untilt > * {
+    transform: rotateX(var(--x-untilt, 4deg));
+    transform-origin: 50% 100%;
+  }
+  .x-swap { animation: x-swap 280ms var(--ease-premium) both; }
+}
+@keyframes x-pulse {
+  0%, 10%, 100% { opacity: 0; }
+  5% { opacity: 0.75; }
+}
+@keyframes x-swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media print {
+  html[data-motion] :is([data-reveal], [data-reveal-item]) { opacity: 1 !important; transform: none !important; }
+}
+
+/* The one pill behind a row of tabs. */
+.x-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition: transform 280ms var(--ease-premium), width 280ms var(--ease-premium), height 280ms var(--ease-premium);
+}
+
+/* Cards that are links lift 2px and their edge firms up. */
+.x-card { transition: translate 180ms var(--ease-premium), box-shadow 180ms var(--ease-premium); }
+.x-card:is(:hover, :focus-visible) {
+  translate: 0 -2px;
+  box-shadow: 0 0 0 1px rgba(4, 112, 176, 0.45), 0 18px 36px -24px rgba(11, 21, 36, 0.35);
+}
+
+/* Arrows in actions move 3px. */
+:is(.ix-btn, .ix-link) .lucide-arrow-right { transition: translate 180ms var(--ease-premium); }
+:is(.ix-btn, .ix-link):is(:hover, :focus-visible) .lucide-arrow-right { translate: 3px 0; }
+
+/* A standing Scan Point leans a little when pointed at. */
+.x-standee { transition: rotate 180ms var(--ease-premium); transform-origin: 50% 100%; }
+.x-standee:hover, .group:is(:hover, :focus-visible) .x-standee { rotate: 1.5deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .x-pill, .x-card, .x-standee, :is(.ix-btn, .ix-link) .lucide-arrow-right { transition: none; }
+  .x-card:is(:hover, :focus-visible), :is(.ix-btn, .ix-link):is(:hover, :focus-visible) .lucide-arrow-right { translate: none; }
+  .x-standee:hover, .group:is(:hover, :focus-visible) .x-standee { rotate: none; }
+}

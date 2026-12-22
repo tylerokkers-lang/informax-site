@@ -19,7 +19,7 @@ const NEXT = [
 /** Links can preselect one interest (e.g. "Ask about Informax Cloud"). Only these values are accepted. */
 const PRESELECT: Record<string, string> = {
   "informax-cloud": "Informax Cloud",
-  demo: "A demonstration",
+  demo: "Book a demo",
   restaurants: "Restaurant menus",
   hotels: "Hotel guest directory",
   design: "Content design",
@@ -61,7 +61,7 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
               <Clock size={16} aria-hidden className="shrink-0 text-brass-deep" />
               We reply within one business day.
             </p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-3 transition-colors hover:text-ink">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="flex min-h-11 items-center gap-3 transition-colors hover:text-ink">
               <Mail size={16} aria-hidden className="shrink-0 text-brass-deep" />
               {CONTACT_EMAIL}
             </a>

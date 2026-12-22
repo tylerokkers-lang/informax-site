@@ -1,94 +1,62 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /*
- * Every entrance starts from the same "hidden" state on the server and in the
- * browser, so the markup always matches. Reduced motion is passed as `custom`
- * and only changes the "show" transition: it appears at once.
+ * Entrances: 16px, 420ms, 60ms between siblings (see [data-reveal] in globals.css).
+ *
+ * Nothing depends on JavaScript to be visible. The server sends the content
+ * visible; it is only held back once the inline script in layout.tsx has set
+ * data-motion on <html>, and that script removes it again if this code has not
+ * started within four seconds. Reduced motion never holds anything back.
  */
-type Custom = { reduce: boolean; delay?: number };
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    document.documentElement.dataset.motionReady = "";
+    const show = () => el.setAttribute("data-shown", "");
+    if (!("IntersectionObserver" in window)) return show();
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          show();
+          io.disconnect();
+        }
+      },
+      // The tall top margin counts everything above the screen as seen, so a fast scroll or a jump link never leaves a gap.
+      { threshold: 0.05, rootMargin: "100000px 0px -24px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
 
-const item: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: ({ reduce, delay = 0 }: Custom) => ({
-    opacity: 1,
-    y: 0,
-    transition: reduce ? { duration: 0 } : { duration: 0.9, ease: EASE, delay },
-  }),
-};
-
-const itemBlur: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(10px)" },
-  show: ({ reduce, delay = 0 }: Custom) => ({
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: reduce ? { duration: 0 } : { duration: 1, ease: EASE, delay },
-  }),
-};
-
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  blur = false,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-  /** Soft blur-to-sharp entrance. Use on headings and small blocks only. */
-  blur?: boolean;
-}) {
-  const reduce = Boolean(useReducedMotion());
+export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; /** Seconds. */ delay?: number }) {
+  const ref = useReveal();
   return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
-      variants={blur ? itemBlur : item}
-      custom={{ reduce, delay } satisfies Custom}
-    >
+    <div ref={ref} data-reveal="" className={className} style={delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-const stagger: Variants = {
-  hidden: {},
-  show: ({ reduce }: Custom) => ({ transition: { staggerChildren: reduce ? 0 : 0.1 } }),
-};
-
-const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: ({ reduce }: Custom) => ({ opacity: 1, y: 0, transition: reduce ? { duration: 0 } : { duration: 0.7, ease: EASE } }),
-};
-
+/** Its direct RevealStaggerItem children arrive one after another. */
 export function RevealStagger({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = Boolean(useReducedMotion());
+  const ref = useReveal();
   return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
-      variants={stagger}
-      custom={{ reduce } satisfies Custom}
-    >
+    <div ref={ref} data-reveal-group="" className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function RevealStaggerItem({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = Boolean(useReducedMotion());
   return (
-    <motion.div className={className} variants={staggerItem} custom={{ reduce } satisfies Custom}>
+    <div data-reveal-item="" className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

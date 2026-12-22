@@ -37,7 +37,7 @@ for (const [from, to] of [["/hotels", "/hospitality"], ["/touch-points", "/how-i
 
 // 2. "Done Right" redesign (21 Nov 2026): the hero, the navigation and the two actions.
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
-ok((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim() === "Digital experiences. Done right.", "home h1 is exactly \"Digital experiences. Done right.\" (owner, 21 Nov 2026)");
+ok((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim() === "Update every menu and guest directory without reprinting.", "home h1 is the approved headline (owner, 22 Dec 2026)");
 const hero = page.locator("section").first();
 ok((await hero.getByRole("link", { name: "Explore Informax Cloud" }).first().getAttribute("href")) === "/informax-cloud", "hero primary action: Explore Informax Cloud");
 ok((await hero.getByRole("link", { name: "Request a demo" }).getAttribute("href")) === "/enquire", "hero secondary action: Request a demo");

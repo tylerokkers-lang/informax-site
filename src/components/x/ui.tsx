@@ -143,7 +143,7 @@ export function MoreLink({ href, children, dark = false }: { href: string; child
       className={`ix-link group ${dark ? "text-brass-light hover:text-white" : "text-brass-deep hover:text-ink"}`}
     >
       {children}
-      <ArrowRight size={16} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
+      <ArrowRight size={16} aria-hidden />
     </Link>
   );
 }
@@ -200,10 +200,10 @@ export function ScreenNote({ dark = false, children }: { dark?: boolean; childre
 }
 
 /** Questions and answers in native disclosure elements: no JavaScript, fully accessible. */
-export function Faq({ items, id = "faq-h", title = "Questions, answered." }: { items: { q: string; a: ReactNode }[]; id?: string; title?: string }) {
+export function Faq({ items, id = "faq-h", title = "Questions, answered.", compact = false }: { items: { q: string; a: ReactNode }[]; id?: string; title?: string; /** One narrow column, for use beside something else. */ compact?: boolean }) {
   return (
-    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <Heading id={id} eyebrow="Questions" title={title} size="md" />
+    <div className={compact ? "grid grid-cols-1 content-start gap-8" : "grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20"}>
+      <Heading id={id} eyebrow={compact ? undefined : "Questions"} title={title} size="md" />
       <div className="border-t border-line">
         {items.map((x) => (
           <details key={x.q} className="group border-b border-line">

@@ -27,6 +27,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -68,7 +70,17 @@ export default function Header() {
   useEffect(() => {
     if (!open && !menu) return;
     const onKey = (e: KeyboardEvent) => {
+      // While the menu is open, Tab stays within the close button and the menu.
+      if (e.key === "Tab" && open && toggleRef.current && drawerRef.current) {
+        const stops = [toggleRef.current, ...drawerRef.current.querySelectorAll<HTMLElement>("a[href]")];
+        const at = stops.indexOf(document.activeElement as HTMLElement);
+        const next = at < 0 ? 0 : at + (e.shiftKey ? -1 : 1);
+        e.preventDefault();
+        stops[(next + stops.length) % stops.length].focus();
+        return;
+      }
       if (e.key === "Escape") {
+        if (open) toggleRef.current?.focus();
         setOpen(false);
         setMenu(false);
       }
@@ -105,15 +117,17 @@ export default function Header() {
         className={`fixed inset-x-0 top-0 z-[100] transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           dark
             ? scrolled
-              ? "bg-charcoal-950/80 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl backdrop-saturate-150"
+              ? "bg-charcoal-950/90 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl backdrop-saturate-150"
               : "bg-charcoal-950/0"
-            : scrolled || menu
-              ? "bg-white/82 shadow-[0_1px_0_rgba(11,21,36,0.07)] backdrop-blur-xl backdrop-saturate-150"
+            : open
+              ? "bg-white"
+              : scrolled || menu
+              ? "bg-white/95 shadow-[0_1px_0_rgba(11,21,36,0.07)] backdrop-blur-xl backdrop-saturate-150"
               : "bg-white/0"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-6 px-6 md:h-[72px] md:px-10">
-          <Link href="/" className="flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass" aria-label="Informax home">
+          <Link href="/" className="flex min-h-11 shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass" aria-label="Informax home">
             <Image
               src="/brand/informax-logo-white-trim.png"
               alt="Informax"
@@ -128,7 +142,7 @@ export default function Header() {
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
               const base = `relative flex h-10 items-center gap-1 rounded-full px-4 text-[14.5px] font-medium tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brass ${
-                dark ? (active ? "text-white" : "text-white/70 hover:text-white") : active ? "text-ink" : "text-ink-mute hover:text-ink"
+                dark ? (active ? "text-white" : "text-white/80 hover:text-white") : active ? "text-ink" : "text-ink-soft hover:text-ink"
               }`;
               if (link.href === "/solutions") {
                 return (
@@ -199,16 +213,17 @@ export default function Header() {
               {DEMO_CTA.label}
             </Link>
             <button
+              ref={toggleRef}
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpen((v) => !v)}
-              className="relative z-[160] flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-brass xl:hidden"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-brass xl:hidden"
             >
-              <span className="relative block h-[1.5px] w-[18px]">
-                <span className={`absolute left-0 h-[1.5px] w-[18px] transition-transform duration-300 ${dark ? "bg-white" : "bg-ink"} ${open ? "top-0 rotate-45" : "-top-[4px]"}`} />
-                <span className={`absolute left-0 h-[1.5px] w-[18px] transition-transform duration-300 ${dark ? "bg-white" : "bg-ink"} ${open ? "top-0 -rotate-45" : "top-[4px]"}`} />
+              <span className="relative block h-[2px] w-[20px]">
+                <span className={`absolute left-0 h-[2px] w-[20px] transition-transform duration-300 ${dark ? "bg-white" : "bg-ink"} ${open ? "top-0 rotate-45" : "-top-[4px]"}`} />
+                <span className={`absolute left-0 h-[2px] w-[20px] transition-transform duration-300 ${dark ? "bg-white" : "bg-ink"} ${open ? "top-0 -rotate-45" : "top-[4px]"}`} />
               </span>
             </button>
           </div>
@@ -217,14 +232,16 @@ export default function Header() {
 
       <AnimatePresence>
         {open ? (
+          // Below the header, so the header's own button is the visible close button.
           <motion.nav
+            ref={drawerRef}
             id="mobile-nav"
             aria-label="Mobile"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 z-[150] overflow-y-auto bg-white/96 px-6 pb-12 pt-24 backdrop-blur-xl md:px-10"
+            className="fixed inset-0 z-[90] overflow-y-auto bg-white px-6 pb-12 pt-24 md:px-10"
           >
             <motion.ul
               initial="hidden"
@@ -265,7 +282,7 @@ export default function Header() {
                 <Link href={DEMO_CTA.href} onClick={() => setOpen(false)} className="ix-btn ix-btn-primary w-full">
                   {DEMO_CTA.label}
                 </Link>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="mt-5 block text-center text-[15px] text-ink-mute">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="mt-3 flex min-h-11 items-center justify-center text-[15px] text-ink-mute">
                   {CONTACT_EMAIL}
                 </a>
                 <CloudEntrance variant="drawer" tone="light" />

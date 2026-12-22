@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Showcase from "@/components/x/Showcase";
 import HeroFilm from "@/components/x/HeroFilm";
+import HeroProduct from "@/components/x/HeroProduct";
 import Benefits from "@/components/x/Benefits";
 import ScanPoint from "@/components/x/ScanPoint";
 import { Container, ScreenNote } from "@/components/x/ui";
@@ -36,26 +37,31 @@ export default function Home() {
       <section
         aria-labelledby="hero-h"
         data-header-tone="dark"
-        className="relative flex h-[100svh] min-h-[620px] items-end overflow-hidden bg-charcoal-950 bg-[url(/video/network-hero-poster.jpg)] bg-cover bg-center pb-12 md:bg-[url(/video/network-hero-desktop-poster.jpg)] md:pb-20"
+        className="relative flex min-h-[100svh] items-end overflow-hidden bg-charcoal-950 bg-[url(/video/network-hero-poster.jpg)] bg-cover bg-center pb-5 pt-[76px] md:bg-[url(/video/network-hero-desktop-poster.jpg)] md:pb-14 lg:items-center lg:pb-16 lg:pt-[104px]"
       >
         <HeroFilm />
         <Container wide>
-          <div className="relative max-w-[880px]">
-            <h1 id="hero-h" className="ix-hero-rise text-[clamp(44px,6.4vw,88px)] font-extralight leading-[1.04] tracking-[-0.03em] text-white" style={{ ["--rise-y" as string]: "22px" }}>
-              Digital experiences.
-              <br /> Done right.
-            </h1>
-            <p className="ix-hero-rise mt-5 max-w-[36rem] text-pretty text-[17px] leading-[1.55] text-white/85 md:mt-7 md:text-[20px]" style={{ ["--rise-delay" as string]: "0.12s" }}>
-              Informax Cloud keeps menus, directories and guest information up to date from one place, without reprinting.
-            </p>
-            <div className="ix-hero-rise mt-7 flex flex-wrap gap-3 md:mt-9" style={{ ["--rise-delay" as string]: "0.22s" }}>
-              <Link href="/informax-cloud" className="ix-btn ix-btn-primary rounded-full! px-6!">
-                Explore Informax Cloud
-                <ArrowRight size={17} aria-hidden className="-mr-0.5" />
-              </Link>
-              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark rounded-full! px-6!">
-                {DEMO_CTA.label}
-              </Link>
+          <div className="relative grid grid-cols-1 items-center gap-5 md:gap-10 lg:grid-cols-[1fr_1.08fr] lg:gap-14">
+            <div>
+              <h1 id="hero-h" className="ix-hero-rise x-title max-w-[17ch] text-[clamp(31px,8.6vw,38px)] text-white md:max-w-[20ch] md:text-[56px] lg:text-[clamp(46px,4.5vw,66px)]" style={{ ["--rise-y" as string]: "16px" }}>
+                Update every menu and guest directory <span className="text-brass-light">without reprinting.</span>
+              </h1>
+              <p className="ix-hero-rise mt-3 max-w-[35rem] text-pretty text-[15.5px] leading-[1.5] text-white/85 md:mt-6 md:text-[19px]" style={{ ["--rise-delay" as string]: "0.1s" }}>
+                Place one permanent Scan Point in rooms, on tables, or at reception. Change what guests see on their phone anytime from Informax Cloud.
+              </p>
+              <div className="ix-hero-rise mt-4 flex flex-wrap gap-2.5 md:mt-8 md:gap-3" style={{ ["--rise-delay" as string]: "0.18s" }}>
+                <Link href="/informax-cloud" className="ix-btn ix-btn-primary rounded-full! max-md:px-4! max-md:text-[14px]! md:px-6!">
+                  Explore Informax Cloud
+                  <ArrowRight size={17} aria-hidden className="-mr-0.5 max-md:hidden!" />
+                </Link>
+                <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark rounded-full! max-md:px-4! max-md:text-[14px]! md:px-6!">
+                  {DEMO_CTA.label}
+                </Link>
+              </div>
+            </div>
+            <div className="ix-hero-rise" style={{ ["--rise-delay" as string]: "0.24s" }}>
+              <HeroProduct />
+              <p className="mt-2 text-[12px] text-white/75 md:mt-4 md:text-[13px]">Real Informax Cloud screens. Marlowe Grand is a fictional hotel.</p>
             </div>
           </div>
         </Container>
@@ -71,7 +77,7 @@ export default function Home() {
                   <Link href="/informax-cloud" className="ix-link group shrink-0 text-[14px] text-brass-deep hover:text-ink md:text-[15px]">
                     <span className="max-sm:hidden">Explore Informax Cloud</span>
                     <span className="sm:hidden">Explore Cloud</span>
-                    <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight size={15} aria-hidden />
                   </Link>
                 </div>
               </div>
@@ -85,14 +91,14 @@ export default function Home() {
       </section>
 
       {/* 3. Key benefits */}
-      <section aria-labelledby="benefits-h" className="bg-white py-16 md:py-24">
+      <section aria-labelledby="benefits-h" className="bg-white py-13 md:py-24">
         <Container>
           <Reveal className="mb-9 flex flex-col gap-3 md:mb-12 md:flex-row md:items-end md:justify-between">
             <h2 id="benefits-h" className="x-title max-w-[22ch] text-balance text-[clamp(30px,4vw,52px)] text-ink">
               Always accurate. <span className="text-ink-quiet">Opens in any phone&apos;s browser.</span>
             </h2>
             <Link href="/how-it-works" className="ix-link group shrink-0 text-brass-deep hover:text-ink">
-              How it works <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+              How it works <ArrowRight size={16} aria-hidden />
             </Link>
           </Reveal>
           <Benefits />
@@ -100,7 +106,7 @@ export default function Home() {
       </section>
 
       {/* 4. Industries */}
-      <section aria-labelledby="industries-h" className="bg-paper py-16 md:py-24">
+      <section aria-labelledby="industries-h" className="bg-paper py-13 md:py-24">
         <Container>
           <Reveal className="mb-9 md:mb-12">
             <h2 id="industries-h" className="x-title text-balance text-[clamp(30px,4vw,52px)] text-ink">
@@ -112,7 +118,7 @@ export default function Home() {
               <RevealStaggerItem key={x.href}>
                 <Link
                   href={x.href}
-                  className="group relative flex h-full min-h-[190px] flex-col overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_0_0_1px_rgba(11,21,36,0.06)] transition-shadow duration-500 hover:shadow-[0_0_0_1px_rgba(11,21,36,0.1),0_24px_50px_-30px_rgba(11,21,36,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass md:min-h-[260px] md:p-6"
+                  className="group relative flex h-full min-h-[190px] flex-col overflow-hidden x-card rounded-[22px] bg-white p-4 shadow-[0_0_0_1px_rgba(11,21,36,0.06)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass md:min-h-[260px] md:p-6"
                 >
                   <span className="flex items-start justify-between gap-2">
                     <span className="text-[16px] font-semibold leading-tight tracking-[-0.015em] text-ink md:text-[19px]">{x.title}</span>
@@ -123,7 +129,7 @@ export default function Home() {
                     decorative
                     place={x.place}
                     finish={x.finish}
-                    className="absolute -bottom-[18%] right-[10%] w-[38%] max-w-[110px] rotate-[-4deg] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:rotate-0"
+                    className="absolute -bottom-[18%] right-[10%] w-[38%] max-w-[110px]"
                   />
                 </Link>
               </RevealStaggerItem>

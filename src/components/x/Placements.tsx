@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useTabs } from "@/components/x/useTabs";
 import { PLACEMENTS, type Placement } from "@/lib/placements";
 import { PhoneFrame } from "@/components/x/Devices";
 import ScanPoint from "@/components/x/ScanPoint";
@@ -37,38 +39,46 @@ export function PlacementScene({ p, className = "", compact = false }: { p: Plac
 export default function Placements() {
   const [i, setI] = useState(0);
   const p = PLACEMENTS[i];
+  const reduce = useReducedMotion();
+  const { list, onKeyDown, tabRef, pillStyle } = useTabs(PLACEMENTS.length, i, setI);
   return (
     <div>
-      <div role="tablist" aria-label="Where Scan Points go" className="scrollbar-none -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 md:mx-0 md:flex-wrap md:justify-center md:px-0">
+      <div ref={list} role="tablist" aria-label="Where Scan Points go" onKeyDown={onKeyDown} className="scrollbar-none relative -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 md:mx-0 md:flex-wrap md:justify-center md:px-0">
+        {pillStyle ? <span role="presentation" className="x-pill rounded-full bg-ink" style={pillStyle} /> : null}
         {PLACEMENTS.map((x, n) => (
           <button
             key={x.key}
+            ref={tabRef(n)}
             role="tab"
             id={`place-tab-${x.key}`}
             aria-selected={n === i}
             aria-controls="place-panel"
             tabIndex={n === i ? 0 : -1}
             onClick={() => setI(n)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") setI((n + 1) % PLACEMENTS.length);
-              if (e.key === "ArrowLeft") setI((n + PLACEMENTS.length - 1) % PLACEMENTS.length);
-            }}
-            className={`h-11 shrink-0 rounded-full px-5 text-[15px] font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-              n === i ? "bg-ink text-white" : "bg-ink/5 text-ink-mute hover:bg-ink/10 hover:text-ink"
+            className={`relative h-11 shrink-0 rounded-full px-5 text-[15px] font-semibold transition-[color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+              n === i ? `text-white ${pillStyle ? "" : "bg-ink"}` : "bg-ink/5 text-ink-mute hover:bg-ink/10 hover:text-ink"
             }`}
           >
             {x.label}
           </button>
         ))}
       </div>
-      <div id="place-panel" role="tabpanel" aria-labelledby={`place-tab-${p.key}`} className="mt-8 md:mt-10">
-        <div key={p.key} className="ixp-enter-fade">
+      <div id="place-panel" role="tabpanel" aria-labelledby={`place-tab-${p.key}`} className="relative mt-8 md:mt-10">
+        <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={p.key}
+          initial={{ opacity: 0, y: reduce ? 0 : 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+          transition={{ duration: reduce ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+        >
           <PlacementScene p={p} className="aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8]" />
           <div className="mx-auto mt-8 grid max-w-[1000px] grid-cols-1 gap-3 md:grid-cols-[1fr_1fr] md:gap-12">
             <h3 className="x-title text-balance text-[clamp(24px,2.6vw,32px)] text-ink">{p.title}</h3>
             <p className="text-[17px] leading-relaxed text-ink-soft">{p.body}</p>
           </div>
-        </div>
+        </motion.div>
+        </AnimatePresence>
       </div>
       <p className="mt-6 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">Guest pages are Informax sample designs for fictional businesses. The Scan Point is an illustration: you download yours as an image and add it to your own menus, cards or signs.</p>
     </div>

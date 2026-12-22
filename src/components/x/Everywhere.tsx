@@ -28,7 +28,7 @@ export default function Everywhere() {
             <p className="text-[13px] text-[#a4adc0]">Winter edition · PDF</p>
           </div>
         </div>
-        <div className="x-send mt-6 flex items-center justify-center gap-2 rounded-[12px] bg-[#0693e3] px-4 py-3 text-[14px] font-semibold text-white">
+        <div className="x-send mt-6 flex items-center justify-center gap-2 rounded-[12px] bg-[#026AA7] px-4 py-3 text-[14px] font-semibold text-white">
           <Check size={16} /> Publish to every copy
         </div>
         <p className="mt-4 text-[12.5px] text-[#7a849c]">One Scan Point, printed for every room.</p>

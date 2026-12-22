@@ -99,10 +99,10 @@ export default function FounderProfilePage() {
               </div>
               <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
                 <Link href="/informax-cloud" className="ix-link group text-brass-deep hover:text-ink">
-                  Explore Informax Cloud <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                  Explore Informax Cloud <ArrowRight size={16} aria-hidden />
                 </Link>
                 <Link href="/about" className="ix-link group text-brass-deep hover:text-ink">
-                  About Informax <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                  About Informax <ArrowRight size={16} aria-hidden />
                 </Link>
               </div>
             </div>

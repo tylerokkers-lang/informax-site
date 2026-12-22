@@ -1,6 +1,9 @@
 export const SITE_URL = "https://informax.co.uk";
 export const CONTACT_EMAIL = "info@informax.co.uk";
 
+/** From the incorporation confirmation, supplied by the owner on 22 December 2026. */
+export const COMPANY = { name: "Informax Ltd", number: "17337593", jurisdiction: "England and Wales" } as const;
+
 export const PRIMARY_CTA = "Request a demo";
 
 export const CLOUD_LOGIN_URL = "https://informax.cloud/login";
@@ -80,7 +83,7 @@ export const ENQUIRY_INTERESTS = [
   // CXO audit R20: five choices at most. These are exactly the ones a link can preselect (/enquire?interest=…); anything else
   // goes in the message box.
   "Informax Cloud",
-  "A demonstration",
+  "Book a demo",
   "Restaurant menus",
   "Hotel guest directory",
   "Content design",

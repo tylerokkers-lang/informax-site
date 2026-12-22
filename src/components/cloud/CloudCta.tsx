@@ -15,13 +15,13 @@ export default function CloudCta({
     <section className="relative overflow-hidden bg-charcoal-950 py-28 text-cream md:py-40">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(ellipse_at_50%_0%,rgba(6, 147, 227,0.28),transparent_70%)]" />
       <div className="relative mx-auto max-w-8xl px-6 text-center md:px-10">
-        <Reveal blur>
+        <Reveal>
           <h2 className="mx-auto max-w-[18ch] font-serif-display text-[clamp(38px,6.4vw,80px)] leading-[1.02] text-white">
             {lead} <span className="text-cream-mute">{line}</span>
           </h2>
-          <Link href="/enquire" className="ix-btn ix-btn-primary group mt-12">
+          <Link href="/enquire" className="ix-btn ix-btn-primary mt-12 rounded-full!">
             {PRIMARY_CTA}
-            <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight size={17} />
           </Link>
         </Reveal>
       </div>

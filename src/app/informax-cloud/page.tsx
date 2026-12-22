@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Check, Clock3, FileStack, Globe, History, ImageIcon, LayoutGrid, MonitorSmartphone, QrCode, ScrollText, Users } from "lucide-react";
 import Journey from "@/components/x/Journey";
 import ContentTypes from "@/components/x/ContentTypes";
+import Untilt from "@/components/x/Untilt";
 import { BrowserFrame, PhoneFrame } from "@/components/x/Devices";
 import { ButtonLink, Container, DemoBand, Faq, Heading, ScreenNote, Section } from "@/components/x/ui";
 import { Reveal, RevealStagger, RevealStaggerItem } from "@/components/Reveal";
@@ -19,7 +20,7 @@ const FEATURES = [
   { icon: FileStack, title: "PDF or website", body: "Publish the PDFs you already make, or send a Scan Point to a page of your own website." },
   { icon: QrCode, title: "Print once", body: "A printed Scan Point never needs replacing. Place as many copies as you like." },
   { icon: Clock3, title: "Temporary content", body: "Set an end time. When it passes, the usual content returns by itself." },
-  { icon: ScrollText, title: "Schedules", body: "Prepare content for the parts of the day, or the season, that change." },
+  { icon: ScrollText, title: "Plan ahead", body: "Schedule a temporary menu or offer in advance. When it ends, your usual content returns automatically." },
   { icon: History, title: "Version history", body: "The current PDF and the two before it, each restorable." },
   { icon: Users, title: "Your team", body: "A main administrator and a personal sign-in for each colleague." },
   { icon: LayoutGrid, title: "Spaces", body: "Organised like your property, in your team's own words." },
@@ -62,7 +63,9 @@ export default function CloudPage() {
             </div>
           </div>
           <div className="ix-hero-rise relative mx-auto mt-16 max-w-[1120px] md:mt-20" style={{ ["--rise-delay" as string]: "0.4s", ["--rise-y" as string]: "40px" }}>
-            <BrowserFrame screens={["deskHotelOverview"]} priority className="w-[88%] md:w-[84%]" sizes="(min-width: 1180px) 940px, 88vw" />
+            <Untilt>
+              <BrowserFrame screens={["deskHotelOverview"]} priority className="w-[88%] md:w-[84%]" sizes="(min-width: 1180px) 940px, 88vw" />
+            </Untilt>
             <div className="absolute -bottom-[6%] right-0 w-[26%] md:w-[19%]">
               <PhoneFrame screens={["cloudHotelOverviewPhone"]} sizes="(min-width: 1024px) 220px, 26vw" />
             </div>

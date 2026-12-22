@@ -6,7 +6,7 @@ const TYPES = [
   { icon: UtensilsCrossed, title: "Digital menus", body: "Breakfast, dinner, wine and room service, always the version the kitchen is cooking." },
   { icon: BookOpen, title: "Guest information", body: "The directory for your property, from check-out times to the pillow menu." },
   { icon: Wifi, title: "Wi-Fi access", body: "Network names and passwords where guests look for them, changed in one place." },
-  { icon: Flower2, title: "Spa information", body: "Treatments, opening hours and today's availability, ready to book by phone." },
+  { icon: Flower2, title: "Spa information", body: "Treatment lists, seasonal packages and booking details, always current for guests to call or visit the desk." },
   { icon: MapPin, title: "Local recommendations", body: "Your concierge's favourite places, kept fresh with the seasons." },
   { icon: CalendarDays, title: "Event information", body: "Programmes, rooms and timings that keep up when plans change." },
   { icon: Newspaper, title: "Digital brochures", body: "Weddings, meetings and seasonal offers, without another print run." },
@@ -37,11 +37,11 @@ export default function ContentTypes({ dark = false }: { dark?: boolean }) {
             </span>
             <h3 className="mt-6 text-[22px] font-semibold tracking-[-0.02em] text-white">Temporary and scheduled content</h3>
             <p className="mt-2 max-w-[34rem] text-[15.5px] leading-relaxed text-white/70">
-              Publish tonight&rsquo;s menu or a spa offer until 18:00. When it ends, your usual content returns on its own. Plan ahead with schedules for the parts of the day that change.
+              Schedule a temporary menu or offer in advance. When it ends, your usual content returns automatically.
             </p>
           </div>
           <div aria-hidden className="relative">
-            <div className="flex justify-between text-[12px] font-medium text-white/45 x-num">
+            <div className="flex justify-between text-[12px] font-medium text-white/75 x-num">
               <span>09:00</span>
               <span>12:00</span>
               <span>15:00</span>
@@ -50,12 +50,12 @@ export default function ContentTypes({ dark = false }: { dark?: boolean }) {
             </div>
             <div className="relative mt-3 h-14 rounded-[12px] bg-white/[0.06]">
               <div className="absolute inset-y-2 left-2 right-[58.6%] flex items-center overflow-hidden whitespace-nowrap rounded-[8px] bg-white/10 px-3 text-[13px] font-medium text-white/80">Spa treatments</div>
-              <div className="absolute inset-y-2 left-[42%] right-[25.3%] flex items-center overflow-hidden whitespace-nowrap rounded-[8px] bg-[#0693e3] px-3 text-[13px] font-semibold text-white">
+              <div className="absolute inset-y-2 left-[42%] right-[25.3%] flex items-center overflow-hidden whitespace-nowrap rounded-[8px] bg-[#026AA7] px-3 text-[13px] font-semibold text-white">
                 Spa this afternoon
               </div>
               <div className="absolute inset-y-2 left-[75.5%] right-2 flex items-center overflow-hidden whitespace-nowrap rounded-[8px] bg-white/10 px-3 text-[13px] font-medium text-white/80">Back to usual</div>
             </div>
-            <p className="mt-3 text-[12.5px] text-white/50">A temporary offer from 14:00 to 18:00, then the usual content returns.</p>
+            <p className="mt-3 text-[12.5px] text-white/75">A temporary offer from 14:00 to 18:00, then the usual content returns.</p>
           </div>
         </div>
       </div>

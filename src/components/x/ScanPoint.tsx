@@ -76,7 +76,7 @@ export default function ScanPoint({
           className="x-ping pointer-events-none absolute -inset-[6%] rounded-[16cqw] ring-2 ring-brass-light/70"
         />
       ) : null}
-      <div className={`relative flex aspect-[3/4] flex-col rounded-[14cqw] p-[11cqw] ${f.plate}`}>
+      <div className={`x-standee relative flex aspect-[3/4] flex-col rounded-[14cqw] p-[11cqw] ${f.plate}`}>
         <Image
           src="/brand/informax-logo-white-trim.png"
           alt=""

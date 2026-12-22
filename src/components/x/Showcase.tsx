@@ -134,7 +134,6 @@ export default function Showcase() {
             aspectClass="aspect-[1415/722] sm:aspect-[1800/722]"
             imgClassName="max-sm:origin-top-right max-sm:scale-[1.272]"
             compact
-            priority
             sizes="(min-width: 960px) 580px, (min-width: 640px) 66vw, 100vw"
           >
             {/* Phones show the content column only, so the highlights are placed for that crop. */}
@@ -163,7 +162,7 @@ export default function Showcase() {
           }`}
         >
           <div className="relative [container-type:inline-size]">
-            <PhoneFrame screens={["guestDirectoryBefore", "guestDirectoryAfter"]} active={guest ? 1 : 0} priority sizes="(min-width: 960px) 125px, 90px" />
+            <PhoneFrame screens={["guestDirectoryBefore", "guestDirectoryAfter"]} active={guest ? 1 : 0} sizes="(min-width: 960px) 125px, 90px" />
             {/* The changed row: a soft tint behind the line, no border, and a small word beside the new hours. */}
             <span
               aria-hidden
