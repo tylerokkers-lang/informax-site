@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /** Where the changed dish sits on the captured menu. */
-const DISH = { top: 0.428, height: 0.043 };
+const DISH = { top: 0.427, height: 0.141 };
 
 const MENUS = [
   { place: "Lunch", sub: "12:00 to 14:30", finish: "ivory" },

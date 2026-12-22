@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
  * real work, shown plainly: informax.co.uk itself, which Informax designed and built. No client site is shown without that client's
  * permission, and nothing here is invented.
  */
-const SHOT = "/images/websites-informax-home.jpg";
+const SHOT = "/images/websites-informax-home-20261222.jpg";
 
 export default function WebsitesHero() {
   return (

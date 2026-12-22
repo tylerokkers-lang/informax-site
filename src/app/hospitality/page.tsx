@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ArrowRight, BedDouble, Check, ConciergeBell, Flower2, MapPin, Sparkles, UtensilsCrossed, Wifi, X } from "lucide-react";
 import { PhoneFrame } from "@/components/x/Devices";
 import { PlacementScene } from "@/components/x/Placements";
-import { LocalScreen, ReceptionScreen } from "@/components/x/GuestScreens";
 import ScanPoint from "@/components/x/ScanPoint";
 import FilmBand from "@/components/x/FilmBand";
 import { Container, DemoBand, Faq, Heading, PrimaryActions, ScreenNote, Section } from "@/components/x/ui";
@@ -26,7 +25,7 @@ const USES = [
 ];
 
 /** Where the dinner row sits on the captured directory. */
-const DINNER = { top: 0.318, height: 0.042 };
+const DINNER = { top: 0.5306, height: 0.034 };
 
 const QUESTIONS = [
   { q: "Do we need to visit every room to make a change?", a: "No. Every room's Scan Point is a printed copy of the same Scan Point. You change what it opens in Informax Cloud and every copy shows the update on the next scan." },
@@ -149,14 +148,10 @@ export default function HospitalityPage() {
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <RevealStagger className="order-2 grid grid-cols-2 gap-4 sm:gap-6 lg:order-1">
               <RevealStaggerItem>
-                <PhoneFrame label="A guest's phone showing the Marlowe Grand welcome page, with Wi-Fi details and times for the stay (an Informax sample design)" sizes="240px">
-                  <ReceptionScreen />
-                </PhoneFrame>
+                <PhoneFrame screens={["sampleReception"]} sizes="(min-width: 1024px) 260px, 45vw" />
               </RevealStaggerItem>
               <RevealStaggerItem className="translate-y-10">
-                <PhoneFrame label="A guest's phone showing the concierge's local recommendations (an Informax sample design)" sizes="240px">
-                  <LocalScreen />
-                </PhoneFrame>
+                <PhoneFrame screens={["sampleLocal"]} sizes="(min-width: 1024px) 260px, 45vw" />
               </RevealStaggerItem>
             </RevealStagger>
             <div className="order-1 lg:order-2">

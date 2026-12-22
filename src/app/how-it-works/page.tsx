@@ -136,7 +136,7 @@ export default function HowItWorksPage() {
               <p className="text-[14px] font-semibold text-brass-light">For your guests</p>
               <h3 className="x-title mt-4 text-[clamp(28px,3vw,40px)] text-white">Scan. Read. That is all.</h3>
               <p className="mt-4 max-w-[28rem] text-[17px] leading-relaxed text-white/72">No app, no account, no waiting. The current menu or directory opens full screen, easy to read on any phone.</p>
-              <div className="mt-10 flex justify-center gap-4">
+              <div className="mt-10 flex items-start justify-center gap-4">
                 <PhoneFrame screens={["guestMenuAfter"]} className="w-[44%] max-w-[210px]" sizes="210px" />
                 <PhoneFrame screens={["guestSpa"]} className="mt-12 w-[44%] max-w-[210px]" sizes="210px" />
               </div>
@@ -145,7 +145,7 @@ export default function HowItWorksPage() {
               <p className="text-[14px] font-semibold text-brass-deep">For your team</p>
               <h3 className="x-title mt-4 text-[clamp(28px,3vw,40px)] text-ink">Open. Replace. Done.</h3>
               <p className="mt-4 max-w-[28rem] text-[17px] leading-relaxed text-ink-soft">Informax Cloud shows exactly what guests see right now, with the actions to change it directly underneath.</p>
-              <div className="mt-10 flex justify-center gap-4">
+              <div className="mt-10 flex items-start justify-center gap-4">
                 <PhoneFrame screens={["cloudMenuReplace"]} tone="light" className="w-[44%] max-w-[210px]" sizes="210px" />
                 <PhoneFrame screens={["cloudMenuPublished"]} tone="light" className="mt-12 w-[44%] max-w-[210px]" sizes="210px" />
               </div>

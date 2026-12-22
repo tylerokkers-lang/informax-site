@@ -37,8 +37,10 @@ function shell(i: "hotel" | "restaurant", children: ReactNode, roleLine?: string
 const NOW = new Date("2026-10-21T13:42:00Z");
 const ago = (min: number) => new Date(NOW.getTime() - min * 60_000).toISOString();
 const ahead = (min: number) => new Date(NOW.getTime() + min * 60_000).toISOString();
+/** "Dinner menu (hake tonight).pdf" -> "dinner-menu-hake-tonight": the thumbnail file for that document (see shoot.mjs). */
+const slug = (name: string) => name.replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 const v = (n: number, name: string, origin: "publish" | "temporary" | "restore", by: string, minAgo: number) =>
-  ({ id: `v${n}`, version_no: n, kind: "pdf", source_ref: `private/${n}.pdf`, display_name: name, origin, restored_from_version_id: null, created_by_label: by, created_at: ago(minAgo) });
+  ({ id: `t-${slug(name)}`, version_no: n, kind: "pdf", source_ref: `private/${n}.pdf`, display_name: name, origin, restored_from_version_id: null, created_by_label: by, created_at: ago(minAgo) });
 
 /** A default that was replaced (or not yet): the earlier versions stay in the history. */
 function replaced(names: string[], by: string, updatedName?: string): ContentState {
@@ -64,11 +66,11 @@ function temporary(defName: string, tempName: string, by: string, endsInMin: num
   const t = v(2, tempName, "temporary", by, 3);
   return {
     versions: [t, d],
-    defaults: [{ version_id: "v1", valid_from: d.created_at, valid_to: null }],
-    temporaries: [{ version_id: "v2", starts_at: t.created_at, expires_at: ahead(endsInMin), ended_at: null, end_reason: null }],
+    defaults: [{ version_id: d.id, valid_from: d.created_at, valid_to: null }],
+    temporaries: [{ version_id: t.id, starts_at: t.created_at, expires_at: ahead(endsInMin), ended_at: null, end_reason: null }],
     live: {
-      live: { source: "temporary", kind: "pdf", name: tempName, version: 2, version_id: "v2", since: t.created_at, expires_at: ahead(endsInMin) },
-      default: { kind: "pdf", name: defName, version: 1, version_id: "v1", since: d.created_at, by },
+      live: { source: "temporary", kind: "pdf", name: tempName, version: 2, version_id: t.id, since: t.created_at, expires_at: ahead(endsInMin) },
+      default: { kind: "pdf", name: defName, version: 1, version_id: d.id, since: d.created_at, by },
       scheduled: null,
     },
   } as ContentState;
@@ -93,8 +95,8 @@ function overview(i: "hotel" | "restaurant") {
   const sp = (id: string, name: string, parent: string | null) => ({ id, name, parent_id: parent, status: "active" as const });
   const hotel = i === "hotel";
   const spaces = hotel
-    // Every area holds at least two Access Points: an area with exactly one triggers the Quick access bug (HANDOVER.md §0c).
-    ? [sp("bed", "Bedrooms", null), sp("ct", "Coffee Table", "bed"), sp("bath", "Bathroom", "bed"), sp("bs", "Bedside Table", "bed"), sp("spa", "Spa", null), sp("spa-e", "Spa Entrance", "spa"), sp("spa-r", "Relaxation Room", "spa"), sp("rest", "The Garden Room", null), sp("gr", "Restaurant Menu", "rest"), sp("wl", "Wine List", "rest"), sp("pub", "Public Areas", null), sp("rec", "Reception", "pub"), sp("lob", "Lobby Lounge", "pub")]
+    // The same Spaces and Scan Points as the Spaces page below (5 Spaces, 11 Scan Points), so the screens agree with each other.
+    ? [sp("bed", "Bedrooms", null), sp("ct", "Coffee Table", "bed"), sp("bath", "Bathroom", "bed"), sp("bs", "Bedside Table", "bed"), sp("rs", "Room Service", "bed"), sp("spa", "Spa", null), sp("spa-e", "Spa Entrance", "spa"), sp("spa-r", "Relaxation Room", "spa"), sp("rest", "The Garden Room", null), sp("gr", "Restaurant Menu", "rest"), sp("wl", "Wine List", "rest"), sp("pub", "Public Areas", null), sp("rec", "Reception", "pub"), sp("lob", "Lobby Lounge", "pub"), sp("suites", "Suites", null), sp("sb", "Suite Bathroom", "suites")]
     : [sp("main", "Main Restaurant", null), sp("menu", "Restaurant Menu", "main"), sp("drinks", "Drinks Menu", "main"), sp("ter", "Terrace", null), sp("tmenu", "Terrace Menu", "ter"), sp("bar", "Bar", null), sp("wine", "Wine List", "bar")];
   const leaf = spaces.filter((x) => !spaces.some((y) => y.parent_id === x.id));
   const placements = leaf.map((l, n) => ({ space_id: l.id, code_id: `c${n}` }));

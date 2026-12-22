@@ -20,8 +20,8 @@ export type Placement = {
   studio: string;
   title: string;
   body: string;
-  /** A captured guest screen, or a rendered sample page. */
-  screen: ScreenKey | "reception" | "gallery" | "event";
+  /** A captured guest screen, or a sample guest page. */
+  screen: ScreenKey;
   photo: { src: string; alt: string; width: number; height: number; licence: string; source: string } | null;
 };
 
@@ -59,7 +59,7 @@ export const PLACEMENTS: Placement[] = [
     studio: "x-studio-reception",
     title: "The questions guests ask first, answered before they ask.",
     body: "Wi-Fi details, breakfast times, check-out and the spa's offer of the day, at the desk and in the lift lobby.",
-    screen: "reception",
+    screen: "sampleReception",
     photo: null,
   },
   {
@@ -71,7 +71,7 @@ export const PLACEMENTS: Placement[] = [
     studio: "x-studio-gallery",
     title: "A guide for every room, current for every show.",
     body: "Wall texts, works lists and late openings. When the exhibition changes, the Scan Points on the wall stay where they are.",
-    screen: "gallery",
+    screen: "sampleGallery",
     photo: null,
   },
   {
@@ -83,7 +83,7 @@ export const PLACEMENTS: Placement[] = [
     studio: "x-studio-event",
     title: "A programme that keeps up with the day.",
     body: "Room changes, timings and speakers, on lanyards, tables and signage. Move a session and everyone sees it on their next scan.",
-    screen: "event",
+    screen: "sampleEvent",
     photo: null,
   },
 ];

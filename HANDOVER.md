@@ -6,10 +6,25 @@ up safely and correctly. It is kept up to date as the source of truth for
 current state — if something here conflicts with what you observe in the
 code or in production, trust what you observe and update this file.
 
-Last updated: 2 December 2026 (final pricing, branch `pricing/final-2026-12-02`, see the first section). Previously: 21 November 2026 (Done Right redesign on branch `redesign/done-right`, see the first section). Previously: 22 October 2026 (LAUNCHED: uncleared clips excluded, cleared clips used; see §0c). **Read §0c first**: a complete restaurant-first
+Last updated: 22 December 2026 (CXO publication and new collateral, branch `integration/cxo-publication`, see the first section). Previously: 2 December 2026 (final pricing). Previously: 21 November 2026 (Done Right redesign on branch `redesign/done-right`, see the first section). Previously: 22 October 2026 (LAUNCHED: uncleared clips excluded, cleared clips used; see §0c). **Read §0c first**: a complete restaurant-first
 redesign is on branch `redesign/restaurant-first`, NOT live. Production still
 serves `main` (the 28 September Access Point site, §0b). Once §0c is merged,
 §0b, §0a and §0 are historical wherever they conflict with it.
+
+## 22 December 2026: CXO redesign, refreshed screenshots and new sample collateral (branch `integration/cxo-publication`, NOT live until merged)
+
+Merges `ux/cxo-decisions` (`b7c2f15`, i.e. PRs #10 and #11) into `main` at `ee65165`. Production rollback target: Vercel deployment `dpl_FRFyzrTHUVLvdZrrsJXF1ax8QAxK` (`main` at `ee65165`).
+
+- **Homepage hero:** `main`'s network film, posters, `HeroFilm.tsx`, layout and desktop/phone sources are kept byte for byte; only the supporting sentence is the CXO one.
+- **Sample collateral redesigned.** Every fictional document has its own art direction, drawn as HTML/CSS and original SVG (no stock, no generated images): Marlowe Grand directory (navy and brass, crest, estate), Copper Table dinner menu (ink and copper), Sunday lunch (sunny bistro), Spa treatments (sage botanical), Spa this afternoon (dark campaign), plus four sample guest pages (Marlowe welcome, Halden Gallery, Northlight, Around Mayfair) and the Maison Aurelia illustration. Before/after pairs are one design with one changed line (sea bass £29 to hake £27; dinner 18:00 to 22:00 becomes 17:30 to 22:30).
+  - Sources: `docs/cloud-captures/collateral/`. PDFs: `make-pdfs.mjs` (also prints where the changed line sits, for the highlights). Sample pages: `make-samples.mjs` to `public/samples/*-r1.webp`. Link previews: `make-share-cards.mjs`. All three stop if a font fails to load. Fonts are `@fontsource` packages (SIL OFL), installed outside the repo: anton, bodoni-moda, caveat-brush, cormorant-garamond, dm-mono, dm-sans, eb-garamond, fraunces, gloock, instrument-serif, inter, jost, pacifico, playfair-display, space-grotesk, tenor-sans.
+  - The old drawn `GuestScreens.tsx` is removed; its pages are now `sample*` entries in `src/lib/screens.ts`.
+- **All Cloud captures re-taken** from Cloud `fa930af` (read-only scratch copy, local build, fixtures only, no database, secrets or customer data). Files end **`-r4`**. `h-bedrooms-cards` is new: the Bedrooms page scrolled so the showcase crop holds the whole Coffee Table card. `h-spa-compose-20261029.jpg` is replaced by a phone capture. Thumbnails are now matched to documents by name and the kit stops on a missing one (earlier captures showed the wrong picture on some cards).
+- **Highlights re-measured:** `Showcase.tsx` (`ROW_PX`, `BANNER_PX`, `DINNER`), `DINNER` in `/hospitality`, `DISH` in `/restaurants`. Re-measure whenever a PDF or capture changes.
+- **Also refreshed:** the homepage picture on `/websites` (new file name) and the three link-preview images, which still said "Codes", "Access Point" and "Coming soon".
+- **Fixed on the way:** `/how-it-works` stretched two phones and cut the sides off their screens.
+- If you replace an image, change its suffix: Next and Vercel cache optimised images by URL.
+- **QA (local production build):** see the pull request for results. **Unverified here:** the deployed preview, real iOS Safari, and enquiry email delivery.
 
 ## 21 December 2026: homepage video hero (branch `hero/network-film`, merged to `main`, owner approved release)
 
@@ -637,7 +652,7 @@ Nav: Home, Restaurants, Hotels, How It Works, Informax Cloud, Contact
   architecture words in marketing copy.
 
 ### Informax Cloud screenshots (`public/cloud/*.webp`, `src/lib/screens.ts`)
-**Re-captured 22 Nov 2026 at Cloud `93d10ea` (see the PR #7 section; files end `-r2`); the notes below describe the kit, whose script and page were updated for the new modal flow.** Originally captured from the real V2 views (AppShell, Access Point page, Content panel,
+**Re-captured 22 Dec 2026 at Cloud `fa930af` (files end `-r4`; see the first section), before that 22 Nov 2026 at `93d10ea` (PR #7 section); the notes below describe the kit, whose script and page were updated for the new modal flow.** Originally captured from the real V2 views (AppShell, Access Point page, Content panel,
 Bulk, Overview, Spaces, guest PDF viewer) at `3ae4141`, with the product's own
 fictional businesses (The Copper Table, Marlowe Grand Hotel) and fictional
 PDFs; Playwright clicked the real controls. Nothing redrawn; crops leave out
