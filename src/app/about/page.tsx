@@ -25,7 +25,7 @@ const VALUES = [
   {
     n: "03",
     title: "Honest, not padded",
-    desc: "A clear scope and a straightforward quote. Nothing is bundled in just to inflate the number.",
+    desc: "A clear scope and a straightforward quote, with only what the work needs.",
   },
 ];
 
@@ -107,33 +107,19 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-12 border-t border-line pt-14 md:grid-cols-12 md:gap-16 md:pt-16">
             <Reveal className="md:col-span-4">
               <span className="text-[15px] font-semibold text-brass-deep">
-                Our Purpose
+                About us
               </span>
             </Reveal>
             <div className="space-y-14 md:col-span-8 md:space-y-16">
               <Reveal>
                 <h2 id="mission-heading" className="mb-5 text-[15px] font-semibold text-brass-deep">
-                  Our Mission
+                  What we do
                 </h2>
                 <p className="x-title mb-6 max-w-[27ch] text-[clamp(28px,3.4vw,44px)] leading-[1.15] text-ink">
-                  To simplify how businesses share information by making every guest interaction seamless, instant, and effortlessly manageable.
+                  We help hotels, restaurants and venues keep the information guests rely on accurate, without reprinting it.
                 </p>
                 <p className="max-w-[62ch] text-[16.5px] leading-[1.85] text-ink-mute">
-                  We empower hospitality businesses and beyond with smarter digital solutions that transform how information is delivered, managed, and experienced. Through Informax Cloud, businesses can keep digital content current in one intuitive platform, without the complexity of outdated printed materials.
-                </p>
-                <p className="mt-5 text-[16px] font-semibold text-ink">
-                  Less administration. More flexibility. Better guest experiences.
-                </p>
-              </Reveal>
-              <Reveal>
-                <h2 className="mb-5 text-[15px] font-semibold text-brass-deep">
-                  Our Vision
-                </h2>
-                <p className="x-title mb-6 max-w-[28ch] text-[clamp(28px,3.4vw,44px)] leading-[1.15] text-ink">
-                  To become the global standard for how businesses connect people with information.
-                </p>
-                <p className="max-w-[62ch] text-[16.5px] leading-[1.85] text-ink-mute">
-                  We envision a world where information is always accessible, accurate and up to date, without unnecessary printing, complicated systems or operational delays.
+                  Informax Cloud puts menus, directories and guest information behind Scan Points that your team updates from one place. Alongside it, our studio designs websites and printed materials for businesses that want them.
                 </p>
               </Reveal>
             </div>

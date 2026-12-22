@@ -5,26 +5,6 @@ import { useState } from "react";
 import { PLACEMENTS, type Placement } from "@/lib/placements";
 import { PhoneFrame } from "@/components/x/Devices";
 import ScanPoint from "@/components/x/ScanPoint";
-import { EventScreen, GalleryScreen, ReceptionScreen } from "@/components/x/GuestScreens";
-import { SCREENS } from "@/lib/screens";
-
-const RENDERED = {
-  reception: { el: <ReceptionScreen />, label: "A guest's phone showing the Marlowe Grand welcome page, with Wi-Fi details and times for the stay (an Informax sample design)" },
-  gallery: { el: <GalleryScreen />, label: "A visitor's phone showing the works in Room 3 of a gallery, and a late opening this Thursday (an Informax sample design)" },
-  event: { el: <EventScreen />, label: "A delegate's phone showing the day two programme, with one session marked as moved to Hall B (an Informax sample design)" },
-} as const;
-
-function GuestPhone({ p, sizes }: { p: Placement; sizes: string }) {
-  if (p.screen in RENDERED) {
-    const r = RENDERED[p.screen as keyof typeof RENDERED];
-    return (
-      <PhoneFrame label={r.label} sizes={sizes}>
-        {r.el}
-      </PhoneFrame>
-    );
-  }
-  return <PhoneFrame screens={[p.screen as keyof typeof SCREENS]} sizes={sizes} />;
-}
 
 /**
  * One setting: the Scan Point where guests find it, and what opens on their
@@ -47,7 +27,7 @@ export function PlacementScene({ p, className = "", compact = false }: { p: Plac
         </svg>
       ) : null}
       <div className={`absolute ${compact ? "bottom-[-14%] right-[10%] w-[44%]" : "bottom-[-12%] right-[8%] w-[42%] md:right-[16%] md:w-[24%]"}`}>
-        <GuestPhone p={p} sizes={compact ? "(min-width: 1024px) 240px, 40vw" : "(min-width: 1024px) 300px, 42vw"} />
+        <PhoneFrame screens={[p.screen]} sizes={compact ? "(min-width: 1024px) 240px, 40vw" : "(min-width: 1024px) 300px, 42vw"} />
       </div>
     </div>
   );
@@ -90,7 +70,7 @@ export default function Placements() {
           </div>
         </div>
       </div>
-      <p className="mt-6 text-center text-[13px] text-ink-mute">Guest pages are Informax sample designs for fictional businesses.</p>
+      <p className="mt-6 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">Guest pages are Informax sample designs for fictional businesses. The Scan Point is an illustration: you download yours as an image and add it to your own menus, cards or signs.</p>
     </div>
   );
 }

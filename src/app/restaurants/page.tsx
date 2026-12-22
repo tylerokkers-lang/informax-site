@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /** Where the changed dish sits on the captured menu. */
-const DISH = { top: 0.428, height: 0.043 };
+const DISH = { top: 0.427, height: 0.141 };
 
 const MENUS = [
   { place: "Lunch", sub: "12:00 to 14:30", finish: "ivory" },
@@ -79,7 +79,7 @@ export default function RestaurantsPage() {
             </Reveal>
           </div>
           <div className="mt-10 text-center">
-            <ScreenNote>Real guest screens from the Informax Cloud development build. The Copper Table is a fictional restaurant; times are an example.</ScreenNote>
+            <ScreenNote>Real Informax Cloud guest screens. The Copper Table is a fictional restaurant; times are an example.</ScreenNote>
           </div>
         </Container>
       </Section>
@@ -135,6 +135,7 @@ export default function RestaurantsPage() {
               </RevealStaggerItem>
             ))}
           </RevealStagger>
+          <p className="mt-8 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">Illustrations. You download each Scan Point as an image and add it to your own menus, cards or signs.</p>
         </Container>
       </Section>
 

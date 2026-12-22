@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ArrowRight, BedDouble, Check, ConciergeBell, Flower2, MapPin, Sparkles, UtensilsCrossed, Wifi, X } from "lucide-react";
 import { PhoneFrame } from "@/components/x/Devices";
 import { PlacementScene } from "@/components/x/Placements";
-import { LocalScreen, ReceptionScreen } from "@/components/x/GuestScreens";
 import ScanPoint from "@/components/x/ScanPoint";
 import FilmBand from "@/components/x/FilmBand";
 import { Container, DemoBand, Faq, Heading, PrimaryActions, ScreenNote, Section } from "@/components/x/ui";
@@ -26,7 +25,7 @@ const USES = [
 ];
 
 /** Where the dinner row sits on the captured directory. */
-const DINNER = { top: 0.318, height: 0.042 };
+const DINNER = { top: 0.4657, height: 0.0385 };
 
 const QUESTIONS = [
   { q: "Do we need to visit every room to make a change?", a: "No. Every room's Scan Point is a printed copy of the same Scan Point. You change what it opens in Informax Cloud and every copy shows the update on the next scan." },
@@ -59,6 +58,8 @@ export default function HospitalityPage() {
           </div>
           <div className="ix-hero-rise mt-14 md:mt-20" style={{ ["--rise-delay" as string]: "0.3s", ["--rise-y" as string]: "40px" }}>
             <PlacementScene p={room} className="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[16/7.5]" />
+            {/* CXO audit R26: the drawn plate is artwork the customer downloads and prints; Informax does not supply a physical stand. */}
+            <p className="mt-5 text-center text-[13px] text-ink-mute" data-testid="scan-point-illustration-note">Illustration. You download each Scan Point as an image and add it to your own cards, menus or signs.</p>
           </div>
         </Container>
       </section>
@@ -104,7 +105,7 @@ export default function HospitalityPage() {
             </Reveal>
           </div>
           <div className="mt-10 text-center">
-            <ScreenNote>Real guest screens from the Informax Cloud development build. Marlowe Grand is a fictional hotel.</ScreenNote>
+            <ScreenNote>Real Informax Cloud guest screens. Marlowe Grand is a fictional hotel.</ScreenNote>
           </div>
         </Container>
       </Section>
@@ -147,14 +148,10 @@ export default function HospitalityPage() {
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <RevealStagger className="order-2 grid grid-cols-2 gap-4 sm:gap-6 lg:order-1">
               <RevealStaggerItem>
-                <PhoneFrame label="A guest's phone showing the Marlowe Grand welcome page, with Wi-Fi details and times for the stay (an Informax sample design)" sizes="240px">
-                  <ReceptionScreen />
-                </PhoneFrame>
+                <PhoneFrame screens={["sampleReception"]} sizes="(min-width: 1024px) 260px, 45vw" />
               </RevealStaggerItem>
               <RevealStaggerItem className="translate-y-10">
-                <PhoneFrame label="A guest's phone showing the concierge's local recommendations (an Informax sample design)" sizes="240px">
-                  <LocalScreen />
-                </PhoneFrame>
+                <PhoneFrame screens={["sampleLocal"]} sizes="(min-width: 1024px) 260px, 45vw" />
               </RevealStaggerItem>
             </RevealStagger>
             <div className="order-1 lg:order-2">

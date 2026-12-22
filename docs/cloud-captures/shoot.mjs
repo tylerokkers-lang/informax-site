@@ -37,6 +37,12 @@ async function action(page, label, file) {
   await page.waitForTimeout(700);
 }
 
+/** The sheet pins its Confirm bar to the bottom, so scroll the duration picker (the point of the shot) into view. */
+async function showDuration(p, block = "start") {
+  await p.getByRole("dialog").getByText("For how long?").first().evaluate((e, b) => e.scrollIntoView({ block: b }), block);
+  await p.waitForTimeout(300);
+}
+
 async function spaWindow(p) {
   await action(p, "Temporary content", "Spa this afternoon.pdf");
   const dlg = p.getByRole("dialog");
@@ -46,12 +52,14 @@ async function spaWindow(p) {
   await dlg.getByRole("checkbox").first().check().catch(() => {});
   await p.evaluate(() => document.activeElement?.blur?.());
   await p.waitForTimeout(300);
+  await showDuration(p, "center");
 }
 async function menuWindow(p) {
   // Only the file name shows in the picker; the file itself is a copy of the dinner menu.
   await action(p, "Temporary content", "Sunday lunch.pdf");
   await p.getByRole("dialog").getByRole("button", { name: /2 hours/ }).click().catch(() => {});
   await p.waitForTimeout(300);
+  await showDuration(p);
 }
 
 const jobs = [
@@ -82,6 +90,8 @@ const jobs = [
   ["h-overview", "h-overview", "desktop", null, "viewport"],
   ["h-overview-phone", "h-overview", "phone", null, "viewport"],
   ["h-bedrooms", "h-bedrooms", "desktop", null, "viewport"],
+  // The homepage showcase crops to the top 722 px: the same page scrolled a little, so the whole Coffee Table card is in view.
+  ["h-bedrooms-cards", "h-bedrooms", "desktop", async (p) => { await p.evaluate(() => window.scrollTo(0, 100)); await p.waitForTimeout(400); }, "viewport"],
   ["h-bulk", "h-bulk", "desktop", null, "viewport"],
   ["h-spaces", "h-spaces", "desktop", null, "viewport"],
   ["h-spaces-phone", "h-spaces", "phone", null, "viewport"],
@@ -101,12 +111,13 @@ for (const [name, shot, device, setup, el] of jobs) {
   const page = await c.newPage();
   // The app loads each PDF's first-page thumbnail from storage; no storage here, so serve the real first page of the same fictional PDF.
   await page.route("**/content/*/thumbnail*", async (route) => {
-    const byId = { "p-dir": "guest-directory", "p-temp": "spa-this-afternoon", "p-menu": "dinner-menu", "p-spa": "spa-treatments" }[route.request().url().match(/content\/([^/]+)\/thumbnail/)?.[1] ?? ""];
-    if (byId) return route.fulfill({ path: `${THUMBS}/${byId}.png`, contentType: "image/png" });
-    const t = (await page.evaluate(() => document.querySelector("#content p.font-display")?.textContent).catch(() => null)) ?? "Guest Directory";
-    const slug = t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-    const file = `${THUMBS}/${slug}.png`;
-    await route.fulfill({ path: existsSync(file) ? file : `${THUMBS}/guest-directory.png`, contentType: "image/png" });
+    const id = route.request().url().match(/content\/([^/]+)\/thumbnail/)?.[1] ?? "";
+    // Fixture versions are named t-<document slug> (see capture-page.tsx.txt), so each card shows its own document's first page.
+    const slug = id.startsWith("t-") ? id.slice(2) : ({ "p-dir": "guest-directory", "p-temp": "spa-this-afternoon", "p-menu": "dinner-menu", "p-spa": "spa-treatments" })[id];
+    const alias = { "summer-menu": "dinner-menu" }; // the earlier summer menu has no PDF of its own: show the same restaurant's menu
+    const file = `${THUMBS}/${alias[slug] ?? slug}.png`;
+    if (!slug || !existsSync(file)) throw new Error(`no thumbnail for version "${id}": add ${THUMBS}/<slug>.png rather than showing another document's picture`);
+    await route.fulfill({ path: file, contentType: "image/png" });
   });
   await open(page, shot);
   if (setup) await setup(page);

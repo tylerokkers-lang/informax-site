@@ -40,7 +40,7 @@ await page.goto(BASE + "/", { waitUntil: "networkidle" });
 ok((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim() === "Digital experiences. Done right.", "home h1 is exactly \"Digital experiences. Done right.\" (owner, 21 Nov 2026)");
 const hero = page.locator("section").first();
 ok((await hero.getByRole("link", { name: "Explore Informax Cloud" }).first().getAttribute("href")) === "/informax-cloud", "hero primary action: Explore Informax Cloud");
-ok((await hero.getByRole("link", { name: "Request a Demo" }).getAttribute("href")) === "/enquire", "hero secondary action: Request a Demo");
+ok((await hero.getByRole("link", { name: "Request a demo" }).getAttribute("href")) === "/enquire", "hero secondary action: Request a demo");
 const primary = page.getByRole("navigation", { name: "Primary", exact: true });
 for (const [name, href] of [["Informax Cloud", "/informax-cloud"], ["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["About", "/about"]]) {
   ok((await primary.getByRole("link", { name, exact: true }).getAttribute("href")) === href, `primary navigation: ${name} -> ${href}`);
@@ -132,7 +132,7 @@ await mp.goto(BASE + "/", { waitUntil: "networkidle" });
 await mp.getByRole("button", { name: "Open menu" }).click();
 const mobileNav = mp.getByRole("navigation", { name: "Mobile" });
 ok(await mobileNav.getByRole("link", { name: "Hospitality" }).isVisible(), "mobile menu opens with the nav links");
-ok(await mobileNav.getByRole("link", { name: "Request a Demo" }).isVisible(), "mobile menu has Request a Demo");
+ok(await mobileNav.getByRole("link", { name: "Request a demo" }).isVisible(), "mobile menu has Request a demo");
 await mp.keyboard.press("Escape");
 await mp.waitForTimeout(600);
 ok(!(await mobileNav.isVisible().catch(() => false)), "Escape closes the mobile menu");
@@ -163,7 +163,7 @@ ok(statuses[5] === 429, `enquiry: sixth request in ten minutes from one client -
 
 // 7. The enquiry form shows field errors in the page.
 await page.goto(BASE + "/enquire", { waitUntil: "networkidle" });
-await page.getByRole("button", { name: "Send enquiry" }).click();
+await page.getByRole("button", { name: "Request a demo" }).click();
 await page.waitForTimeout(400);
 ok(await page.getByText("Please enter your restaurant, hotel or company name.").isVisible(), "enquiry form shows its own validation");
 
@@ -176,11 +176,13 @@ for (const t of ["Checking room or treatment availability", "Taking bookings or 
   ok(await page.getByText(t, { exact: true }).first().isVisible(), `hospitality says Informax leaves "${t}" to the team`);
 }
 await page.goto(BASE + "/informax-cloud", { waitUntil: "networkidle" });
-await page.getByText("Is Informax Cloud available today?").click();
-ok(await page.getByText("Self-service setup and billing are being prepared for launch", { exact: false }).isVisible(), "Cloud labels launch-only work");
+// Founder decisions D1, D2, D11 (11 Dec 2026): start with a demo; online sign-up later; the approved existing-customer line.
+await page.getByText("How do I start with Informax Cloud?").click();
+ok(await page.getByText("Online sign-up will follow later", { exact: false }).isVisible(), "Cloud says how to start today, and that online sign-up is later");
+ok((await page.getByText("Existing customers: sign in as usual. Nothing changes for you until we contact you about moving.", { exact: false }).count()) >= 1, "Cloud carries the approved existing-customer line");
 for (const path of ["/", "/informax-cloud", "/hospitality", "/restaurants", "/how-it-works"]) {
   await page.goto(BASE + path, { waitUntil: "networkidle" });
-  ok((await page.getByText(/development build/i).count()) >= 1, `${path} labels product screens as the development build`);
+  ok((await page.getByText(/Real Informax Cloud/i).count()) >= 1 && (await page.getByText(/development build/i).count()) === 0, `${path} labels product screens as real Informax Cloud screens, never a development build`);
   ok((await page.getByText(/fictional/i).count()) >= 1, `${path} says the businesses shown are fictional`);
 }
 // 8c. Explicit prices and plan continuity, superseding the old no-pricing/no-QR copy rule.
@@ -196,10 +198,17 @@ for (const old of ["£199", "£249", "£2,688", "£900", "six months", "£1,638"
 ok(!/introduct/i.test(body), "pricing has no introductory offer");
 const description = await page.locator('meta[name="description"]').getAttribute("content");
 ok(description.includes("£149 a month") && description.includes("£1,188") && description.includes("£600") && !/introduct|then £149/i.test(description), "pricing metadata carries the final prices only");
-for (const plan of ["annual", "monthly"]) {
-  const label = `Choose ${plan}`;
-  const href = await page.getByRole("link", { name: label }).getAttribute("href");
-  ok(href === `/signup?plan=${plan}`, `${label} carries its plan to signup`);
+// While online subscriptions are closed (founder decision D1, CXO R19), both plan buttons ask for a demo; once CLOUD_SIGNUP_URL is set
+// they become "Choose annual" / "Choose monthly" and carry the plan to signup.
+if (process.env.CLOUD_SIGNUP_URL) {
+  for (const plan of ["annual", "monthly"]) {
+    const label = `Choose ${plan}`;
+    const href = await page.getByRole("link", { name: label }).getAttribute("href");
+    ok(href === `/signup?plan=${plan}`, `${label} carries its plan to signup`);
+  }
+} else {
+  const demos = await page.locator("main").getByRole("link", { name: "Request a demo" }).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  ok(demos.filter((h) => h === "/enquire?interest=informax-cloud").length >= 2 && (await page.getByRole("link", { name: /Choose (annual|monthly)/ }).count()) === 0, "while subscriptions are closed, both plans ask for a demo and nothing offers to buy");
 }
 await page.goto(BASE + "/signup?plan=annual", { waitUntil: "networkidle" });
 ok(await page.getByText("Annual: £1,188 upfront per year (£99/month equivalent)", { exact: true }).isVisible(), "signup retains the annual plan");
@@ -218,11 +227,11 @@ for (const p of PAGES) {
   ok(links.every((h) => h === "https://informax.cloud/login"), `${p}: every informax.cloud link is the customer log-in (${[...new Set(links)].join(", ")})`);
 }
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
-const login = page.locator("header a", { hasText: "Customer log in" }).first();
-const demo = page.locator("header a", { hasText: "Request a Demo" }).first();
+const login = page.locator("header a", { hasText: "Sign in" }).first();
+const demo = page.locator("header a", { hasText: "Request a demo" }).first();
 const [lf, df] = await Promise.all([login.evaluate((e) => parseFloat(getComputedStyle(e).fontSize)), demo.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))]);
 const lbg = await login.evaluate((e) => getComputedStyle(e).backgroundColor);
-ok(lf < df && (lbg === "rgba(0, 0, 0, 0)" || lbg === "transparent"), `header "Customer log in" is secondary (font ${lf}px vs ${df}px, no fill)`);
+ok(lf < df && (lbg === "rgba(0, 0, 0, 0)" || lbg === "transparent"), `header "Sign in" is secondary (font ${lf}px vs ${df}px, no fill)`);
 // 8e. Enquiry prefill from "Ask about Informax Cloud", and nothing for unknown values.
 await page.goto(BASE + "/enquire?interest=informax-cloud", { waitUntil: "networkidle" });
 ok(await page.getByRole("group", { name: "What would you like to explore?" }).getByLabel("Informax Cloud").isChecked(), "?interest=informax-cloud ticks Informax Cloud");

@@ -37,8 +37,8 @@ const BEATS = [
 const CROP_H = 722;
 const CONTENT_LEFT = 0.214; // the content column starts here (fraction of the capture width)
 /** Pixel boxes on the capture (1800 wide): the Coffee Table card (Bedrooms, x 385 to 828) and the "Published. It is live now." banner. */
-const ROW_PX = [355, 721] as const;
-const BANNER_PX = [95, 152] as const;
+const ROW_PX = [233, 661] as const;
+const BANNER_PX = [95, 155] as const;
 const ROW_X = { desk: [CONTENT_LEFT * 100, 24.6], phone: [0.4, 31.3] } as const; // [left %, width %]
 const ringBox = (px: readonly [number, number], phone: boolean, x?: typeof ROW_X) => ({
   left: `${x ? (phone ? x.phone[0] : x.desk[0]) : phone ? 0.4 : CONTENT_LEFT * 100}%`,
@@ -47,7 +47,7 @@ const ringBox = (px: readonly [number, number], phone: boolean, x?: typeof ROW_X
   height: `${((px[1] - px[0]) / CROP_H) * 100}%`,
 });
 /** Where the dinner row sits on the captured guest directory (fractions of the screen height). */
-const DINNER = { top: 0.3165, height: 0.0345 }; // between the row's own divider lines
+const DINNER = { top: 0.4657, height: 0.0385 }; // the directory's own dinner row (make-pdfs.mjs reports it)
 
 const noSubscribe = () => () => {};
 
@@ -129,7 +129,7 @@ export default function Showcase() {
           }`}
         >
           <BrowserFrame
-            screens={["deskBedrooms", "deskDirectoryPublished"]}
+            screens={["deskBedroomsCards", "deskDirectoryPublished"]}
             active={published ? 1 : 0}
             aspectClass="aspect-[1415/722] sm:aspect-[1800/722]"
             imgClassName="max-sm:origin-top-right max-sm:scale-[1.272]"
@@ -172,7 +172,7 @@ export default function Showcase() {
             />
             <span
               aria-hidden
-              className={`pointer-events-none absolute right-[28%] flex items-center whitespace-nowrap font-medium leading-none tracking-[0.01em] text-white/60 [font-size:clamp(4px,4.8cqw,6.5px)] transition-opacity motion-reduce:transition-none ${
+              className={`pointer-events-none absolute right-[40%] flex items-center whitespace-nowrap font-medium leading-none tracking-[0.01em] text-white/60 [font-size:clamp(4px,4.8cqw,6.5px)] transition-opacity motion-reduce:transition-none ${
                 guest ? "opacity-100 duration-700 delay-[1400ms]" : "opacity-0 duration-300"
               }`}
               style={{ top: `calc(1.3% + ${DINNER.top * 97.4 * GUEST_SCALE}%)`, height: `${DINNER.height * 97.4 * GUEST_SCALE}%` }}
