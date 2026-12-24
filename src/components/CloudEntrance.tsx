@@ -111,7 +111,7 @@ export default function CloudEntrance({
           onTouchStart={warm}
           onClick={onClick}
           aria-label="Sign in to Informax Cloud"
-          className={`group mt-8 flex w-full items-center gap-2.5 border-t pt-6 text-[15px] font-medium transition-colors duration-300 ${light ? "border-line text-ink-mute hover:text-ink" : "border-white/10 text-cream-mute hover:text-white"} ${focusRing}`}
+          className={`ix-btn w-full ${light ? "ix-btn-secondary" : "ix-btn-secondary-dark"} ${focusRing}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={MARK} alt="" width={20} height={18} className={`h-[15px] w-auto shrink-0 ${light ? "brightness-0" : "brightness-0 invert"}`} />

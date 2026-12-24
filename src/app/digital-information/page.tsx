@@ -173,7 +173,7 @@ export default function DigitalInformationPage() {
                 Looking for a hospitality guest directory specifically?{" "}
                 <a
                   href="/digital-experiences"
-                  className="font-medium text-brass-deep underline underline-offset-2"
+                  className="inline-block min-h-6 font-medium leading-6 text-brass-deep underline underline-offset-2"
                 >
                   See our dedicated hospitality practice
                 </a>

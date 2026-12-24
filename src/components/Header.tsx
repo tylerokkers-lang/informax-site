@@ -241,8 +241,10 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 z-[90] overflow-y-auto bg-white px-6 pb-12 pt-24 md:px-10"
+            className="fixed inset-0 z-[90] flex flex-col bg-white pt-16 md:pt-[72px]"
           >
+            {/* The pages scroll if they must; the two actions below are always on screen. */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-2 md:px-10 md:pt-6">
             <motion.ul
               initial="hidden"
               animate="show"
@@ -255,13 +257,13 @@ export default function Header() {
                     href={l.href}
                     onClick={() => setOpen(false)}
                     aria-current={pathname === l.href ? "page" : undefined}
-                    className="x-title block border-b border-line py-4 text-[30px] text-ink"
+                    className="x-title block border-b border-line py-3 text-[24px] text-ink md:py-4 md:text-[30px]"
                   >
                     {l.label}
                   </Link>
                 </motion.li>
               ))}
-              <motion.li variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } } }} className="pt-7">
+              <motion.li variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } } }} className="pt-5">
                 <p className="text-[13px] font-semibold text-ink-mute">Solutions</p>
                 <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
                   {[{ label: "All solutions", href: "/solutions" }, ...SOLUTION_LINKS].map((s) => (
@@ -278,16 +280,21 @@ export default function Header() {
                   </li>
                 </ul>
               </motion.li>
-              <motion.li variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } } }} className="pt-8">
+              <li className="pt-4">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center text-[15px] text-ink-mute">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+            </motion.ul>
+            </div>
+            <div className="shrink-0 border-t border-line bg-white px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 md:px-10">
+              <div className="mx-auto flex max-w-xl flex-col gap-2">
+                <CloudEntrance variant="drawer" tone="light" />
                 <Link href={DEMO_CTA.href} onClick={() => setOpen(false)} className="ix-btn ix-btn-primary w-full">
                   {DEMO_CTA.label}
                 </Link>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="mt-3 flex min-h-11 items-center justify-center text-[15px] text-ink-mute">
-                  {CONTACT_EMAIL}
-                </a>
-                <CloudEntrance variant="drawer" tone="light" />
-              </motion.li>
-            </motion.ul>
+              </div>
+            </div>
           </motion.nav>
         ) : null}
       </AnimatePresence>

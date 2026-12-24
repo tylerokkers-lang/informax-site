@@ -32,10 +32,12 @@ if (only !== "behaviour") {
       const small = w > 500 ? [] : await p.evaluate(() => [...document.querySelectorAll("a[href],button,summary,label:has(input)")].filter((e) => {
         if (e.closest(".sr-only") || e.classList.contains("sr-only")) return false;
         const cs = getComputedStyle(e), q = e.getBoundingClientRect();
-        if (!q.width || cs.display === "inline" && e.closest("p,li") && e.parentElement.textContent.trim() !== e.textContent.trim()) return false; // links inside a sentence are exempt
+        if (!q.width) return false;
+        // A link inside a sentence needs 24px; everything else that can be tapped needs 44px.
+        if (cs.display.startsWith("inline") && !cs.display.includes("flex") && e.closest("p,li") && e.parentElement.textContent.trim() !== e.textContent.trim()) return Math.min(...[...e.getClientRects()].map((r) => r.height)) < 24;
         return q.height < 43.5 || q.width < 43.5;
       }).map((e) => `${(e.getAttribute("aria-label") || e.textContent).trim().slice(0, 30)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`));
-      const bad = [...axe, ...errs, ...(r.over > 0 ? [`overflow ${r.over}`] : []), ...(r.broken ? [`${r.broken} broken images`] : []), ...(hidden ? [`${hidden} still hidden`] : []), ...small.map((s) => `small target: ${s}`)];
+      const bad = [...axe, ...errs, ...(r.over > 0 ? [`overflow ${r.over}`] : []), ...(r.broken ? [`${r.broken} broken images`] : []), ...(hidden ? [`${hidden} still hidden: ${await p.evaluate(() => [...document.querySelectorAll("[data-reveal],[data-reveal-item],.ix-hero-rise")].filter((e) => +getComputedStyle(e).opacity < 0.99).map((e) => `${getComputedStyle(e).opacity} ${e.closest("[data-reveal],[data-reveal-group]")?.hasAttribute("data-shown")} ${e.textContent.trim().slice(0, 40)}`).join(" | "))}`] : []), ...small.map((s) => `small target: ${s}`)];
       ok(!bad.length, `${w} ${path}${bad.length ? "\n      " + bad.join("\n      ") : ""}`);
       await ctx.close();
     }
@@ -86,13 +88,31 @@ if (only !== "pages") {
       const a = await t.evaluate((e) => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = "#0b1524"; c.fillRect(0, 0, 1, 1); c.fillStyle = getComputedStyle(e).color; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); }); ok(ratio(a, [11, 21, 36]) >= 7, `${path}: timeline ticks ${ratio(a, [11, 21, 36]).toFixed(1)}:1`); }
     await p.close(); }
 
-  // Hero: Cloud, Scan Point and phone above the fold, over the film.
-  for (const [w, h] of [[1440, 900], [820, 1180], [390, 844], [390, 664], [320, 568]]) {
-    const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(BASE + "/", { waitUntil: "load" }); await p.waitForTimeout(900);
-    const q = await p.getByTestId("hero-product").boundingBox(); const vis = Math.min(1, (h - q.y) / q.height);
-    ok(h < 600 ? true : vis >= 0.99, `hero product at ${w}x${h}: ${Math.round(Math.max(0, vis) * 100)}% above the fold`);
-    if (w === 1440 || (w === 390 && h === 844)) ok((await p.locator("video").first().evaluate((v) => v.querySelectorAll("source").length)) === 2, `film present at ${w}`);
+  // Hero stage: headline high, everything above the fold, no device in front of another, dinner hours change, pausable.
+  for (const [w, h] of [[1440, 900], [1280, 720], [820, 1180], [390, 844], [390, 664], [320, 568]]) {
+    const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(BASE + "/", { waitUntil: "load" }); await p.waitForTimeout(1000);
+    const q = await p.getByTestId("hero-product").boundingBox(); const vis = Math.max(0, Math.min(1, (h - q.y) / q.height)); const top = (await p.locator("h1").boundingBox()).y / h;
+    const must = (w === 1440 || h === 844 || w === 820);
+    ok(!must || vis >= 0.995, `hero ${w}x${h}: product ${Math.round(vis * 100)}% above the fold${must ? "" : " (reported only)"}`);
+    ok(top < 0.2, `hero ${w}x${h}: headline starts at ${Math.round(top * 100)}% of the screen`);
+    const [worst, sizes] = await p.evaluate(() => { const r = [...document.querySelectorAll("[data-device]")].map((e) => [e.dataset.device, e.getBoundingClientRect()]); let m = 0; for (const [, a] of r) for (const [, c] of r) if (a !== c) { const x = Math.max(0, Math.min(a.right, c.right) - Math.max(a.left, c.left)) * Math.max(0, Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top)); m = Math.max(m, x / (c.width * c.height)); } return [m, r.map(([n, a]) => `${n} ${Math.round(a.width)}x${Math.round(a.height)}`).join(", ")]; });
+    ok(worst <= 0.1, `hero ${w}x${h}: largest overlap ${(worst * 100).toFixed(1)}% (${sizes})`);
     await p.close(); }
+  for (const path of ["/", "/websites"]) for (const w of [1440, 390]) { const p = await b.newPage({ viewport: { width: w, height: 844 } }); const reqs = []; p.on("request", (r) => reqs.push(r.url())); await p.goto(BASE + path, { waitUntil: "networkidle" }); await scrollAll(p);
+    ok(!reqs.some((u) => /network-hero|\.(mp4|webm)|20261222/.test(u)) && !(await p.locator("video").count()), `${path} at ${w}: no film, poster or old mockup requested`); await p.close(); }
+  { const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); await p.goto(BASE + "/", { waitUntil: "load" }); const op = () => p.locator(".x-stage-before").evaluate((e) => +getComputedStyle(e).opacity); const seen = []; for (let i = 0; i < 28; i++) { seen.push(await op()); await p.waitForTimeout(250); }
+    ok(Math.max(...seen) > 0.95 && Math.min(...seen) < 0.05, "hero: the phone goes from the old dinner hours to the new ones");
+    ok((await p.locator(".x-stage-row").evaluate((e) => getComputedStyle(e).animationDuration)) === "5.5s", "hero: the pulse is 5.5s");
+    const btn = p.getByRole("button", { name: "Pause the publishing animation" }); await btn.focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(100);
+    const still = await p.evaluate(() => document.querySelector(".x-stage").getAnimations({ subtree: true }).filter((a) => a.animationName).length);
+    ok(still === 0 && (await op()) === 0, "hero: Enter pauses it on the finished state"); await p.keyboard.press("Space"); ok(await btn.isVisible(), "hero: Space plays it again"); await p.close(); }
+  // Drawer actions on screen without scrolling, Sign in first.
+  for (const path of ["/", "/pricing"]) for (const [w, h] of [[320, 568], [390, 844]]) { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(BASE + path, { waitUntil: "load" }); await p.waitForTimeout(400); await p.getByRole("button", { name: "Open menu" }).click(); await p.waitForTimeout(700); const n = p.locator("#mobile-nav"); const s = await n.getByRole("link", { name: /Sign in/ }).boundingBox(), d = await n.getByRole("link", { name: "Request a demo" }).boundingBox();
+    ok(s.y > 0 && s.y + s.height <= d.y && d.y + d.height <= h && s.height >= 44, `${path} menu at ${w}x${h}: Sign in (${Math.round(s.y)}) above Request a demo (ends ${Math.round(d.y + d.height)}), no scrolling`); await p.close(); }
+  // Links inside sentences are at least 24px tall on phones.
+  for (const path of ["/enquire", "/contact", "/privacy-policy", "/terms-and-conditions", "/cookie-policy"]) { const p = await b.newPage({ viewport: { width: 390, height: 844 } }); await p.goto(BASE + path, { waitUntil: "load" }); const hs = await p.locator("main a[href]").evaluateAll((e) => e.map((x) => Math.min(...[...x.getClientRects()].map((r) => Math.min(r.height, r.width))))); ok(hs.length > 0 && Math.min(...hs) >= 24, `${path}: smallest link ${Math.min(...hs)}px (${hs.length} links)`); await p.close(); }
+  // The sector Scan Points lean on hover only when motion is allowed.
+  for (const m of ["no-preference", "reduce"]) { const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: m }); const p = await ctx.newPage(); await p.goto(BASE + "/", { waitUntil: "load" }); const c = p.locator("a.group[href='/hospitality']").first(); await c.scrollIntoViewIfNeeded(); await p.waitForTimeout(700); await c.hover(); await p.waitForTimeout(400); const r = await c.locator(".x-standee").evaluate((e) => getComputedStyle(e).rotate); ok(r === (m === "reduce" ? "none" : "1.5deg"), `sector Scan Point on hover, motion ${m}: ${r}`); await ctx.close(); }
 
   // Switchers: the pill slides, keys move choice and focus.
   for (const [path, name] of [["/how-it-works", "Where Scan Points go"], ["/informax-cloud", "The levels of Informax Cloud"]]) {
@@ -125,12 +145,9 @@ if (only !== "pages") {
     const pills = []; for (const path of ["/enquire", "/contact"]) { await p.goto(BASE + path); pills.push(...(await p.locator("fieldset label:has(input[type=checkbox])").evaluateAll((e) => e.map((x) => x.getBoundingClientRect().height)))); } ok(pills.length === 10 && pills.every((h) => h >= 44 && h < 50), `five single-line pills on each form (${[...new Set(pills)]}px)`);
     await p.close(); }
 
-  // Network: time to a quiet network, everything included.
-  for (const path of ["/", "/websites"]) for (const w of [1440, 390]) { const p = await b.newPage({ viewport: { width: w, height: 844 } }); 
-    // The hero film streams for as long as the browser chooses to buffer it, so it is timed on its own and only reported.
-    let t = Date.now(); await p.goto(BASE + path, { waitUntil: "networkidle" }); const all = Date.now() - t;
-    await p.route(/\.mp4/, (r) => r.abort()); t = Date.now(); await p.goto(BASE + path, { waitUntil: "networkidle" }); const ms = Date.now() - t;
-    ok(ms < 2000, `${path} at ${w}: network idle in ${ms} ms without the film (${all} ms with it), including Playwright's 500 ms quiet window`); await p.close(); }
+  // Cold load: bytes over the network and time to a quiet network.
+  for (const path of ["/", "/websites"]) for (const w of [1440, 390]) { const ctx = await b.newContext({ viewport: { width: w, height: w > 1000 ? 900 : 844 }, deviceScaleFactor: 2 }); const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p); await cdp.send("Network.enable"); await cdp.send("Network.setCacheDisabled", { cacheDisabled: true }); let bytes = 0; cdp.on("Network.dataReceived", (e) => (bytes += e.encodedDataLength)); const t = Date.now(); await p.goto(BASE + path, { waitUntil: "networkidle" }); const ms = Date.now() - t;
+    ok(ms < 2000 && bytes < 1.5e6, `${path} at ${w} (2x screen): ${(bytes / 1024).toFixed(0)} KB, network idle in ${ms} ms including the 500 ms quiet window`); await ctx.close(); }
 }
 await b.close();
 console.log(failures ? `\n${failures} FAILED` : "\nALL PASSED"); process.exit(failures ? 1 : 0);
