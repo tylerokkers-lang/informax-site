@@ -119,8 +119,8 @@ export default function Showcase() {
 
   return (
     <div ref={box} className="mx-auto max-w-[880px]">
-      <div className="relative mx-auto h-[224px] w-full overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#eef1f5_0%,#e3e7ed_100%)] sm:h-auto sm:aspect-[880/306] sm:rounded-[28px]">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_70%_at_28%_0%,rgba(255,255,255,0.95),transparent_70%)]" />
+      <div data-showcase="" className="relative mx-auto h-[224px] w-full overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#eef1f5_0%,#e3e7ed_100%)] sm:h-auto sm:aspect-[880/306] sm:rounded-[28px]">
+        <div aria-hidden data-showcase-light="" className="absolute inset-0 bg-[radial-gradient(80%_70%_at_28%_0%,rgba(255,255,255,0.95),transparent_70%)]" />
 
         {/* Informax Cloud, on a computer. It recedes a little once the guest has the update. */}
         <div

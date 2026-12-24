@@ -11,6 +11,15 @@ redesign is on branch `redesign/restaurant-first`, NOT live. Production still
 serves `main` (the 28 September Access Point site, §0b). Once §0c is merged,
 §0b, §0a and §0 are historical wherever they conflict with it.
 
+## 24 December 2026: midnight charcoal preview (branch `ux/charcoal-preview`, PREVIEW ONLY, NOT live, no pull request)
+
+One of two art directions for the owner to compare (the other is `ux/ivory-preview`), both built from the navy alternative `a1f48da` (PR #14, unchanged).
+
+- **Idea:** a hotel lobby at night. Panelled wall, one downlight to a bay that comes up like a dimmer, a dark stone counter, and real mirror images of the products (`Mirror` in `HeroProduct.tsx`, `.x-lobby*`, `.x-counter`, `.x-mirror*`). Symmetrical, centred.
+- **Type:** Tenor Sans for headings (`src/fonts`, SIL OFL). **Night scope:** `.x-night` re-sets the colour tokens for the homepage, phone menu and footer.
+- **Actions (both previews):** `.ix-btn-primary` is a 2px-cornered rectangle; the secondary variants are underlined text with an arrow drawn in CSS. No pills. Colours come from `--cta-*` and `--focus`, set per surface.
+- The hero's pause button also stops the light. Everything is static for reduced motion.
+
 ## 24 December 2026: navy stage alternative (branch `ux/navy-preview`, PREVIEW ONLY, NOT live)
 
 A second version for the owner to compare with `main` (`ff7b854`, PR #13, film hero, live). Never merge, promote or touch domains from here without the owner's say-so.

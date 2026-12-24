@@ -14,12 +14,12 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-paper pb-8 pt-12 text-ink-mute md:pb-10 md:pt-20">
+    <footer data-tone="dark" className="x-night bg-paper pb-8 pt-12 text-ink-mute md:pb-10 md:pt-20">
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <div className="grid grid-cols-2 gap-x-8 gap-y-9 border-b border-line pb-10 md:grid-cols-4 md:gap-y-12 md:pb-16 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.1fr]">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Link href="/" className="inline-flex min-h-11 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass" aria-label="Informax home">
-              <Image src="/brand/informax-logo-white-trim.png" alt="Informax" width={128} height={38} className="h-auto w-[128px] brightness-0" />
+              <Image src="/brand/informax-logo-white-trim.png" alt="Informax" width={128} height={38} className="h-auto w-[128px]" />
             </Link>
             <p className="x-title mt-5 max-w-[16ch] text-[22px] text-ink md:mt-6 md:text-[26px]">Digital experiences. Done right.</p>
             <p className="mt-4 hidden max-w-[34ch] text-[14.5px] leading-relaxed md:block">

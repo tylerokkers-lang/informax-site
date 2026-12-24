@@ -23,7 +23,7 @@ function Copies() {
 
 function Timeline() {
   return (
-    <div className="flex h-full flex-col justify-center bg-[linear-gradient(180deg,#f3f5f8,#e9edf2)] px-6">
+    <div data-timeline="" className="flex h-full flex-col justify-center bg-[linear-gradient(180deg,#f3f5f8,#e9edf2)] px-6">
       <div className="x-num flex justify-between text-[11px] font-medium text-ink-mute">
         <span>09:00</span>
         <span>14:00</span>

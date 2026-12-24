@@ -50,7 +50,7 @@ export default function Header() {
       window.removeEventListener("resize", onScroll);
     };
   }, [pathname]);
-  const dark = onDark && !open;
+  const dark = onDark || open; // the menu is an evening room of its own
 
   // Close everything on navigation (adjusting state during render, not in an effect).
   const [lastPath, setLastPath] = useState(pathname);
@@ -116,13 +116,13 @@ export default function Header() {
       <header
         data-tone={dark ? "dark" : "light"}
         className={`fixed inset-x-0 top-0 z-[100] transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          dark
+          open
+            ? "bg-[#121214]"
+            : dark
             ? scrolled
               ? "bg-charcoal-950/90 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl backdrop-saturate-150"
               : "bg-charcoal-950/0"
-            : open
-              ? "bg-white"
-              : scrolled || menu
+            : scrolled || menu
               ? "bg-white/95 shadow-[0_1px_0_rgba(11,21,36,0.07)] backdrop-blur-xl backdrop-saturate-150"
               : "bg-white/0"
         }`}
@@ -242,7 +242,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 z-[90] flex flex-col bg-white pt-16 md:pt-[72px]"
+            className="fixed inset-0 z-[90] x-night flex flex-col bg-paper pt-16 md:pt-[72px]"
           >
             {/* The pages scroll if they must; the two actions below are always on screen. */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-2 md:px-10 md:pt-6">
@@ -288,9 +288,9 @@ export default function Header() {
               </li>
             </motion.ul>
             </div>
-            <div className="shrink-0 border-t border-line bg-white px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 md:px-10">
+            <div className="shrink-0 border-t border-line bg-paper px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 md:px-10">
               <div className="mx-auto flex max-w-xl flex-col gap-2">
-                <CloudEntrance variant="drawer" tone="light" />
+                <CloudEntrance variant="drawer" tone="dark" />
                 <Link href={DEMO_CTA.href} onClick={() => setOpen(false)} className="ix-btn ix-btn-primary w-full">
                   {DEMO_CTA.label}
                 </Link>

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CONTACT_EMAIL, SITE_URL, SOCIAL_LINKS } from "@/lib/constants";
+
+/** Tenor Sans (SIL Open Font Licence, src/fonts): the lettering of a hotel facade. Headings only. */
+const display = localFont({ src: "../fonts/tenor-sans-latin-400-normal.woff2", variable: "--font-display", display: "swap", weight: "400" });
 
 const DEFAULT_TITLE = "Informax | Guest information for hotels, restaurants and venues";
 const DEFAULT_DESCRIPTION =
@@ -55,6 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
+      className={display.variable}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

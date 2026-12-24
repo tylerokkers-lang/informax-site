@@ -31,33 +31,33 @@ const INDUSTRIES = [
 
 export default function Home() {
   return (
-    <>
+    <div data-header-tone="dark" className="x-night">
       {/* 1. Hero, and 2. Informax Cloud working: one continuous opening, so the product is in view at once. */}
-      <section
-        aria-labelledby="hero-h"
-        data-header-tone="dark"
-        className="x-stage-light relative flex min-h-[100svh] flex-col justify-center md:max-lg:min-h-0 overflow-hidden pb-1 pt-[80px] md:pb-6 md:pt-[112px] lg:pt-[clamp(84px,12svh,112px)]"
-      >
-        <Container wide className="flex flex-1 flex-col md:justify-center">
-          <div className="grid grid-cols-1 gap-y-3 md:gap-y-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-x-16">
-            <h1 id="hero-h" className="ix-hero-rise x-title max-w-[17ch] text-[clamp(31px,9vw,37px)] text-white md:max-w-none md:text-balance md:text-[60px] lg:text-[clamp(42px,min(4.7vw,7.6svh),68px)]" style={{ ["--rise-y" as string]: "12px" }}>
-              Update every menu and guest directory <span className="text-[#9cc4ea]">without reprinting.</span>
+      <section aria-labelledby="hero-h" className="x-lobby flex min-h-[100svh] flex-col pb-1 pt-[80px] md:max-lg:min-h-0 md:pb-3 md:pt-[112px] lg:pt-[clamp(84px,12svh,116px)]">
+        <div aria-hidden className="x-lobby-wall" />
+        <div aria-hidden className="x-lobby-light">
+          {[0, -1, 1, -2, 2, -3, 3].map((n, i) => (
+            <span key={n} style={{ ["--n" as string]: n, ["--i" as string]: i, ["--lit" as string]: 1 - Math.abs(n) * 0.17 }} />
+          ))}
+        </div>
+        <Container wide className="flex flex-1 flex-col">
+          <div className="mx-auto flex max-w-[1240px] flex-col items-center text-center">
+            <h1 id="hero-h" className="ix-hero-rise x-title text-[clamp(30px,8.5vw,36px)] leading-[1.08]! text-[#f6f1e7] md:text-[56px] lg:text-[clamp(42px,min(4.2vw,7svh),62px)]" style={{ ["--rise-y" as string]: "10px", ["--rise-dur" as string]: "1.4s" }}>
+              Update every menu and guest directory <span className="text-[#dfc79d] md:block">without reprinting.</span>
             </h1>
-            <div>
-              <p className="ix-hero-rise max-w-[35rem] text-pretty text-[15.5px] leading-[1.5] text-white/80 md:text-[18px] lg:text-[17px]" style={{ ["--rise-delay" as string]: "0.08s" }}>
-                Place one permanent Scan Point in rooms, on tables, or at reception. Change what guests see on their phone anytime from Informax Cloud.
-              </p>
-              <div className="ix-hero-rise mt-4 flex flex-wrap gap-2.5 md:mt-6" style={{ ["--rise-delay" as string]: "0.14s" }}>
-                <Link href="/informax-cloud" className="ix-btn ix-btn-primary px-4! max-md:text-[14px]! md:px-5!">
-                  Explore Informax Cloud
-                </Link>
-                <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark px-4! max-md:text-[14px]! md:px-5!">
-                  {DEMO_CTA.label}
-                </Link>
-              </div>
+            <p className="ix-hero-rise mt-3 max-w-[36rem] text-pretty text-[15px] leading-[1.5] text-[#d5cec1] md:mt-5 md:text-[17px] lg:max-w-none lg:text-[16px] xl:text-[17px]" style={{ ["--rise-delay" as string]: "0.1s" }}>
+              Place one permanent Scan Point in rooms, on tables, or at reception. Change what guests see on their phone anytime from Informax Cloud.
+            </p>
+            <div className="ix-hero-rise mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 md:mt-6 md:gap-x-9" style={{ ["--rise-delay" as string]: "0.18s" }}>
+              <Link href="/informax-cloud" className="ix-btn ix-btn-primary max-md:px-3.5! max-md:text-[13.5px]!">
+                Explore Informax Cloud
+              </Link>
+              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark max-md:gap-2! max-md:text-[13.5px]!">
+                {DEMO_CTA.label}
+              </Link>
             </div>
           </div>
-          <div className="ix-hero-rise mt-5 max-md:mt-auto max-md:pt-5 md:mt-14 lg:mt-[clamp(20px,4.4svh,40px)]" style={{ ["--rise-delay" as string]: "0.2s" }}>
+          <div className="ix-hero-rise mt-auto pt-5 md:pt-10 lg:pt-7" style={{ ["--rise-delay" as string]: "0.26s", ["--rise-dur" as string]: "1.4s" }}>
             <HeroProduct />
           </div>
         </Container>
@@ -87,7 +87,7 @@ export default function Home() {
       </section>
 
       {/* 3. Key benefits */}
-      <section aria-labelledby="benefits-h" className="bg-white py-13 md:py-24">
+      <section aria-labelledby="benefits-h" className="bg-white py-11 md:py-24">
         <Container>
           <Reveal className="mb-9 flex flex-col gap-3 md:mb-12 md:flex-row md:items-end md:justify-between">
             <h2 id="benefits-h" className="x-title max-w-[22ch] text-balance text-[clamp(30px,4vw,52px)] text-ink">
@@ -102,7 +102,7 @@ export default function Home() {
       </section>
 
       {/* 4. Industries */}
-      <section aria-labelledby="industries-h" className="bg-paper py-13 md:py-24">
+      <section aria-labelledby="industries-h" className="bg-paper py-11 md:py-24">
         <Container>
           <Reveal className="mb-9 md:mb-12">
             <h2 id="industries-h" className="x-title text-balance text-[clamp(30px,4vw,52px)] text-ink">
@@ -114,10 +114,10 @@ export default function Home() {
               <RevealStaggerItem key={x.href}>
                 <Link
                   href={x.href}
-                  className="group relative flex h-full min-h-[190px] flex-col overflow-hidden x-card rounded-[22px] bg-white p-4 shadow-[0_0_0_1px_rgba(11,21,36,0.06)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass md:min-h-[260px] md:p-6"
+                  className="group relative flex h-full min-h-[190px] flex-col overflow-hidden x-door p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass md:min-h-[340px] md:p-6"
                 >
                   <span className="flex items-start justify-between gap-2">
-                    <span className="text-[16px] font-semibold leading-tight tracking-[-0.015em] text-ink md:text-[19px]">{x.title}</span>
+                    <span className="x-title text-[19px] text-ink md:text-[25px]">{x.title}</span>
                     <ArrowUpRight size={18} aria-hidden className="shrink-0 text-ink-mute transition-transform duration-500 group-hover:rotate-45 group-hover:text-ink" />
                   </span>
                   <span className="mt-1.5 max-w-[22ch] text-[13.5px] leading-snug text-ink-mute md:text-[15px]">{x.body}</span>
@@ -174,6 +174,6 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -123,7 +123,7 @@ export function BrowserFrame({
         <span className={`rounded-full bg-[#ff5f57] ${compact ? "h-1.5 w-1.5 sm:h-2 sm:w-2" : "h-2 w-2 md:h-2.5 md:w-2.5"}`} />
         <span className={`rounded-full bg-[#febc2e] ${compact ? "h-1.5 w-1.5 sm:h-2 sm:w-2" : "h-2 w-2 md:h-2.5 md:w-2.5"}`} />
         <span className={`rounded-full bg-[#28c840] ${compact ? "h-1.5 w-1.5 sm:h-2 sm:w-2" : "h-2 w-2 md:h-2.5 md:w-2.5"}`} />
-        <span className={`mx-auto hidden w-[min(320px,40%)] items-center justify-center rounded-md bg-white font-medium text-ink-soft sm:flex ${compact ? "h-4 text-[10px]" : "h-5 text-[11px]"}`}>
+        <span className={`mx-auto hidden w-[min(320px,40%)] items-center justify-center rounded-[3px] bg-white font-medium text-[#3d4a5c] sm:flex ${compact ? "h-4 text-[10px]" : "h-5 text-[11px]"}`}>
           {address}
         </span>
         <span className="hidden w-[38px] sm:block" />
