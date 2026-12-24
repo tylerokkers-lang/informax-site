@@ -53,7 +53,7 @@ export default function CloudPage() {
             <p className="ix-hero-rise mx-auto mt-7 max-w-[38rem] text-pretty text-[19px] leading-relaxed text-white/72 md:text-[20px]" style={{ ["--rise-delay" as string]: "0.18s" }}>
               Informax Cloud is where your team keeps every menu, directory and guest page current, across every room, table and desk, from a computer or a phone.
             </p>
-            <div className="ix-hero-rise mt-10 flex flex-wrap justify-center gap-3" style={{ ["--rise-delay" as string]: "0.28s" }}>
+            <div className="ix-hero-rise mt-10 flex flex-wrap justify-center gap-x-7 gap-y-2" style={{ ["--rise-delay" as string]: "0.28s" }}>
               <ButtonLink href={DEMO_CTA.href} arrow>
                 {DEMO_CTA.label}
               </ButtonLink>

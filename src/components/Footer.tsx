@@ -26,7 +26,7 @@ export default function Footer() {
               Informax Cloud keeps menus, guest information and every Scan Point current. Built in hospitality, in the United Kingdom.
             </p>
             <div className="mt-5 flex items-center gap-3 md:mt-7">
-              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-primary min-h-11! rounded-full! px-5! text-[14px]!">
+              <Link href={DEMO_CTA.href} className="ix-btn ix-btn-primary min-h-11! px-5! text-[14px]!">
                 {DEMO_CTA.label}
               </Link>
               <a

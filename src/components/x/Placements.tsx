@@ -44,7 +44,7 @@ export default function Placements() {
   return (
     <div>
       <div ref={list} role="tablist" aria-label="Where Scan Points go" onKeyDown={onKeyDown} className="scrollbar-none relative -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 md:mx-0 md:flex-wrap md:justify-center md:px-0">
-        {pillStyle ? <span role="presentation" className="x-pill rounded-full bg-ink" style={pillStyle} /> : null}
+        {pillStyle ? <span role="presentation" className="x-pill rounded-[2px] bg-ink" style={pillStyle} /> : null}
         {PLACEMENTS.map((x, n) => (
           <button
             key={x.key}
@@ -55,7 +55,7 @@ export default function Placements() {
             aria-controls="place-panel"
             tabIndex={n === i ? 0 : -1}
             onClick={() => setI(n)}
-            className={`relative h-11 shrink-0 rounded-full px-5 text-[15px] font-semibold transition-[color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+            className={`relative h-11 shrink-0 rounded-[2px] px-5 text-[15px] font-semibold transition-[color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
               n === i ? `text-white ${pillStyle ? "" : "bg-ink"}` : "bg-ink/5 text-ink-mute hover:bg-ink/10 hover:text-ink"
             }`}
           >

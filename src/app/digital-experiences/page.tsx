@@ -190,7 +190,7 @@ export default function DigitalExperiencesPage() {
             </p>
             <Link
               href="/about"
-              className="ix-btn ix-btn-secondary mt-8 rounded-full!"
+              className="ix-btn ix-btn-secondary mt-8"
             >
               Read our story
             </Link>

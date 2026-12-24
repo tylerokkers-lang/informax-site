@@ -160,7 +160,7 @@ export function PrimaryActions({ dark = false, center = false, cloudFirst = true
       {DEMO_CTA.label}
     </ButtonLink>
   );
-  return <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>{cloudFirst ? [cloud, demo] : [demo, cloud]}</div>;
+  return <div className={`flex flex-wrap items-center gap-x-7 gap-y-2 ${center ? "justify-center" : ""}`}>{cloudFirst ? [cloud, demo] : [demo, cloud]}</div>;
 }
 
 /** Closing call to action used at the foot of every page. */

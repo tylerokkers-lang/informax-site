@@ -48,10 +48,10 @@ export default function Home() {
                 Place one permanent Scan Point in rooms, on tables, or at reception. Change what guests see on their phone anytime from Informax Cloud.
               </p>
               <div className="ix-hero-rise mt-4 flex flex-wrap gap-2.5 md:mt-6" style={{ ["--rise-delay" as string]: "0.14s" }}>
-                <Link href="/informax-cloud" className="ix-btn ix-btn-primary rounded-full! px-4! max-md:text-[14px]! md:px-5!">
+                <Link href="/informax-cloud" className="ix-btn ix-btn-primary px-4! max-md:text-[14px]! md:px-5!">
                   Explore Informax Cloud
                 </Link>
-                <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark rounded-full! px-4! max-md:text-[14px]! md:px-5!">
+                <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark px-4! max-md:text-[14px]! md:px-5!">
                   {DEMO_CTA.label}
                 </Link>
               </div>
@@ -145,7 +145,7 @@ export default function Home() {
               </h2>
               <p className="mt-3 max-w-[40rem] text-[16.5px] leading-relaxed text-ink-mute">We design websites, menus and guest directories for businesses that want them, separately from Informax Cloud.</p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-2.5">
+            <div className="flex shrink-0 flex-wrap gap-x-7 gap-y-1">
               <Link href="/websites" className="ix-btn ix-btn-secondary">Websites</Link>
               <Link href="/digital-experiences" className="ix-btn ix-btn-secondary">Digital experiences</Link>
             </div>
@@ -162,7 +162,7 @@ export default function Home() {
               See Informax with your property in mind.
             </h2>
             <p className="mx-auto mt-4 max-w-[30rem] text-[16.5px] leading-relaxed text-white/70">A short, personal walkthrough. No obligation.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
               <Link href={DEMO_CTA.href} className="ix-btn ix-btn-primary max-sm:px-5!">
                 {DEMO_CTA.label}
                 <ArrowRight size={17} aria-hidden className="-mr-0.5 max-sm:hidden" />

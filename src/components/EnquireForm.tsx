@@ -136,7 +136,7 @@ export default function EnquireForm({ initialInterests = [], initialMessage = ""
             return (
               <label
                 key={option}
-                className={`inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border px-4 text-[14px] font-medium transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep ${
+                className={`inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-[2px] border px-4 text-[14px] font-medium transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep ${
                   checked ? "border-ink bg-ink text-white" : "border-line bg-panel text-ink-soft hover:border-ink-mute"
                 }`}
               >
@@ -195,7 +195,7 @@ export default function EnquireForm({ initialInterests = [], initialMessage = ""
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-ink px-8 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-brass-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-deep disabled:opacity-60"
+          className="ix-btn ix-btn-primary min-h-[52px]! px-8! disabled:opacity-60"
         >
           {status === "submitting" && <Loader2 size={16} className="animate-spin" />}
           {status === "submitting" ? "Sending…" : submitLabel}

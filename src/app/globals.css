@@ -42,10 +42,23 @@
   --glow: #dfe3ea;
   --glow-deep: #9aa3b2;
 
+  --cta-bg: #0475bb;
+  --cta-fg: #ffffff;
+  --cta-hover: #04679f;
+  --focus: #0470b0;
+
   --line: rgba(11, 21, 36, 0.1);
   --line-soft: rgba(11, 21, 36, 0.06);
   --line-dark: rgba(255, 255, 255, 0.1);
   --line-dark-soft: rgba(255, 255, 255, 0.06);
+}
+
+/* Dark surfaces: the same actions, coloured for the dark. */
+:is(.bg-charcoal-950, .bg-charcoal-900, .bg-ink, [data-tone="dark"], [data-header-tone="dark"]) {
+  --cta-bg: #0475bb;
+  --cta-fg: #ffffff;
+  --cta-hover: #04679f;
+  --focus: #8ed1fc;
 }
 
 @theme inline {
@@ -394,9 +407,9 @@ svg {
 }
 
 /* -------------------------------------------------------------------------
-   Buttons — the Informax Cloud set (same radius, colour, motion), sized up
-   slightly for marketing. Primary is Cloud blue; secondary is a quiet
-   surface that reads on light or dark.
+   Actions. One crisp rectangle for the main thing to do; everything else is
+   an underlined line of text with an arrow. No pills. Each surface sets the
+   --cta-* and --focus colours, so an action is right wherever it stands.
    ------------------------------------------------------------------------- */
 @layer components {
   .ix-btn {
@@ -404,45 +417,57 @@ svg {
     min-height: 48px;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 12px;
-    padding: 0 1.375rem;
+    gap: 0.6rem;
+    border-radius: 2px;
+    padding: 0 1.5rem;
     font-size: 15px;
     font-weight: 600;
-    letter-spacing: -0.005em;
+    letter-spacing: 0.005em;
     white-space: nowrap;
     user-select: none;
-    transition: transform 160ms var(--ease-premium), background-color 160ms var(--ease-premium),
-      color 160ms var(--ease-premium), box-shadow 160ms var(--ease-premium);
-  }
-  .ix-btn:active {
-    transform: scale(0.97);
+    transition: background-color 180ms var(--ease-premium), color 180ms var(--ease-premium), text-decoration-color 180ms var(--ease-premium);
   }
   .ix-btn:focus-visible {
-    outline: 2px solid #8ed1fc;
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
-  /* #0475bb, not the brighter Cloud blue: white text on it meets WCAG AA (4.9:1). */
   .ix-btn-primary {
-    background: #0475bb;
-    color: #fff;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
   }
   .ix-btn-primary:hover {
-    background: #04679f;
+    background: var(--cta-hover);
   }
-  .ix-btn-secondary {
-    background: rgba(11, 21, 36, 0.06);
+  .ix-btn-primary:active {
+    background: var(--cta-bg);
+  }
+  .ix-btn-secondary,
+  .ix-btn-secondary-dark {
+    padding: 0 0.25rem;
     color: var(--ink);
-  }
-  .ix-btn-secondary:hover {
-    background: rgba(11, 21, 36, 0.1);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.42em;
   }
   .ix-btn-secondary-dark {
-    background: rgba(255, 255, 255, 0.1);
     color: #fff;
   }
-  .ix-btn-secondary-dark:hover {
-    background: rgba(255, 255, 255, 0.16);
+  :is(.ix-btn-secondary, .ix-btn-secondary-dark):hover {
+    text-decoration-color: currentColor;
+  }
+  /* The arrow that says where it leads: drawn once here, so every secondary action has it. */
+  :is(.ix-btn-secondary, .ix-btn-secondary-dark)::after {
+    content: "";
+    width: 17px;
+    height: 12px;
+    flex: none;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 12' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M0 6h15.5M10.8 1.2 15.6 6l-4.8 4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate 180ms var(--ease-premium);
+  }
+  :is(.ix-btn-secondary, .ix-btn-secondary-dark):is(:hover, :focus-visible)::after {
+    translate: 3px 0;
   }
   /* A plain text link with an arrow, for the quieter second action. */
   .ix-link {
@@ -452,12 +477,19 @@ svg {
     gap: 0.35rem;
     font-size: 15px;
     font-weight: 600;
-    transition: color 160ms var(--ease-premium);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.36em;
+    transition: color 160ms var(--ease-premium), text-decoration-color 160ms var(--ease-premium);
+  }
+  .ix-link:hover {
+    text-decoration-color: currentColor;
   }
   .ix-link:focus-visible {
-    outline: 2px solid #8ed1fc;
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
 }
 
@@ -653,7 +685,8 @@ svg {
 .x-standee:hover, .group:is(:hover, :focus-visible) .x-standee { rotate: 1.5deg; }
 
 @media (prefers-reduced-motion: reduce) {
-  .x-pill, .x-card, .x-standee, :is(.ix-btn, .ix-link) .lucide-arrow-right { transition: none; }
+  .x-pill, .x-card, .x-standee, :is(.ix-btn, .ix-link) .lucide-arrow-right, .ix-btn::after { transition: none; }
+  .ix-btn:is(:hover, :focus-visible)::after { translate: none !important; }
   .x-card:is(:hover, :focus-visible), :is(.ix-btn, .ix-link):is(:hover, :focus-visible) .lucide-arrow-right { translate: none; }
   .x-standee:hover, .group:is(:hover, :focus-visible) .x-standee { rotate: none; }
 }

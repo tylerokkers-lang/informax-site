@@ -70,16 +70,16 @@ export default function PageHero({
           <motion.p {...enter(0.38)} className="mt-7 max-w-[46ch] text-[17px] leading-relaxed text-white/72 md:text-[18px]">
             {lede}
           </motion.p>
-          <motion.div {...enter(0.5)} className="mt-10 flex flex-wrap items-center gap-3">
+          <motion.div {...enter(0.5)} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-2">
             <Link
               href={primary.href}
-              className="ix-btn ix-btn-primary rounded-full!"
+              className="ix-btn ix-btn-primary"
             >
               {primary.label}
               <ArrowRight size={17} aria-hidden />
             </Link>
             {secondary && (
-              <Link href={secondary.href} className="ix-btn ix-btn-secondary-dark rounded-full!">
+              <Link href={secondary.href} className="ix-btn ix-btn-secondary-dark">
                 {secondary.label}
               </Link>
             )}

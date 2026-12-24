@@ -64,7 +64,7 @@ function Plan({
       </p>
       <p className={`mt-4 text-[17px] font-semibold ${dark ? "text-white" : "text-ink"}`}>{line}</p>
       <p className={`mt-3 text-[15.5px] leading-relaxed ${dark ? "text-white/70" : "text-ink-mute"}`}>{note}</p>
-      <Link href={href} className={`ix-btn mt-10 w-full ${dark ? "ix-btn-primary" : "bg-ink text-white hover:bg-charcoal-800"}`}>
+      <Link href={href} className="ix-btn ix-btn-primary mt-10 w-full">
         {cta} <ArrowRight size={17} aria-hidden />
       </Link>
     </article>

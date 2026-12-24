@@ -114,6 +114,7 @@ export default function Header() {
   return (
     <>
       <header
+        data-tone={dark ? "dark" : "light"}
         className={`fixed inset-x-0 top-0 z-[100] transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           dark
             ? scrolled
@@ -141,7 +142,7 @@ export default function Header() {
           <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
-              const base = `relative flex h-10 items-center gap-1 rounded-full px-4 text-[14.5px] font-medium tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brass ${
+              const base = `relative flex h-10 items-center gap-1 rounded-[2px] px-4 text-[14.5px] font-medium tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brass ${
                 dark ? (active ? "text-white" : "text-white/80 hover:text-white") : active ? "text-ink" : "text-ink-soft hover:text-ink"
               }`;
               if (link.href === "/solutions") {
@@ -168,7 +169,7 @@ export default function Header() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -6 }}
                           transition={{ duration: 0.25, ease: EASE }}
-                          className="rounded-[22px] bg-white p-2.5 shadow-[0_0_0_1px_rgba(11,21,36,0.07),0_30px_60px_-20px_rgba(11,21,36,0.3)]"
+                          className="rounded-[3px] bg-white p-2 shadow-[0_0_0_1px_rgba(11,21,36,0.07),0_30px_60px_-20px_rgba(11,21,36,0.3)]"
                         >
                           <ul className="grid grid-cols-1 gap-0.5">
                             {SOLUTION_LINKS.map((s) => (
@@ -176,7 +177,7 @@ export default function Header() {
                                 <Link
                                   href={s.href}
                                   onClick={() => setMenu(false)}
-                                  className="flex flex-col rounded-[14px] px-4 py-3 transition-colors hover:bg-paper-alt focus-visible:bg-paper-alt focus-visible:outline-none"
+                                  className="flex flex-col rounded-[2px] px-4 py-3 transition-colors hover:bg-paper-alt focus-visible:bg-paper-alt focus-visible:outline-none"
                                 >
                                   <span className="text-[15px] font-semibold text-ink">{s.label}</span>
                                   <span className="text-[13.5px] text-ink-mute">{s.body}</span>
@@ -187,7 +188,7 @@ export default function Header() {
                           <Link
                             href="/solutions"
                             onClick={() => setMenu(false)}
-                            className="mt-1.5 flex items-center justify-between rounded-[14px] bg-paper-alt px-4 py-3 text-[14px] font-semibold text-brass-deep transition-colors hover:text-ink"
+                            className="mt-1.5 flex items-center justify-between rounded-[2px] bg-paper-alt px-4 py-3 text-[14px] font-semibold text-brass-deep transition-colors hover:text-ink"
                           >
                             See every solution <span aria-hidden>→</span>
                           </Link>
@@ -209,7 +210,7 @@ export default function Header() {
 
           <div className="flex items-center gap-2 md:gap-4">
             <CloudEntrance variant="header" tone={dark ? "dark" : "light"} />
-            <Link href={DEMO_CTA.href} className="ix-btn ix-btn-primary hidden min-h-10! rounded-full! px-5! text-[14px]! sm:inline-flex">
+            <Link href={DEMO_CTA.href} className="ix-btn ix-btn-primary hidden min-h-11! px-5! text-[14px]! sm:inline-flex">
               {DEMO_CTA.label}
             </Link>
             <button
@@ -219,7 +220,7 @@ export default function Header() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpen((v) => !v)}
-              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-brass xl:hidden"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] focus-visible:outline-2 focus-visible:outline-brass xl:hidden"
             >
               <span className="relative block h-[2px] w-[20px]">
                 <span className={`absolute left-0 h-[2px] w-[20px] transition-transform duration-300 ${dark ? "bg-white" : "bg-ink"} ${open ? "top-0 rotate-45" : "-top-[4px]"}`} />

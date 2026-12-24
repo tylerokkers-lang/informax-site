@@ -74,7 +74,7 @@ export default function SolutionsPage() {
                       <span className="x-title block text-[clamp(28px,3vw,40px)] text-ink">{x.title}</span>
                       <span className="mt-2 block max-w-[30rem] text-[17px] leading-relaxed text-ink-mute">{x.body}</span>
                     </span>
-                    <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-45">
+                    <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] bg-ink text-white transition-transform duration-500 group-hover:rotate-45">
                       <ArrowUpRight size={19} aria-hidden />
                     </span>
                   </span>

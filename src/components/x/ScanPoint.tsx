@@ -91,7 +91,7 @@ export default function ScanPoint({
             </svg>
           </div>
         </div>
-        <p className={`x-title truncate text-[11.5cqw] leading-tight ${f.text}`}>{place}</p>
+        <p className={`truncate font-sans text-[11.5cqw] font-semibold leading-tight tracking-[-0.03em] ${f.text}`}>{place}</p>
         <p className={`mt-[1.5cqw] truncate text-[6.4cqw] font-medium ${f.sub}`}>{sub}</p>
       </div>
     </div>

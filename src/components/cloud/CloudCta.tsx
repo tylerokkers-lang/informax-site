@@ -19,7 +19,7 @@ export default function CloudCta({
           <h2 className="mx-auto max-w-[18ch] font-serif-display text-[clamp(38px,6.4vw,80px)] leading-[1.02] text-white">
             {lead} <span className="text-cream-mute">{line}</span>
           </h2>
-          <Link href="/enquire" className="ix-btn ix-btn-primary mt-12 rounded-full!">
+          <Link href="/enquire" className="ix-btn ix-btn-primary mt-12">
             {PRIMARY_CTA}
             <ArrowRight size={17} />
           </Link>

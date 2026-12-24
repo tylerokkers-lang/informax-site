@@ -27,10 +27,10 @@ export default function WebsitesHero() {
             Custom-designed and built around your business, not a generic template. Part of the same studio behind your guest directory.
           </p>
           <div className="ix-hero-rise mt-6 flex flex-wrap gap-2.5 md:mt-8 md:gap-3" style={{ ["--rise-delay" as string]: "0.18s" }}>
-            <Link href="/enquire" className="ix-btn ix-btn-primary rounded-full! max-sm:px-5!">
+            <Link href="/enquire" className="ix-btn ix-btn-primary max-sm:px-5!">
               Talk to Informax <ArrowRight size={17} aria-hidden className="-mr-0.5 max-sm:hidden!" />
             </Link>
-            <Link href="#how-we-work" className="ix-btn ix-btn-secondary-dark rounded-full! max-sm:px-5!">See how we work</Link>
+            <Link href="#how-we-work" className="ix-btn ix-btn-secondary-dark max-sm:px-5!">See how we work</Link>
           </div>
         </div>
         <figure className="ix-hero-rise" style={{ ["--rise-delay" as string]: "0.24s" }}>
