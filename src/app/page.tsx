@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Showcase from "@/components/x/Showcase";
-import HeroFilm from "@/components/x/HeroFilm";
 import HeroProduct from "@/components/x/HeroProduct";
 import Benefits from "@/components/x/Benefits";
 import ScanPoint from "@/components/x/ScanPoint";
@@ -37,32 +36,29 @@ export default function Home() {
       <section
         aria-labelledby="hero-h"
         data-header-tone="dark"
-        className="relative flex min-h-[100svh] items-end overflow-hidden bg-charcoal-950 bg-[url(/video/network-hero-poster.jpg)] bg-cover bg-center pb-5 pt-[76px] md:bg-[url(/video/network-hero-desktop-poster.jpg)] md:pb-14 lg:items-center lg:pb-16 lg:pt-[104px]"
+        className="x-stage-light relative flex min-h-[100svh] flex-col justify-center md:max-lg:min-h-0 overflow-hidden pb-1 pt-[80px] md:pb-6 md:pt-[112px] lg:pt-[clamp(84px,12svh,112px)]"
       >
-        <HeroFilm />
-        <Container wide>
-          <div className="relative grid grid-cols-1 items-center gap-5 md:gap-10 lg:grid-cols-[1fr_1.08fr] lg:gap-14">
+        <Container wide className="flex flex-1 flex-col md:justify-center">
+          <div className="grid grid-cols-1 gap-y-3 md:gap-y-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-x-16">
+            <h1 id="hero-h" className="ix-hero-rise x-title max-w-[17ch] text-[clamp(31px,9vw,37px)] text-white md:max-w-none md:text-balance md:text-[60px] lg:text-[clamp(42px,min(4.7vw,7.6svh),68px)]" style={{ ["--rise-y" as string]: "12px" }}>
+              Update every menu and guest directory <span className="text-[#9cc4ea]">without reprinting.</span>
+            </h1>
             <div>
-              <h1 id="hero-h" className="ix-hero-rise x-title max-w-[17ch] text-[clamp(31px,8.6vw,38px)] text-white md:max-w-[20ch] md:text-[56px] lg:text-[clamp(46px,4.5vw,66px)]" style={{ ["--rise-y" as string]: "16px" }}>
-                Update every menu and guest directory <span className="text-brass-light">without reprinting.</span>
-              </h1>
-              <p className="ix-hero-rise mt-3 max-w-[35rem] text-pretty text-[15.5px] leading-[1.5] text-white/85 md:mt-6 md:text-[19px]" style={{ ["--rise-delay" as string]: "0.1s" }}>
+              <p className="ix-hero-rise max-w-[35rem] text-pretty text-[15.5px] leading-[1.5] text-white/80 md:text-[18px] lg:text-[17px]" style={{ ["--rise-delay" as string]: "0.08s" }}>
                 Place one permanent Scan Point in rooms, on tables, or at reception. Change what guests see on their phone anytime from Informax Cloud.
               </p>
-              <div className="ix-hero-rise mt-4 flex flex-wrap gap-2.5 md:mt-8 md:gap-3" style={{ ["--rise-delay" as string]: "0.18s" }}>
-                <Link href="/informax-cloud" className="ix-btn ix-btn-primary rounded-full! max-md:px-4! max-md:text-[14px]! md:px-6!">
+              <div className="ix-hero-rise mt-4 flex flex-wrap gap-2.5 md:mt-6" style={{ ["--rise-delay" as string]: "0.14s" }}>
+                <Link href="/informax-cloud" className="ix-btn ix-btn-primary rounded-full! px-4! max-md:text-[14px]! md:px-5!">
                   Explore Informax Cloud
-                  <ArrowRight size={17} aria-hidden className="-mr-0.5 max-md:hidden!" />
                 </Link>
-                <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark rounded-full! max-md:px-4! max-md:text-[14px]! md:px-6!">
+                <Link href={DEMO_CTA.href} className="ix-btn ix-btn-secondary-dark rounded-full! px-4! max-md:text-[14px]! md:px-5!">
                   {DEMO_CTA.label}
                 </Link>
               </div>
             </div>
-            <div className="ix-hero-rise" style={{ ["--rise-delay" as string]: "0.24s" }}>
-              <HeroProduct />
-              <p className="mt-2 text-[12px] text-white/75 md:mt-4 md:text-[13px]">Real Informax Cloud screens. Marlowe Grand is a fictional hotel.</p>
-            </div>
+          </div>
+          <div className="ix-hero-rise mt-5 max-md:mt-auto max-md:pt-5 md:mt-14 lg:mt-[clamp(20px,4.4svh,40px)]" style={{ ["--rise-delay" as string]: "0.2s" }}>
+            <HeroProduct />
           </div>
         </Container>
       </section>

@@ -11,7 +11,17 @@ redesign is on branch `redesign/restaurant-first`, NOT live. Production still
 serves `main` (the 28 September Access Point site, §0b). Once §0c is merged,
 §0b, §0a and §0 are historical wherever they conflict with it.
 
-## 22 December 2026 (later): website experience audit (branch `ux/dec22-audit`, PREVIEW ONLY, NOT live until the owner merges)
+## 24 December 2026: navy stage alternative (branch `ux/navy-preview`, PREVIEW ONLY, NOT live)
+
+A second version for the owner to compare with `main` (`ff7b854`, PR #13, film hero, live). Never merge, promote or touch domains from here without the owner's say-so.
+
+- **Homepage hero:** no film and no poster. A lit navy stage drawn in CSS (`.x-stage*` in `globals.css`) with a laptop, a freestanding Coffee Table Scan Point and a guest phone on one ground line, none overlapping (`HeroProduct.tsx`). Same headline, line and buttons. The 5.5s pulse changes dinner from 18:00 to 17:30; it has a pause button and is static for reduced motion.
+- `HeroFilm.tsx` is removed here. The film and poster files stay in `public/video` (unused on this branch), so choosing either version stays easy.
+- **`/websites`:** mockups re-shot from this homepage (`-20261224.jpg`), side by side.
+- **Menu:** Sign in, then Request a demo, are pinned at the bottom and always on screen. **Links in sentences** on the form and legal pages are at least 24px tall.
+- **QA:** `docs/qa/audit-checks.mjs` covers all of this, including overlap, fold, cold bytes and network idle.
+
+## 22 December 2026 (later): website experience audit (branch `ux/dec22-audit`, merged to `main` as PR #13)
 
 Starts from `main` `48ab922` (PR #12 is merged). Owner's brief: never merge, promote or touch domains from here.
 

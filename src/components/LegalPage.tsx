@@ -29,7 +29,7 @@ export function LegalPage({
                 <h2 className="mb-3.5 text-[21px] font-semibold tracking-[-0.015em] text-ink">
                   {s.heading}
                 </h2>
-                <div className="text-[16px] leading-[1.75] text-ink-soft [&_a]:text-brass-deep [&_a]:underline [&_a]:underline-offset-2">
+                <div className="text-[16px] leading-[1.75] text-ink-soft [&_a]:text-brass-deep [&_a]:inline-block [&_a]:min-h-6 [&_a]:underline [&_a]:underline-offset-2">
                   {s.body}
                 </div>
               </div>
@@ -42,7 +42,7 @@ export function LegalPage({
                 Contact us at{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-brass-deep underline underline-offset-2"
+                  className="inline-block min-h-6 text-brass-deep underline underline-offset-2"
                 >
                   {CONTACT_EMAIL}
                 </a>

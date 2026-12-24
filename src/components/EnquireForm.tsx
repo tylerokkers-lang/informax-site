@@ -187,7 +187,7 @@ export default function EnquireForm({ initialInterests = [], initialMessage = ""
       <div className="mt-2 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-[36ch] text-[12.5px] leading-relaxed text-ink-mute">
           We&rsquo;ll only use your details to reply to this enquiry. See our{" "}
-          <a href="/privacy-policy" className="underline underline-offset-2">
+          <a href="/privacy-policy" className="inline-block min-h-6 leading-6 underline underline-offset-2">
             Privacy Policy
           </a>
           .
