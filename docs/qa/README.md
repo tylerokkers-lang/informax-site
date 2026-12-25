@@ -13,6 +13,8 @@ BASE=http://localhost:3200 node docs/qa/video-checks.mjs                        
 BASE=http://localhost:3200 node docs/qa/film-contrast.mjs                               # WCAG contrast of hero text over real film frames
 ```
 
+Run `node docs/qa/enquiry-delivery.mjs` after building to test retries, deduplication and both email recipients against a local mock. The interceptor appends one JSON line per attempt.
+
 Enquiry end to end without sending email: start the production build with a
 dummy key and the Resend interceptor, then submit the real form.
 

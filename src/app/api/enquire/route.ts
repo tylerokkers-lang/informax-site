@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { buildEnquiryEmailHtml, buildEnquiryEmailText, buildEnquirySubject } from "@/lib/enquiryEmail";
@@ -93,35 +94,78 @@ export async function POST(request: Request) {
   const toEmail = process.env.ENQUIRY_TO_EMAIL || CONTACT_EMAIL;
   const fromEmail = process.env.ENQUIRY_FROM_EMAIL || "Informax Enquiries <onboarding@resend.dev>";
   const e = result.enquiry;
-  const enquiry = { ...e, message: e.message ?? "(No message added.)" };
+  const enquiry = {
+    ...e,
+    email: e.email.toLowerCase(),
+    interests: e.interests?.slice().sort(),
+    message: e.message ?? "(No message added.)",
+  };
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: enquiry.email,
-        subject: buildEnquirySubject(enquiry),
-        html: buildEnquiryEmailHtml(enquiry),
-        text: buildEnquiryEmailText(enquiry),
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-
-    if (!res.ok) {
-      // Status only: Resend's error text can echo the addresses it was given.
-      console.error(`[enquire] Resend rejected the email (status ${res.status})`);
-      return json({ error: GENERIC_ERROR }, 502);
-    }
-
-    console.info("[enquire] delivered");
-    return json({ ok: true });
-  } catch (err) {
-    console.error(`[enquire] could not reach Resend (${err instanceof Error ? err.name : "unknown error"})`);
-    return json({ error: GENERIC_ERROR }, 502);
+  // The validated fields have a fixed order. Ignore browser timing and keep both
+  // payloads deterministic so retries on other instances reuse Resend's 24h keys.
+  const id = createHash("sha256").update(JSON.stringify([fromEmail, toEmail, enquiry])).digest("hex");
+  let pending = active.get(id);
+  if (!pending) {
+    pending = deliver(apiKey, id, {
+      from: fromEmail,
+      to: [toEmail],
+      reply_to: enquiry.email,
+      subject: buildEnquirySubject(enquiry),
+      html: buildEnquiryEmailHtml(enquiry),
+      text: buildEnquiryEmailText(enquiry),
+    }).finally(() => active.delete(id));
+    active.set(id, pending);
   }
+  return (await pending) ? json({ ok: true }) : json({ error: GENERIC_ERROR }, 502);
+}
+
+// Coalesce concurrent requests in this process, never cache addresses or completed promises.
+const active = new Map<string, Promise<boolean>>();
+type Mail = { from: string; to: string[]; reply_to: string; subject: string; text: string; html?: string };
+
+async function deliver(apiKey: string, id: string, team: Mail): Promise<boolean> {
+  async function send(kind: "team" | "receipt", mail: Mail) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "Idempotency-Key": `enquiry/${kind}/${id}`,
+          },
+          body: JSON.stringify(mail),
+          signal: AbortSignal.timeout(5000),
+        });
+        if (res.ok) return true;
+        console.error(`[enquire] ${kind} rejected (status ${res.status})`);
+        if (res.status !== 409 && res.status !== 429 && res.status < 500) return false;
+      } catch {
+        console.error(`[enquire] ${kind} provider unavailable`);
+      }
+      if (!attempt) await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+    return false;
+  }
+
+  if (!(await send("team", team))) return false;
+  // A public form must never forward a visitor's free text to an unverified address.
+  // Once the team has the lead, a failed courtesy receipt must not prompt resubmission.
+  if (team.reply_to !== team.to[0].toLowerCase() && team.reply_to !== CONTACT_EMAIL.toLowerCase()) {
+    await send("receipt", {
+      from: team.from,
+      to: [team.reply_to],
+      reply_to: CONTACT_EMAIL,
+      subject: "Thank you for your enquiry — Informax",
+      text: [
+        "Thank you for getting in touch with Informax.",
+        "We’ve received your enquiry and will reply within one business day. If you’d like to add anything, simply reply to this email.",
+        "Warm regards,\nThe Informax team",
+        "If you didn’t make this enquiry, you can ignore this email.",
+      ].join("\n\n"),
+    });
+  }
+  return true;
 }
 
 export function GET() {
