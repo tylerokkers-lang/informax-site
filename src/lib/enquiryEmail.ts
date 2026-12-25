@@ -19,27 +19,6 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function formatReceivedAt(date: Date): string {
-  const day = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/London",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(date);
-
-  const time = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/London",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZoneName: "short",
-  })
-    .format(date)
-    .replace(/^24:/, "00:");
-
-  return `${day} · ${time}`;
-}
-
 export function buildEnquirySubject(data: EnquiryEmailData): string {
   return `New Informax Enquiry — ${data.company}`;
 }
@@ -58,8 +37,6 @@ export function buildEnquiryEmailText(data: EnquiryEmailData): string {
     "Message:",
     data.message,
     "",
-    `Received: ${formatReceivedAt(new Date())}`,
-    "",
     `Reply directly to this email, or contact ${data.name} at ${data.email}.`,
   ]
     .filter((line): line is string => line !== null)
@@ -73,7 +50,6 @@ export function buildEnquiryEmailHtml(data: EnquiryEmailData): string {
   const email = escapeHtml(data.email);
   const phone = data.phone ? escapeHtml(data.phone) : null;
   const message = escapeHtml(data.message).replace(/\n/g, "<br />");
-  const receivedAt = formatReceivedAt(new Date());
   const replyHref = `mailto:${email}?subject=${encodeURIComponent(
     `Re: Your enquiry to Informax`
   )}`;
@@ -185,17 +161,6 @@ export function buildEnquiryEmailHtml(data: EnquiryEmailData): string {
                     </td>
                   </tr>
                 </table>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:24px 40px 4px 40px;">
-                <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#9a9aa5;">
-                  Received
-                </p>
-                <p style="margin:4px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b6b76;">
-                  ${receivedAt}
-                </p>
               </td>
             </tr>
 
