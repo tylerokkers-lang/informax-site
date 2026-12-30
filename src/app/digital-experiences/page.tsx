@@ -5,6 +5,7 @@ import PageHero from "@/components/cloud/PageHero";
 import Section, { Head } from "@/components/cloud/Section";
 import { Display, Kicker, Lede, Soft } from "@/components/cloud/type";
 import CloudCta from "@/components/cloud/CloudCta";
+import { DEMO_CTA } from "@/lib/constants";
 import DirectoryShowcase from "@/components/story/DirectoryShowcase";
 import { Phone } from "@/components/site/Devices";
 
@@ -51,7 +52,7 @@ export default function DigitalExperiencesPage() {
           </>
         }
         lede="Informax designs digital guest directories and guest information that feel like part of your hotel: beautifully presented, easy to find and always current."
-        primary={{ label: "Request a demo", href: "/enquire" }}
+        primary={DEMO_CTA}
         secondary={{ label: "Explore Informax Cloud", href: "/informax-cloud" }}
         visual={<DirectoryShowcase tone="dark" />}
       />

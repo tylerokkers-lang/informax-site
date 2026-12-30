@@ -91,6 +91,7 @@ export default function WebsitesPage() {
 
       <FinalCta
         primaryLabel="Talk to Informax"
+        primaryHref="/enquire"
         title={<>A website that works for your business.</>}
         description="Tell us about your business and what you need the site to do, and we'll put together a clear, honest proposal."
       />

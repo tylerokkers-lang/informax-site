@@ -11,6 +11,12 @@ redesign is on branch `redesign/restaurant-first`, NOT live. Production still
 serves `main` (the 28 September Access Point site, §0b). Once §0c is merged,
 §0b, §0a and §0 are historical wherever they conflict with it.
 
+## 30 December 2026: "Try the demo" replaces "Request a demo" (branch `website/try-the-demo`)
+
+Owner: the demo buttons open the interactive demo (`https://informax.cloud/demo`), not the enquiry form. One setting, `DEMO_CTA` in
+`constants.ts`. The enquiry form stays at `/enquire`, reached from "Talk to Informax", Contact, and the last step of the demo. Merge only once
+the redesigned demo is live on informax.cloud.
+
 ## 22 December 2026 (later): website experience audit (branch `ux/dec22-audit`, PREVIEW ONLY, NOT live until the owner merges)
 
 Starts from `main` `48ab922` (PR #12 is merged). Owner's brief: never merge, promote or touch domains from here.
