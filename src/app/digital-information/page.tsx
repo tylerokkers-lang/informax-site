@@ -186,6 +186,7 @@ export default function DigitalInformationPage() {
 
       <FinalCta
         primaryLabel="Talk to Informax"
+        primaryHref="/enquire"
         title={<>Information that deserves better design?</>}
         description="Tell us what you're trying to communicate and we'll help you work out the right shape for it."
       />

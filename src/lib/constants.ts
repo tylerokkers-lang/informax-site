@@ -4,16 +4,14 @@ export const CONTACT_EMAIL = "info@informax.co.uk";
 /** From the incorporation confirmation, supplied by the owner on 22 December 2026. */
 export const COMPANY = { name: "Informax Ltd", number: "17337593", jurisdiction: "England and Wales" } as const;
 
-export const PRIMARY_CTA = "Request a demo";
-
 export const CLOUD_LOGIN_URL = "https://informax.cloud/login";
 
 /*
  * Informax Cloud (V2) is in development and not publicly available. Its
  * Coming Soon page lives on this site (/informax-cloud). Do not link Coming
  * Soon calls to action to informax.cloud: that domain runs V1 and redirects
- * to its sign-in page. The only link there is the existing customers' log-in
- * (CLOUD_LOGIN_URL).
+ * to its sign-in page. The only links there are the existing customers' log-in
+ * (CLOUD_LOGIN_URL) and the public interactive demo (DEMO_CTA).
  */
 
 /**
@@ -27,8 +25,8 @@ export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/informax_cloud/",
 } as const;
 
-/** The demo request is the site's one primary action. */
-export const DEMO_CTA = { label: "Request a demo", href: "/enquire" } as const;
+/** The site's one primary action: the interactive demo, which anyone can use without signing in (owner, 30 December 2026). */
+export const DEMO_CTA = { label: "Try the demo", href: "https://informax.cloud/demo" } as const;
 
 /** Primary navigation. Solutions opens a small menu of its own pages. */
 export const NAV_LINKS = [
@@ -69,7 +67,7 @@ export const FOOTER_ALSO_LINKS = [
 
 export const FOOTER_COMPANY_LINKS = [
   { label: "About Informax", href: "/about" },
-  { label: "Request a demo", href: "/enquire" },
+  DEMO_CTA,
   { label: "Contact", href: "/contact" },
 ] as const;
 

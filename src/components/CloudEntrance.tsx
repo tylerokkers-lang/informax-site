@@ -97,7 +97,7 @@ export default function CloudEntrance({
           onTouchStart={warm}
           onClick={onClick}
           aria-label="Sign in to Informax Cloud"
-          // Deliberately quiet: for existing V1 customers, secondary to the nav and to Request a demo.
+          // Deliberately quiet: for existing V1 customers, secondary to the nav and to Try the demo.
           className={`group hidden lg:inline-flex items-center gap-1.5 whitespace-nowrap min-h-11 rounded-md px-1 py-2 text-[13px] font-medium transition-colors duration-300 ${light ? "text-ink-mute hover:text-ink" : "text-cream-mute hover:text-white"} ${focusRing}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
