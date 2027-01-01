@@ -30,7 +30,7 @@ const FEATURES = [
 ];
 
 const QUESTIONS = [
-  { q: "How do I start with Informax Cloud?", a: "Request a demo. We show you the workflow and set up your property with you. Online sign-up will follow later. Existing customers: sign in as usual. Nothing changes for you until we contact you about moving." },
+  { q: "How do I start with Informax Cloud?", a: "Try the demo, then contact us to set up your property. Online sign-up will follow later. Existing customers: sign in as usual. Nothing changes for you until we contact you about moving." },
   { q: "What can a Scan Point open?", a: "A PDF, such as your menu or guest directory, or a page on your own website. You can switch between the two whenever you like." },
   { q: "How quickly do changes appear?", a: "As soon as Cloud confirms it is live, anyone who scans gets the new version. A guest who already has the page open sees it when they refresh." },
   { q: "Can I edit a single dish inside Cloud?", a: "Not today. You upload the updated PDF, made the way you already make it, or link your website. If you would like us to design your menus and directories, that is a separate service." },

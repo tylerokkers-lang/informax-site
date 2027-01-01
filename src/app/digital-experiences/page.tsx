@@ -1,3 +1,4 @@
+import { DEMO_CTA } from "@/lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal, RevealStagger, RevealStaggerItem } from "@/components/Reveal";
@@ -51,7 +52,7 @@ export default function DigitalExperiencesPage() {
           </>
         }
         lede="Informax designs digital guest directories and guest information that feel like part of your hotel: beautifully presented, easy to find and always current."
-        primary={{ label: "Request a demo", href: "/enquire" }}
+        primary={DEMO_CTA}
         secondary={{ label: "Explore Informax Cloud", href: "/informax-cloud" }}
         visual={<DirectoryShowcase tone="dark" />}
       />

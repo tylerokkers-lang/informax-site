@@ -4,7 +4,7 @@ export const CONTACT_EMAIL = "info@informax.co.uk";
 /** From the incorporation confirmation, supplied by the owner on 22 December 2026. */
 export const COMPANY = { name: "Informax Ltd", number: "17337593", jurisdiction: "England and Wales" } as const;
 
-export const PRIMARY_CTA = "Request a demo";
+export const DEMO_CTA = { label: "Try the demo", href: "https://informax.cloud/demo" } as const;
 
 export const CLOUD_LOGIN_URL = "https://informax.cloud/login";
 
@@ -27,8 +27,6 @@ export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/informax_cloud/",
 } as const;
 
-/** The demo request is the site's one primary action. */
-export const DEMO_CTA = { label: "Request a demo", href: "/enquire" } as const;
 
 /** Primary navigation. Solutions opens a small menu of its own pages. */
 export const NAV_LINKS = [
@@ -69,7 +67,7 @@ export const FOOTER_ALSO_LINKS = [
 
 export const FOOTER_COMPANY_LINKS = [
   { label: "About Informax", href: "/about" },
-  { label: "Request a demo", href: "/enquire" },
+  DEMO_CTA,
   { label: "Contact", href: "/contact" },
 ] as const;
 
