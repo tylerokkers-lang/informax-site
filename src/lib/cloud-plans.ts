@@ -1,3 +1,5 @@
+import { DEMO_CTA } from "./constants";
+
 /** Owner-approved final pricing, 2 December 2026. No introductory or promotional price. */
 export const CLOUD_PRICING = {
   monthly: 149,
@@ -51,5 +53,5 @@ export function subscriptionsOpen(configured: string | undefined = process.env.C
 export function planAction(plan: CloudPlan, open = subscriptionsOpen()): { href: string; label: string } {
   return open
     ? { href: `/signup?plan=${plan}`, label: plan === "annual" ? "Choose annual" : "Choose monthly" }
-    : { href: "/enquire?interest=informax-cloud", label: "Request a demo" };
+    : DEMO_CTA;
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PRIMARY_CTA } from "@/lib/constants";
+import { DEMO_CTA } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
 import { BtnGhost, BtnPrimary } from "@/components/ui";
 
@@ -7,8 +7,8 @@ export default function FinalCta({
   eyebrow,
   title = <>Have something to build?</>,
   description,
-  primaryLabel = PRIMARY_CTA,
-  primaryHref = "/enquire",
+  primaryLabel = DEMO_CTA.label,
+  primaryHref = primaryLabel === DEMO_CTA.label ? DEMO_CTA.href : "/enquire",
   secondaryLabel,
   secondaryHref,
   meta = [],

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { PRIMARY_CTA } from "@/lib/constants";
+import { DEMO_CTA } from "@/lib/constants";
 
 /** Closing statement. One action only. */
 export default function CloudCta({
@@ -19,8 +19,8 @@ export default function CloudCta({
           <h2 className="mx-auto max-w-[18ch] font-serif-display text-[clamp(38px,6.4vw,80px)] leading-[1.02] text-white">
             {lead} <span className="text-cream-mute">{line}</span>
           </h2>
-          <Link href="/enquire" className="ix-btn ix-btn-primary mt-12 rounded-full!">
-            {PRIMARY_CTA}
+          <Link href={DEMO_CTA.href} className="ix-btn ix-btn-primary mt-12 rounded-full!">
+            {DEMO_CTA.label}
             <ArrowRight size={17} />
           </Link>
         </Reveal>

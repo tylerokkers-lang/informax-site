@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, AtSign, Clock, LogIn, Mail } from "lucide-react";
 import EnquireForm from "@/components/EnquireForm";
-import { CLOUD_LOGIN_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/constants";
+import { DEMO_CTA, CLOUD_LOGIN_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const ROUTES = [
   { icon: Mail, title: "Email us", body: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, external: false },
-  { icon: ArrowRight, title: "Request a demo", body: "See Informax Cloud with your property in mind", href: "/enquire?interest=demo", external: false },
+  { icon: ArrowRight, title: DEMO_CTA.label, body: "Try Informax Cloud at a sample hotel or restaurant", href: DEMO_CTA.href, external: true },
   { icon: LogIn, title: "Existing customers", body: "Sign in to Informax Cloud", href: CLOUD_LOGIN_URL, external: true },
   ...(SOCIAL_LINKS.instagram ? [{ icon: AtSign, title: "Instagram", body: "@informax_cloud", href: SOCIAL_LINKS.instagram, external: true }] : []),
 ];
